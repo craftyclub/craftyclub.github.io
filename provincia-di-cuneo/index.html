@@ -153,6 +153,13 @@ header.top.shrunk .icon-btn{width:32px;height:32px}
 .cal-day .more{font-size:10px;font-weight:700;color:var(--ink-soft)}
 .cal-hint{margin:12px 0 0;color:var(--ink-soft);font-size:14px;text-align:center}
 .daylist{display:grid;gap:12px;margin-top:14px}
+/* mappa (Leaflet, caricata solo quando si apre) */
+.mapbox{height:min(66vh,640px);min-height:300px;margin-top:12px;border:2px solid var(--ink);border-radius:18px;overflow:hidden;position:relative;z-index:0;background:#E8E4EE}
+.mapbox .leaflet-container,.mapbox.leaflet-container{font:inherit}
+.pin-wrap{background:none;border:0}
+.pin{display:grid;place-items:center;width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:var(--pc);border:2.5px solid #2A1440;box-shadow:2px 2px 0 #2A1440;color:#fff;font-weight:800;font-size:13px;line-height:1;text-shadow:0 1px 1px rgba(0,0,0,.35)}
+.pin.approx{border-style:dashed;opacity:.85}
+.map-legend{margin:10px 0 0;color:var(--ink-soft);font-size:13px;text-align:center}
 .back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:4px 0;margin-bottom:8px;font-weight:700;color:var(--ink-soft);cursor:pointer}
 
 /* categories */
@@ -424,7 +431,7 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
 #sheet:focus{outline:none}
 .lang-switch{display:flex;align-items:center;border:2px solid var(--ink);border-radius:999px;overflow:hidden;font-size:12.5px;font-weight:800;letter-spacing:.02em;margin-right:8px;background:var(--surface)}.lang-switch a{padding:5px 9px;color:var(--ink);text-decoration:none;line-height:1}.lang-switch a[aria-current]{background:var(--ink);color:var(--bg)}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Event", "name": "Decora il tuo Natale: la tazza natalizia", "startDate": "2026-11-21T10:00:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=magicopaese-decora-natale-2026-11-21", "description": "Dentro il Castello Reale, durante il Magico Paese di Natale, i bambini decorano la propria tazza natalizia seguiti da un’illustratrice e la portano a casa. Dura circa mezz’ora, è adatto dai 3 anni e i genitori non devono restare; serve un biglietto per ogni partecipante. Si svolge nei weekend fino al 20 dicembre (anche lunedì 7 e martedì 8 dicembre), dalle 10 alle 17, con turni da prenotare online.", "organizer": {"@type": "Organization", "name": "Il Magico Paese di Natale", "url": "https://craftyclub.it/organizzatori/il-magico-paese-di-natale/"}, "performer": {"@type": "Organization", "name": "Il Magico Paese di Natale"}, "endDate": "2026-12-20T17:00:00+01:00", "location": {"@type": "Place", "name": "Castello Reale di Govone", "address": {"@type": "PostalAddress", "streetAddress": "Castello Reale di Govone", "addressLocality": "Govone", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/generica-lavoretti-bambini.jpg", "offers": {"@type": "Offer", "price": 8, "priceCurrency": "EUR", "url": "https://www.magicopaesedinatale.com/evento/decora-il-tuo-natale/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Lalababy: musica per i più piccoli", "startDate": "2026-11-16T16:45:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=melograno-lalababy-mondovi-2026-11-16", "description": "Un laboratorio ludico-musicale per bambini da 0 a 36 mesi con un genitore, tra suoni, ritmo e movimento. Quattro lunedì dal 16 novembre al 14 dicembre (escluso il 7 dicembre): 16:45–17:30 per 0–12 mesi, 17:45–18:30 per 12–36 mesi. Iscrizioni su ilmelogranoscs.segresta.it, allo 0171 697955 o a labs@ilmelogranocuneo.it.", "organizer": {"@type": "Organization", "name": "Cooperativa Il Melograno", "url": "https://craftyclub.it/organizzatori/cooperativa-il-melograno/"}, "performer": {"@type": "Organization", "name": "Cooperativa Il Melograno"}, "endDate": "2026-12-14T18:30:00+01:00", "location": {"@type": "Place", "name": "Officina 111", "address": {"@type": "PostalAddress", "streetAddress": "Piazza Maggiore 3", "addressLocality": "Mondovì", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/il-melograno-cuneo-2026-10-30-1.jpg", "offers": {"@type": "Offer", "price": 45, "priceCurrency": "EUR", "url": "https://www.instagram.com/p/DfHbnZtoF09/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Corso di uncinetto: la clutch bag", "startDate": "2026-11-24T17:30:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=montagnedilana-clutch-bag-2026-11-24", "description": "In due martedì, il 24 novembre e il 1° dicembre, si realizza all’uncinetto una clutch per le feste. Livello facile; il materiale si acquista in laboratorio e non è compreso nel prezzo. Info e iscrizioni a montagnedilana@gmail.com o al 347 621 0450.", "organizer": {"@type": "Organization", "name": "Montagne di Lana", "url": "https://craftyclub.it/organizzatori/montagne-di-lana/"}, "performer": {"@type": "Organization", "name": "Montagne di Lana"}, "endDate": "2026-12-01T19:30:00+01:00", "location": {"@type": "Place", "name": "Lagnasco (CN)", "address": {"@type": "PostalAddress", "streetAddress": "Lagnasco (CN)", "addressLocality": "Lagnasco", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/montagnedilana-clutch-bag-2026-11-24.jpg", "offers": {"@type": "Offer", "price": 30, "priceCurrency": "EUR", "url": "https://www.instagram.com/p/DfVHBjrANDo/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Club del libro: incontro di dicembre", "startDate": "2026-12-02", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=movi-club-libro-2026-12-02", "description": "Un incontro del club del libro del Movi di Centallo per parlare insieme di letture. Orario e libro del mese si chiedono in DM a @movimentocentallo.", "organizer": {"@type": "Organization", "name": "Movi Centallo", "url": "https://craftyclub.it/organizzatori/movi-centallo/"}, "performer": {"@type": "Organization", "name": "Movi Centallo"}, "endDate": "2026-12-02", "location": {"@type": "Place", "name": "Bar del Movi", "address": {"@type": "PostalAddress", "streetAddress": "Viale Vittorio Veneto 17", "addressLocality": "Centallo", "addressRegion": "Piemonte", "addressCountry": "IT"}}}, {"@type": "Event", "name": "Fumettiamo: corso di fumetti", "startDate": "2026-11-04T16:30:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=melograno-fumettiamo-2026-11-04", "description": "Un corso di fumetti per bambini dagli 8 anni, tra disegno, personaggi e storie da inventare: sei mercoledì, dal 4 novembre al 9 dicembre. Iscrizioni sul portale ilmelogranoscs.segresta.it, allo 0171 697955 o a labs@ilmelogranocuneo.it.", "organizer": {"@type": "Organization", "name": "Cooperativa Il Melograno", "url": "https://craftyclub.it/organizzatori/cooperativa-il-melograno/"}, "performer": {"@type": "Organization", "name": "Cooperativa Il Melograno"}, "endDate": "2026-12-09T18:30:00+01:00", "location": {"@type": "Place", "name": "Officina111", "address": {"@type": "PostalAddress", "streetAddress": "Piazza Maggiore 3 (Mondovì Piazza)", "addressLocality": "Mondovì", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/melograno-fumettiamo-2026-11-04.jpg", "offers": {"@type": "Offer", "price": 120, "priceCurrency": "EUR", "url": "https://www.instagram.com/p/DeMJhyjCLEW/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Barbachef: cucina per bambini", "startDate": "2026-11-12T17:30:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=melograno-barbachef-mondovi-2026-11-12", "description": "Il laboratorio di cucina per bambini arriva a Mondovì: quattro giovedì, dal 12 novembre al 3 dicembre, per sperimentare ricette, impasti e creazioni golose. Iscrizioni sul portale ilmelogranoscs.segresta.it, allo 0171 697955 o a labs@ilmelogranocuneo.it.", "organizer": {"@type": "Organization", "name": "Cooperativa Il Melograno", "url": "https://craftyclub.it/organizzatori/cooperativa-il-melograno/"}, "performer": {"@type": "Organization", "name": "Cooperativa Il Melograno"}, "endDate": "2026-12-03T18:30:00+01:00", "location": {"@type": "Place", "name": "Officina111", "address": {"@type": "PostalAddress", "streetAddress": "Piazza Maggiore 3 (Mondovì Piazza)", "addressLocality": "Mondovì", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/melograno-barbachef-mondovi-2026-11-12.jpg"}, {"@type": "Event", "name": "Salotto: club di cucito natalizio", "startDate": "2026-11-26T20:30:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=movi-salotto-cucito-2026-11-26", "description": "Serate libere al Bar del Movi per portare il proprio lavoro a maglia, all’uncinetto o di cucito e farlo in compagnia, in vista dei regali di Natale. Il 26 novembre e il 3, 10 e 17 dicembre; partecipazione libera e gratuita, senza prenotazione. Info da Matilde al 370 348 7472.", "organizer": {"@type": "Organization", "name": "Movi Centallo", "url": "https://craftyclub.it/organizzatori/movi-centallo/"}, "performer": {"@type": "Organization", "name": "Movi Centallo"}, "endDate": "2026-12-17T22:30:00+01:00", "location": {"@type": "Place", "name": "Bar del Movi", "address": {"@type": "PostalAddress", "streetAddress": "Viale Vittorio Veneto 17", "addressLocality": "Centallo", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/movimentocentallo-2026-11-19-1.jpg", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR", "url": "https://www.instagram.com/p/Df7SWKzIAFT/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Aperitivo e ceramica: serata di Natale", "startDate": "2026-12-04", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=labceramicamanta-aperitivo-natale-2026-12-04", "description": "Una serata natalizia con aperitivo nel laboratorio di Gisel López a Manta. Si crea un pezzo in ceramica che viene cotto e smaltato in laboratorio e si ritira dopo qualche settimana. Dura circa due ore e mezza o tre, non serve esperienza; posti limitati, si prenota in DM o su WhatsApp al 347 530 3663.", "organizer": {"@type": "Organization", "name": "Laboratorio di Ceramica a Manta", "url": "https://craftyclub.it/organizzatori/laboratorio-di-ceramica-a-manta/"}, "performer": {"@type": "Organization", "name": "Laboratorio di Ceramica a Manta"}, "endDate": "2026-12-04", "location": {"@type": "Place", "name": "Laboratorio di Ceramica Gisel López", "address": {"@type": "PostalAddress", "streetAddress": "Via Rivoira 10", "addressLocality": "Manta", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/labceramicamanta-aperitivo-natale.jpg", "offers": {"@type": "Offer", "price": 60, "priceCurrency": "EUR", "url": "https://www.instagram.com/p/Dd8XFFZiHmO/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Crea il tuo centrotavola: tavola delle feste", "startDate": "2026-12-04T19:00:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=alventuno-centrotavola-2026-12-04", "description": "Due ore con Tanya di Florè per comporre un centrotavola da mettere in tavola a Natale. Materiali inclusi, e alla fine aperitivo con un cocktail a scelta e tagliere. Con il workshop della ghirlanda del 21 novembre i due costano 95 € invece di 110 €. Posti limitati, prenotazione obbligatoria con Vittoria al 349 282 4400.", "organizer": {"@type": "Organization", "name": "Al Ventuno", "url": "https://craftyclub.it/organizzatori/al-ventuno/"}, "performer": {"@type": "Person", "name": "Florè Bottega del Fiore"}, "endDate": "2026-12-04T21:00:00+01:00", "location": {"@type": "Place", "name": "Al Ventuno", "address": {"@type": "PostalAddress", "streetAddress": "Via Villanova 21", "addressLocality": "Pianfei", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/alventuno-pianfei-2026-11-02-1.jpg", "offers": {"@type": "Offer", "price": 55, "priceCurrency": "EUR", "url": "https://www.instagram.com/p/DfPcZm3NnIg/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Christmas Cookies Lab: biscotti decorati", "startDate": "2026-12-05T14:30:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=alterego-christmas-cookies-2026-12-05", "description": "Un pomeriggio per preparare e decorare biscotti di Natale con gli chef di Alter Ego, imparando ricette a sorpresa e portando a casa i biscotti in sacchettini regalo. Materiali e merenda condivisa sono inclusi. I bambini sono i benvenuti e partecipano gratis: la quota è solo per il genitore che li accompagna. Posti limitati, prenotazione obbligatoria al 346 1061470.", "organizer": {"@type": "Organization", "name": "Alter Ego", "url": "https://craftyclub.it/organizzatori/alter-ego/"}, "performer": {"@type": "Organization", "name": "Alter Ego"}, "endDate": "2026-12-05T17:30:00+01:00", "location": {"@type": "Place", "name": "Alter Ego", "address": {"@type": "PostalAddress", "streetAddress": "Via Bisalta 2", "addressLocality": "Pianfei", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/alterego-christmas-cookies-2026-12-05.jpg", "offers": {"@type": "Offer", "price": 25, "priceCurrency": "EUR", "url": "https://www.instagram.com/p/Dfw0noiObtT/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Laboratorio creativo: pittura, disegno e riciclo", "startDate": "2026-11-14T15:00:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=martaemaria-laboratorio-creativo-alba", "description": "Ogni sabato pomeriggio un laboratorio gratuito con un tema diverso: le bandierine colorate (14 novembre), il bastone della pioggia (21), un albero (28), le palline dell’albero di Natale (5 dicembre) e le decorazioni natalizie con materiali di riciclo (12 dicembre). Informazioni e prenotazioni su WhatsApp al 371 435 3766.", "organizer": {"@type": "Organization", "name": "Marta e Maria ODV", "url": "https://craftyclub.it/organizzatori/marta-e-maria-odv/"}, "performer": {"@type": "Organization", "name": "Marta e Maria ODV"}, "endDate": "2026-12-19T17:00:00+01:00", "location": {"@type": "Place", "name": "Salone di frazione Mussotto", "address": {"@type": "PostalAddress", "streetAddress": "Strada Guarene 9/a", "addressLocality": "Alba", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/generica-disegno-bambini.jpg", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR", "url": "https://www.csvcuneo.it/laboratori-creativi/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Decoriamo con la natura: addobbi di Natale", "startDate": "2026-12-06T14:30:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=parcomonviso-decoriamo-natura-2026-12-06", "description": "Laboratorio per creare addobbi di Natale con materiali naturali, guidati dagli operatori del parco e liberi di personalizzarli. Per bambini dai 5 ai 10 anni accompagnati da un adulto, che può partecipare; materiali inclusi. Gratuito, 10 posti per turno (se le richieste sono tante si aggiunge un turno alle 16:30), prenotazione su Eventbrite entro le 12 del giorno prima.", "organizer": {"@type": "Organization", "name": "Parco del Monviso", "url": "https://craftyclub.it/organizzatori/parco-del-monviso/"}, "performer": {"@type": "Organization", "name": "Parco del Monviso"}, "endDate": "2026-12-06T16:30:00+01:00", "location": {"@type": "Place", "name": "Museo Naturalistico del Fiume Po", "address": {"@type": "PostalAddress", "streetAddress": "Piazza Denina 5", "addressLocality": "Revello", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/parcomonviso-decoriamo-natura-2026-12-06.jpg", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR", "url": "https://www.eventbrite.it/e/biglietti-decoriamo-con-la-natura-al-museo-naturalistico-del-fiume-po-2002210904714", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Kintsugi contemporaneo: oro e furoshiki", "startDate": "2026-12-08T10:00:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=komorebi-kintsugi-bra-2026-12-08", "description": "Dopo un piccolo rituale del tè e un racconto sulla storia e la filosofia del kintsugi, si ripara una ceramica fino alla finitura con polvere dorata. Si chiude con un mini laboratorio di furoshiki per incartare il pezzo e portarlo a casa. Materiali, ceramica e tessuto inclusi, non serve esperienza; posti limitati, si prenota al 346 11 18 258 o in DM.", "organizer": {"@type": "Organization", "name": "Komorebi Lab", "url": "https://craftyclub.it/organizzatori/komorebi-lab/"}, "performer": {"@type": "Organization", "name": "Komorebi Lab"}, "endDate": "2026-12-08T13:00:00+01:00", "location": {"@type": "Place", "name": "Komorebi Lab", "address": {"@type": "PostalAddress", "streetAddress": "Via Vittorio Emanuele II 256", "addressLocality": "Bra", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/komorebi-kintsugi-bra-2026-12-08.jpg"}, {"@type": "Event", "name": "Candele di Natale: crea la tua candela", "startDate": "2026-12-09T20:30:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=movi-candele-natale-2026-12-09", "description": "Una serata con Philo Etico per creare la propria candela, scegliere la fragranza e decorarla a tema natalizio. Tisana inclusa (si porta una tazza da casa); posti limitati, iscrizioni da Emily al 366 460 7454.", "organizer": {"@type": "Organization", "name": "Movi Centallo", "url": "https://craftyclub.it/organizzatori/movi-centallo/"}, "performer": {"@type": "Person", "name": "Philo Etico"}, "endDate": "2026-12-09T22:30:00+01:00", "location": {"@type": "Place", "name": "Bar del Movi", "address": {"@type": "PostalAddress", "streetAddress": "Viale Vittorio Veneto 17", "addressLocality": "Centallo", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/movimentocentallo-2026-11-17-2.jpg", "offers": {"@type": "Offer", "price": 22, "priceCurrency": "EUR", "url": "https://www.instagram.com/p/Df2gAfDowyY/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Lab frasygiuste: dipingi la tua frase", "startDate": "2026-12-10T20:00:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=frasygiuste-giolitti-2026-12-10", "description": "Una serata di pittura che parte da una breve attività di introspezione con i colori, poi si sorteggia una delle frasi illustrate di frasygiuste e la si dipinge ad acrilico su un formato 13×18 cm, da portare a casa ed eventualmente incorniciare. Si può seguire la guida passo passo o dipingere liberamente. Per prenotare e chiedere informazioni si scrive in DM a @frasygiuste.", "organizer": {"@type": "Organization", "name": "Azienda Agricola Giolitti", "url": "https://craftyclub.it/organizzatori/azienda-agricola-giolitti/"}, "performer": {"@type": "Person", "name": "Frasygiuste"}, "endDate": "2026-12-10T21:30:00+01:00", "location": {"@type": "Place", "name": "Azienda Agricola Giolitti", "address": {"@type": "PostalAddress", "streetAddress": "Azienda Agricola Giolitti", "addressLocality": "Verzuolo", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/frasygiuste-giolitti-2026-12-10.jpg"}, {"@type": "Event", "name": "Buffet natalizio: cucina per bambini", "startDate": "2026-12-12T09:00:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=movi-cucina-bimbi-2026-12-12", "description": "Torna la Cucina Bimbi del Movi in versione natalizia: una mattina per preparare insieme un buffet di Natale, con il pranzo incluso. Per bambine e bambini nati dal 2018 al 2020; posti limitati, info e iscrizioni da Anna al 351 970 9234.", "organizer": {"@type": "Organization", "name": "Movi Centallo", "url": "https://craftyclub.it/organizzatori/movi-centallo/"}, "performer": {"@type": "Organization", "name": "Movi Centallo"}, "endDate": "2026-12-12T13:00:00+01:00", "location": {"@type": "Place", "name": "Bar del Movi", "address": {"@type": "PostalAddress", "streetAddress": "Viale Vittorio Veneto 17", "addressLocality": "Centallo", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/movimentocentallo-2026-11-15-3.jpg", "offers": {"@type": "Offer", "price": 10, "priceCurrency": "EUR", "url": "https://www.instagram.com/p/DfweERVoNiN/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Cartolina di Natale: biglietto ad acquerello", "startDate": "2026-12-12T10:00:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=movi-cartolina-natale-2026-12-12", "description": "Un sabato mattina con l’illustratrice Giulia Otta per dipingere ad acquerello un biglietto d’auguri di Natale curato e decorato. Adatto a tutti i livelli; posti limitati, info e iscrizioni da Arianna al 348 112 3051.", "organizer": {"@type": "Organization", "name": "Movi Centallo", "url": "https://craftyclub.it/organizzatori/movi-centallo/"}, "performer": {"@type": "Person", "name": "Giulia Otta"}, "endDate": "2026-12-12T12:00:00+01:00", "location": {"@type": "Place", "name": "Bar del Movi", "address": {"@type": "PostalAddress", "streetAddress": "Viale Vittorio Veneto 17", "addressLocality": "Centallo", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/movimentocentallo-2026-11-24-0.jpg", "offers": {"@type": "Offer", "price": 22, "priceCurrency": "EUR", "url": "https://www.instagram.com/p/DgH3shOoRT8/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Cucito a Merenda: fiocchi di Natale", "startDate": "2026-12-12T14:30:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=alterego-cucito-natale-2026-12-12", "description": "Torna all’Alter Ego Cucito a Merenda con Denise de L’Isola di Pic Pic: un pomeriggio in cui si cuciono fiocchi di Natale, adatto anche a chi non ha mai usato la macchina per cucire. Materiali e merenda inclusi; si prenota sullo shop di L’Isola di Pic Pic, su WhatsApp al 346 106 1470 o in DM a @lisoladipicpic.", "organizer": {"@type": "Organization", "name": "Alter Ego", "url": "https://craftyclub.it/organizzatori/alter-ego/"}, "performer": {"@type": "Person", "name": "L’Isola di Pic Pic"}, "endDate": "2026-12-12T17:30:00+01:00", "location": {"@type": "Place", "name": "Alter Ego", "address": {"@type": "PostalAddress", "streetAddress": "Via Bisalta 2", "addressLocality": "Pianfei", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/lisoladipicpic-2026-10-27-1.jpg", "offers": {"@type": "Offer", "price": 65, "priceCurrency": "EUR", "url": "https://lisoladipicpic.it/products/workshop-fiocco-natalizio-pianfei-copia", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Profumi d’inverno: decorazioni naturali di Natale", "startDate": "2026-12-12T15:00:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=valverbe-profumi-inverno-2026-12-12", "description": "Un pomeriggio per comporre decorazioni natalizie per la casa o da regalare con pino, pigne, pungitopo e altri elementi naturali del giardino di Valverbe, più qualche origami con la carta filtro delle tisane; si lavora sorseggiando una tisana. Costa 15 € a persona per adulti e bambini che lavorano da soli, mentre il bambino che partecipa insieme a un adulto non paga. Prenotazione al 377 085 6179 o a eventi@valverbe.it.", "organizer": {"@type": "Organization", "name": "Valverbe", "url": "https://craftyclub.it/organizzatori/valverbe/"}, "performer": {"@type": "Organization", "name": "Valverbe"}, "endDate": "2026-12-12T17:00:00+01:00", "location": {"@type": "Place", "name": "Valverbe", "address": {"@type": "PostalAddress", "streetAddress": "Via Prato 9", "addressLocality": "Melle", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/valverbe-profumi-inverno-2026-12-12.jpg", "offers": {"@type": "Offer", "price": 15, "priceCurrency": "EUR", "url": "https://valverbe.it/evento/laboratorio-profumi-dinverno-2/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Workshop di acquerello: biglietti di Natale", "startDate": "2026-12-15T18:30:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=melograno-acquerello-natale-2026-12-15", "description": "Con Vanessa si dipingono ad acquerello uno o due biglietti di auguri natalizi, da regalare o tenere per sé. Non serve esperienza di pittura e la serata si chiude con un piccolo aperitivo. Posti limitati, iscrizioni online su ilmelogranoscs.segresta.it.", "organizer": {"@type": "Organization", "name": "Cooperativa Il Melograno", "url": "https://craftyclub.it/organizzatori/cooperativa-il-melograno/"}, "performer": {"@type": "Organization", "name": "Cooperativa Il Melograno"}, "endDate": "2026-12-15T20:30:00+01:00", "location": {"@type": "Place", "name": "Officina 111", "address": {"@type": "PostalAddress", "streetAddress": "Piazza Maggiore 3", "addressLocality": "Mondovì", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/generica-acquerello.jpg", "offers": {"@type": "Offer", "price": 20, "priceCurrency": "EUR", "url": "https://ilmelogranoscs.segresta.it", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Bosco dell’Alevè: escursione invernale", "startDate": "2026-12-20T09:30:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=parcomonviso-aleve-2026-12-20", "description": "Escursione guidata ad anello nella grande cembreta della valle Varaita, fino ai laghi Secco e Bagnour, a piedi o con le ciaspole a seconda della neve: circa 8 km e 650 m di dislivello. Per escursionisti e famiglie con figli dai 12 anni. Gratuita, 15 posti, prenotazione su Eventbrite entro le 12 del giorno prima.", "organizer": {"@type": "Organization", "name": "Parco del Monviso", "url": "https://craftyclub.it/organizzatori/parco-del-monviso/"}, "performer": {"@type": "Organization", "name": "Parco del Monviso"}, "endDate": "2026-12-20T15:30:00+01:00", "location": {"@type": "Place", "name": "Ritrovo a Villaretto", "address": {"@type": "PostalAddress", "streetAddress": "Ritrovo a Villaretto", "addressLocality": "Casteldelfino", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/parcomonviso-aleve-2026-12-20.jpg", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR", "url": "https://www.eventbrite.it/e/biglietti-escursione-invernale-nel-bosco-dellaleve-2002212094272", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Event", "name": "Decora il tuo Natale: la tazza natalizia", "startDate": "2026-11-21T10:00:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=magicopaese-decora-natale-2026-11-21", "description": "Dentro il Castello Reale, durante il Magico Paese di Natale, i bambini decorano la propria tazza natalizia seguiti da un’illustratrice e la portano a casa. Dura circa mezz’ora, è adatto dai 3 anni e i genitori non devono restare; serve un biglietto per ogni partecipante. Si svolge nei weekend fino al 20 dicembre (anche lunedì 7 e martedì 8 dicembre), dalle 10 alle 17, con turni da prenotare online.", "organizer": {"@type": "Organization", "name": "Il Magico Paese di Natale", "url": "https://craftyclub.it/organizzatori/il-magico-paese-di-natale/"}, "performer": {"@type": "Organization", "name": "Il Magico Paese di Natale"}, "endDate": "2026-12-20T17:00:00+01:00", "location": {"@type": "Place", "name": "Castello Reale di Govone", "address": {"@type": "PostalAddress", "streetAddress": "Castello Reale di Govone", "addressLocality": "Govone", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/generica-lavoretti-bambini.jpg", "offers": {"@type": "Offer", "price": 8, "priceCurrency": "EUR", "url": "https://www.magicopaesedinatale.com/evento/decora-il-tuo-natale/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Lalababy: musica per i più piccoli", "startDate": "2026-11-16T16:45:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=melograno-lalababy-mondovi-2026-11-16", "description": "Un laboratorio ludico-musicale per bambini da 0 a 36 mesi con un genitore, tra suoni, ritmo e movimento. Quattro lunedì dal 16 novembre al 14 dicembre (escluso il 7 dicembre): 16:45–17:30 per 0–12 mesi, 17:45–18:30 per 12–36 mesi. Iscrizioni su ilmelogranoscs.segresta.it, allo 0171 697955 o a labs@ilmelogranocuneo.it.", "organizer": {"@type": "Organization", "name": "Cooperativa Il Melograno", "url": "https://craftyclub.it/organizzatori/cooperativa-il-melograno/"}, "performer": {"@type": "Organization", "name": "Cooperativa Il Melograno"}, "endDate": "2026-12-14T18:30:00+01:00", "location": {"@type": "Place", "name": "Officina 111", "address": {"@type": "PostalAddress", "streetAddress": "Piazza Maggiore 3", "addressLocality": "Mondovì", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/il-melograno-cuneo-2026-10-30-1.jpg", "offers": {"@type": "Offer", "price": 45, "priceCurrency": "EUR", "url": "https://www.instagram.com/p/DfHbnZtoF09/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Corso di uncinetto: la clutch bag", "startDate": "2026-11-24T17:30:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=montagnedilana-clutch-bag-2026-11-24", "description": "In due martedì, il 24 novembre e il 1° dicembre, si realizza all’uncinetto una clutch per le feste. Livello facile; il materiale si acquista in laboratorio e non è compreso nel prezzo. Info e iscrizioni a montagnedilana@gmail.com o al 347 621 0450.", "organizer": {"@type": "Organization", "name": "Montagne di Lana", "url": "https://craftyclub.it/organizzatori/montagne-di-lana/"}, "performer": {"@type": "Organization", "name": "Montagne di Lana"}, "endDate": "2026-12-01T19:30:00+01:00", "location": {"@type": "Place", "name": "Lagnasco (CN)", "address": {"@type": "PostalAddress", "streetAddress": "Lagnasco (CN)", "addressLocality": "Lagnasco", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/montagnedilana-clutch-bag-2026-11-24.jpg", "offers": {"@type": "Offer", "price": 30, "priceCurrency": "EUR", "url": "https://www.instagram.com/p/DfVHBjrANDo/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Club del libro: incontro di dicembre", "startDate": "2026-12-02", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=movi-club-libro-2026-12-02", "description": "Un incontro del club del libro del Movi di Centallo per parlare insieme di letture. Orario e libro del mese si chiedono in DM a @movimentocentallo.", "organizer": {"@type": "Organization", "name": "Movi Centallo", "url": "https://craftyclub.it/organizzatori/movi-centallo/"}, "performer": {"@type": "Organization", "name": "Movi Centallo"}, "endDate": "2026-12-02", "location": {"@type": "Place", "name": "Bar del Movi", "address": {"@type": "PostalAddress", "streetAddress": "Viale Vittorio Veneto 17", "addressLocality": "Centallo", "addressRegion": "Piemonte", "addressCountry": "IT"}}}, {"@type": "Event", "name": "Fumettiamo: corso di fumetti", "startDate": "2026-11-04T16:30:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=melograno-fumettiamo-2026-11-04", "description": "Un corso di fumetti per bambini dagli 8 anni, tra disegno, personaggi e storie da inventare: sei mercoledì, dal 4 novembre al 9 dicembre. Iscrizioni sul portale ilmelogranoscs.segresta.it, allo 0171 697955 o a labs@ilmelogranocuneo.it.", "organizer": {"@type": "Organization", "name": "Cooperativa Il Melograno", "url": "https://craftyclub.it/organizzatori/cooperativa-il-melograno/"}, "performer": {"@type": "Organization", "name": "Cooperativa Il Melograno"}, "endDate": "2026-12-09T18:30:00+01:00", "location": {"@type": "Place", "name": "Officina111", "address": {"@type": "PostalAddress", "streetAddress": "Piazza Maggiore 3 (Mondovì Piazza)", "addressLocality": "Mondovì", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/melograno-fumettiamo-2026-11-04.jpg", "offers": {"@type": "Offer", "price": 120, "priceCurrency": "EUR", "url": "https://www.instagram.com/p/DeMJhyjCLEW/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Barbachef: cucina per bambini", "startDate": "2026-11-12T17:30:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=melograno-barbachef-mondovi-2026-11-12", "description": "Il laboratorio di cucina per bambini arriva a Mondovì: quattro giovedì, dal 12 novembre al 3 dicembre, per sperimentare ricette, impasti e creazioni golose. Iscrizioni sul portale ilmelogranoscs.segresta.it, allo 0171 697955 o a labs@ilmelogranocuneo.it.", "organizer": {"@type": "Organization", "name": "Cooperativa Il Melograno", "url": "https://craftyclub.it/organizzatori/cooperativa-il-melograno/"}, "performer": {"@type": "Organization", "name": "Cooperativa Il Melograno"}, "endDate": "2026-12-03T18:30:00+01:00", "location": {"@type": "Place", "name": "Officina111", "address": {"@type": "PostalAddress", "streetAddress": "Piazza Maggiore 3 (Mondovì Piazza)", "addressLocality": "Mondovì", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/melograno-barbachef-mondovi-2026-11-12.jpg"}, {"@type": "Event", "name": "Salotto: club di cucito natalizio", "startDate": "2026-11-26T20:30:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=movi-salotto-cucito-2026-11-26", "description": "Serate libere al Bar del Movi per portare il proprio lavoro a maglia, all’uncinetto o di cucito e farlo in compagnia, in vista dei regali di Natale. Il 26 novembre e il 3, 10 e 17 dicembre; partecipazione libera e gratuita, senza prenotazione. Info da Matilde al 370 348 7472.", "organizer": {"@type": "Organization", "name": "Movi Centallo", "url": "https://craftyclub.it/organizzatori/movi-centallo/"}, "performer": {"@type": "Organization", "name": "Movi Centallo"}, "endDate": "2026-12-17T22:30:00+01:00", "location": {"@type": "Place", "name": "Bar del Movi", "address": {"@type": "PostalAddress", "streetAddress": "Viale Vittorio Veneto 17", "addressLocality": "Centallo", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/movimentocentallo-2026-11-19-1.jpg", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR", "url": "https://www.instagram.com/p/Df7SWKzIAFT/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Aperitivo e ceramica: serata di Natale", "startDate": "2026-12-04", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=labceramicamanta-aperitivo-natale-2026-12-04", "description": "Una serata natalizia con aperitivo nel laboratorio di Gisel López a Manta. Si crea un pezzo in ceramica che viene cotto e smaltato in laboratorio e si ritira dopo qualche settimana. Dura circa due ore e mezza o tre, non serve esperienza; posti limitati, si prenota in DM o su WhatsApp al 347 530 3663.", "organizer": {"@type": "Organization", "name": "Laboratorio di Ceramica a Manta", "url": "https://craftyclub.it/organizzatori/laboratorio-di-ceramica-a-manta/"}, "performer": {"@type": "Organization", "name": "Laboratorio di Ceramica a Manta"}, "endDate": "2026-12-04", "location": {"@type": "Place", "name": "Laboratorio di Ceramica Gisel López", "address": {"@type": "PostalAddress", "streetAddress": "Via Rivoira 10", "addressLocality": "Manta", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/labceramicamanta-aperitivo-natale.jpg", "offers": {"@type": "Offer", "price": 60, "priceCurrency": "EUR", "url": "https://www.instagram.com/p/Dd8XFFZiHmO/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Crea il tuo centrotavola: tavola delle feste", "startDate": "2026-12-04T19:00:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=alventuno-centrotavola-2026-12-04", "description": "Due ore con Tanya di Florè per comporre un centrotavola da mettere in tavola a Natale. Materiali inclusi, e alla fine aperitivo con un cocktail a scelta e tagliere. Con il workshop della ghirlanda del 21 novembre i due costano 95 € invece di 110 €. Posti limitati, prenotazione obbligatoria con Vittoria al 349 282 4400.", "organizer": {"@type": "Organization", "name": "Al Ventuno", "url": "https://craftyclub.it/organizzatori/al-ventuno/"}, "performer": {"@type": "Person", "name": "Florè Bottega del Fiore"}, "endDate": "2026-12-04T21:00:00+01:00", "location": {"@type": "Place", "name": "Al Ventuno", "address": {"@type": "PostalAddress", "streetAddress": "Via Villanova 21", "addressLocality": "Pianfei", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/alventuno-pianfei-2026-11-02-1.jpg", "offers": {"@type": "Offer", "price": 55, "priceCurrency": "EUR", "url": "https://www.instagram.com/p/DfPcZm3NnIg/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Christmas Cookies Lab: biscotti decorati", "startDate": "2026-12-05T14:30:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=alterego-christmas-cookies-2026-12-05", "description": "Un pomeriggio per preparare e decorare biscotti di Natale con gli chef di Alter Ego, imparando ricette a sorpresa e portando a casa i biscotti in sacchettini regalo. Materiali e merenda condivisa sono inclusi. I bambini sono i benvenuti e partecipano gratis: la quota è solo per il genitore che li accompagna. Posti limitati, prenotazione obbligatoria al 346 1061470.", "organizer": {"@type": "Organization", "name": "Alter Ego", "url": "https://craftyclub.it/organizzatori/alter-ego/"}, "performer": {"@type": "Organization", "name": "Alter Ego"}, "endDate": "2026-12-05T17:30:00+01:00", "location": {"@type": "Place", "name": "Alter Ego", "address": {"@type": "PostalAddress", "streetAddress": "Via Bisalta 2", "addressLocality": "Pianfei", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/alterego-christmas-cookies-2026-12-05.jpg", "offers": {"@type": "Offer", "price": 25, "priceCurrency": "EUR", "url": "https://www.instagram.com/p/Dfw0noiObtT/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Laboratorio creativo: pittura, disegno e riciclo", "startDate": "2026-11-14T15:00:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=martaemaria-laboratorio-creativo-alba", "description": "Ogni sabato pomeriggio un laboratorio gratuito con un tema diverso: le bandierine colorate (14 novembre), il bastone della pioggia (21), un albero (28), le palline dell’albero di Natale (5 dicembre) e le decorazioni natalizie con materiali di riciclo (12 dicembre). Informazioni e prenotazioni su WhatsApp al 371 435 3766.", "organizer": {"@type": "Organization", "name": "Marta e Maria ODV", "url": "https://craftyclub.it/organizzatori/marta-e-maria-odv/"}, "performer": {"@type": "Organization", "name": "Marta e Maria ODV"}, "endDate": "2026-12-19T17:00:00+01:00", "location": {"@type": "Place", "name": "Salone di frazione Mussotto", "address": {"@type": "PostalAddress", "streetAddress": "Strada Guarene 9/a", "addressLocality": "Alba", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/generica-disegno-bambini.jpg", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR", "url": "https://www.csvcuneo.it/laboratori-creativi/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Decoriamo con la natura: addobbi di Natale", "startDate": "2026-12-06T14:30:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=parcomonviso-decoriamo-natura-2026-12-06", "description": "Laboratorio per creare addobbi di Natale con materiali naturali, guidati dagli operatori del parco e liberi di personalizzarli. Per bambini dai 5 ai 10 anni accompagnati da un adulto, che può partecipare; materiali inclusi. Gratuito, 10 posti per turno (se le richieste sono tante si aggiunge un turno alle 16:30), prenotazione su Eventbrite entro le 12 del giorno prima.", "organizer": {"@type": "Organization", "name": "Parco del Monviso", "url": "https://craftyclub.it/organizzatori/parco-del-monviso/"}, "performer": {"@type": "Organization", "name": "Parco del Monviso"}, "endDate": "2026-12-06T16:30:00+01:00", "location": {"@type": "Place", "name": "Museo Naturalistico del Fiume Po", "address": {"@type": "PostalAddress", "streetAddress": "Piazza Denina 5", "addressLocality": "Revello", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/parcomonviso-decoriamo-natura-2026-12-06.jpg", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR", "url": "https://www.eventbrite.it/e/biglietti-decoriamo-con-la-natura-al-museo-naturalistico-del-fiume-po-2002210904714", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Kintsugi contemporaneo: oro e furoshiki", "startDate": "2026-12-08T10:00:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=komorebi-kintsugi-bra-2026-12-08", "description": "Dopo un piccolo rituale del tè e un racconto sulla storia e la filosofia del kintsugi, si ripara una ceramica fino alla finitura con polvere dorata. Si chiude con un mini laboratorio di furoshiki per incartare il pezzo e portarlo a casa. Materiali, ceramica e tessuto inclusi, non serve esperienza; posti limitati, si prenota al 346 11 18 258 o in DM.", "organizer": {"@type": "Organization", "name": "Komorebi Lab", "url": "https://craftyclub.it/organizzatori/komorebi-lab/"}, "performer": {"@type": "Organization", "name": "Komorebi Lab"}, "endDate": "2026-12-08T13:00:00+01:00", "location": {"@type": "Place", "name": "Komorebi Lab", "address": {"@type": "PostalAddress", "streetAddress": "Via Vittorio Emanuele II 256", "addressLocality": "Bra", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/komorebi-kintsugi-bra-2026-12-08.jpg"}, {"@type": "Event", "name": "Candele di Natale: crea la tua candela", "startDate": "2026-12-09T20:30:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=movi-candele-natale-2026-12-09", "description": "Una serata con Philo Etico per creare la propria candela, scegliere la fragranza e decorarla a tema natalizio. Tisana inclusa (si porta una tazza da casa); posti limitati, iscrizioni da Emily al 366 460 7454.", "organizer": {"@type": "Organization", "name": "Movi Centallo", "url": "https://craftyclub.it/organizzatori/movi-centallo/"}, "performer": {"@type": "Person", "name": "Philo Etico"}, "endDate": "2026-12-09T22:30:00+01:00", "location": {"@type": "Place", "name": "Bar del Movi", "address": {"@type": "PostalAddress", "streetAddress": "Viale Vittorio Veneto 17", "addressLocality": "Centallo", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/movimentocentallo-2026-11-17-2.jpg", "offers": {"@type": "Offer", "price": 22, "priceCurrency": "EUR", "url": "https://www.instagram.com/p/Df2gAfDowyY/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Aperi Candle: candele di Natale", "startDate": "2026-12-10T18:30:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=bricabrac-candele-natale-2026-12-10", "description": "Un aperitivo vegetariano con laboratorio di candele natalizie guidato da Philo Etico, tra gnomi e funghetti di cera da portare a casa. Tutti i materiali sono inclusi. Posti limitati, prenotazione obbligatoria in DM a @bricabrac_cantineludiche.", "organizer": {"@type": "Organization", "name": "Bric a Brac", "url": "https://craftyclub.it/organizzatori/bric-a-brac/"}, "performer": {"@type": "Person", "name": "Philo Etico"}, "endDate": "2026-12-10", "location": {"@type": "Place", "name": "Peveragno (CN)", "address": {"@type": "PostalAddress", "streetAddress": "Peveragno (CN)", "addressLocality": "Peveragno", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/bricabrac-cantineludiche-2026-11-25-2.jpg", "offers": {"@type": "Offer", "price": 25, "priceCurrency": "EUR", "url": "https://www.instagram.com/p/DgKyxqCgenf/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Lab frasygiuste: dipingi la tua frase", "startDate": "2026-12-10T20:00:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=frasygiuste-giolitti-2026-12-10", "description": "Una serata di pittura che parte da una breve attività di introspezione con i colori, poi si sorteggia una delle frasi illustrate di frasygiuste e la si dipinge ad acrilico su un formato 13×18 cm, da portare a casa ed eventualmente incorniciare. Si può seguire la guida passo passo o dipingere liberamente. Per prenotare e chiedere informazioni si scrive in DM a @frasygiuste.", "organizer": {"@type": "Organization", "name": "Azienda Agricola Giolitti", "url": "https://craftyclub.it/organizzatori/azienda-agricola-giolitti/"}, "performer": {"@type": "Person", "name": "Frasy Giuste"}, "endDate": "2026-12-10T21:30:00+01:00", "location": {"@type": "Place", "name": "Azienda Agricola Giolitti", "address": {"@type": "PostalAddress", "streetAddress": "Azienda Agricola Giolitti", "addressLocality": "Verzuolo", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/frasygiuste-giolitti-2026-12-10.jpg"}, {"@type": "Event", "name": "Buffet natalizio: cucina per bambini", "startDate": "2026-12-12T09:00:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=movi-cucina-bimbi-2026-12-12", "description": "Torna la Cucina Bimbi del Movi in versione natalizia: una mattina per preparare insieme un buffet di Natale, con il pranzo incluso. Per bambine e bambini nati dal 2018 al 2020; posti limitati, info e iscrizioni da Anna al 351 970 9234.", "organizer": {"@type": "Organization", "name": "Movi Centallo", "url": "https://craftyclub.it/organizzatori/movi-centallo/"}, "performer": {"@type": "Organization", "name": "Movi Centallo"}, "endDate": "2026-12-12T13:00:00+01:00", "location": {"@type": "Place", "name": "Bar del Movi", "address": {"@type": "PostalAddress", "streetAddress": "Viale Vittorio Veneto 17", "addressLocality": "Centallo", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/movimentocentallo-2026-11-15-3.jpg", "offers": {"@type": "Offer", "price": 10, "priceCurrency": "EUR", "url": "https://www.instagram.com/p/DfweERVoNiN/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Cartolina di Natale: biglietto ad acquerello", "startDate": "2026-12-12T10:00:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=movi-cartolina-natale-2026-12-12", "description": "Un sabato mattina con l’illustratrice Giulia Otta per dipingere ad acquerello un biglietto d’auguri di Natale curato e decorato. Adatto a tutti i livelli; posti limitati, info e iscrizioni da Arianna al 348 112 3051.", "organizer": {"@type": "Organization", "name": "Movi Centallo", "url": "https://craftyclub.it/organizzatori/movi-centallo/"}, "performer": {"@type": "Person", "name": "Giulia Otta"}, "endDate": "2026-12-12T12:00:00+01:00", "location": {"@type": "Place", "name": "Bar del Movi", "address": {"@type": "PostalAddress", "streetAddress": "Viale Vittorio Veneto 17", "addressLocality": "Centallo", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/movimentocentallo-2026-11-24-0.jpg", "offers": {"@type": "Offer", "price": 22, "priceCurrency": "EUR", "url": "https://www.instagram.com/p/DgH3shOoRT8/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Cucito a Merenda: fiocchi di Natale", "startDate": "2026-12-12T14:30:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=alterego-cucito-natale-2026-12-12", "description": "Torna all’Alter Ego Cucito a Merenda con Denise de L’Isola di Pic Pic: un pomeriggio in cui si cuciono fiocchi di Natale, adatto anche a chi non ha mai usato la macchina per cucire. Materiali e merenda inclusi; si prenota sullo shop di L’Isola di Pic Pic, su WhatsApp al 346 106 1470 o in DM a @lisoladipicpic.", "organizer": {"@type": "Organization", "name": "Alter Ego", "url": "https://craftyclub.it/organizzatori/alter-ego/"}, "performer": {"@type": "Person", "name": "L’Isola di Pic Pic"}, "endDate": "2026-12-12T17:30:00+01:00", "location": {"@type": "Place", "name": "Alter Ego", "address": {"@type": "PostalAddress", "streetAddress": "Via Bisalta 2", "addressLocality": "Pianfei", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/lisoladipicpic-2026-10-27-1.jpg", "offers": {"@type": "Offer", "price": 65, "priceCurrency": "EUR", "url": "https://lisoladipicpic.it/products/workshop-fiocco-natalizio-pianfei-copia", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Profumi d’inverno: decorazioni naturali di Natale", "startDate": "2026-12-12T15:00:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=valverbe-profumi-inverno-2026-12-12", "description": "Un pomeriggio per comporre decorazioni natalizie per la casa o da regalare con pino, pigne, pungitopo e altri elementi naturali del giardino di Valverbe, più qualche origami con la carta filtro delle tisane; si lavora sorseggiando una tisana. Costa 15 € a persona per adulti e bambini che lavorano da soli, mentre il bambino che partecipa insieme a un adulto non paga. Prenotazione al 377 085 6179 o a eventi@valverbe.it.", "organizer": {"@type": "Organization", "name": "Valverbe", "url": "https://craftyclub.it/organizzatori/valverbe/"}, "performer": {"@type": "Organization", "name": "Valverbe"}, "endDate": "2026-12-12T17:00:00+01:00", "location": {"@type": "Place", "name": "Valverbe", "address": {"@type": "PostalAddress", "streetAddress": "Via Prato 9", "addressLocality": "Melle", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/valverbe-profumi-inverno-2026-12-12.jpg", "offers": {"@type": "Offer", "price": 15, "priceCurrency": "EUR", "url": "https://valverbe.it/evento/laboratorio-profumi-dinverno-2/", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Workshop di acquerello: biglietti di Natale", "startDate": "2026-12-15T18:30:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=melograno-acquerello-natale-2026-12-15", "description": "Con Vanessa si dipingono ad acquerello uno o due biglietti di auguri natalizi, da regalare o tenere per sé. Non serve esperienza di pittura e la serata si chiude con un piccolo aperitivo. Posti limitati, iscrizioni online su ilmelogranoscs.segresta.it.", "organizer": {"@type": "Organization", "name": "Cooperativa Il Melograno", "url": "https://craftyclub.it/organizzatori/cooperativa-il-melograno/"}, "performer": {"@type": "Organization", "name": "Cooperativa Il Melograno"}, "endDate": "2026-12-15T20:30:00+01:00", "location": {"@type": "Place", "name": "Officina 111", "address": {"@type": "PostalAddress", "streetAddress": "Piazza Maggiore 3", "addressLocality": "Mondovì", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/generica-acquerello.jpg", "offers": {"@type": "Offer", "price": 20, "priceCurrency": "EUR", "url": "https://ilmelogranoscs.segresta.it", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}, {"@type": "Event", "name": "Acquerelli di Natale: un regalo dipinto", "startDate": "2026-12-17", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=bricabrac-acquerelli-natale-2026-12-17", "description": "Una serata ad acquerello con Beatrice Bianco per dipingere un piccolo regalo di Natale personalizzato. Per orario, prezzo e prenotazioni si scrive in DM a @bricabrac_cantineludiche.", "organizer": {"@type": "Organization", "name": "Bric a Brac", "url": "https://craftyclub.it/organizzatori/bric-a-brac/"}, "performer": {"@type": "Person", "name": "Beatrice Bianco"}, "endDate": "2026-12-17", "location": {"@type": "Place", "name": "Peveragno (CN)", "address": {"@type": "PostalAddress", "streetAddress": "Peveragno (CN)", "addressLocality": "Peveragno", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/bricabrac-cantineludiche-2026-10-22-1.jpg"}, {"@type": "Event", "name": "Bosco dell’Alevè: escursione invernale", "startDate": "2026-12-20T09:30:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "url": "https://craftyclub.it/#evento=parcomonviso-aleve-2026-12-20", "description": "Escursione guidata ad anello nella grande cembreta della valle Varaita, fino ai laghi Secco e Bagnour, a piedi o con le ciaspole a seconda della neve: circa 8 km e 650 m di dislivello. Per escursionisti e famiglie con figli dai 12 anni. Gratuita, 15 posti, prenotazione su Eventbrite entro le 12 del giorno prima.", "organizer": {"@type": "Organization", "name": "Parco del Monviso", "url": "https://craftyclub.it/organizzatori/parco-del-monviso/"}, "performer": {"@type": "Organization", "name": "Parco del Monviso"}, "endDate": "2026-12-20T15:30:00+01:00", "location": {"@type": "Place", "name": "Ritrovo a Villaretto", "address": {"@type": "PostalAddress", "streetAddress": "Ritrovo a Villaretto", "addressLocality": "Casteldelfino", "addressRegion": "Piemonte", "addressCountry": "IT"}}, "image": "https://craftyclub.it/img/eventi/parcomonviso-aleve-2026-12-20.jpg", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR", "url": "https://www.eventbrite.it/e/biglietti-escursione-invernale-nel-bosco-dellaleve-2002212094272", "validFrom": "2026-11-30", "availability": "https://schema.org/InStock"}}]}</script>
 <script>window.CC_ZONE={"places": ["pcn"], "label": "provincia di Cuneo", "prep": "in"};</script>
 </head>
 <body>
@@ -455,6 +462,9 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
       <button class="calbtn" id="calBtn" type="button" aria-label="Calendario dei workshop">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="14.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="14.5" r="1" fill="currentColor" stroke="none"/></svg>
       </button>
+      <button class="calbtn" id="mapBtn" type="button" aria-label="Mappa dei workshop">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg>
+      </button>
       <div class="tipo-seg" role="group" aria-label="Workshop, corsi o altre attività">
         <button type="button" data-tipo="workshop" aria-pressed="false">Workshop</button>
         <button type="button" data-tipo="corso" aria-pressed="false">Corsi</button>
@@ -480,7 +490,7 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
     <h2 id="listTitle">In programma a Torino</h2>
     <small id="listCount"></small>
   </div>
-  <div class="cards" id="cards"><!--seo--><script>document.documentElement.classList.add("cc-js")</script><style>.cc-js .seo-static{display:none}</style><div class="seo-static"><h2>Workshop e corsi in provincia di Cuneo</h2><ul><li><h3><a href="#evento=magicopaese-decora-natale-2026-11-21">Decora il tuo Natale: la tazza natalizia</a></h3><p>Per famiglie · da sabato 21 novembre a domenica 20 dicembre, 10:00–17:00 · Govone (CN) · 8 € · con Il Magico Paese di Natale</p><p>Dentro il Castello Reale, durante il Magico Paese di Natale, i bambini decorano la propria tazza natalizia seguiti da un’illustratrice e la portano a casa. Dura circa mezz’ora, è adatto dai 3 anni e i genitori non devono restare; serve un biglietto per ogni partecipante. Si svolge nei weekend fino al 20 dicembre (anche lunedì 7 e martedì 8 dicembre), dalle 10 alle 17, con turni da prenotare online.</p></li><li><h3><a href="#evento=melograno-lalababy-mondovi-2026-11-16">Lalababy: musica per i più piccoli</a></h3><p>Per famiglie · da lunedì 16 novembre a lunedì 14 dicembre, ogni lunedì, 16:45–18:30 · Mondovì (CN) · 45 € per 4 incontri · con Cooperativa Il Melograno</p><p>Un laboratorio ludico-musicale per bambini da 0 a 36 mesi con un genitore, tra suoni, ritmo e movimento. Quattro lunedì dal 16 novembre al 14 dicembre (escluso il 7 dicembre): 16:45–17:30 per 0–12 mesi, 17:45–18:30 per 12–36 mesi. Iscrizioni su ilmelogranoscs.segresta.it, allo 0171 697955 o a labs@ilmelogranocuneo.it.</p></li><li><h3><a href="#evento=montagnedilana-clutch-bag-2026-11-24">Corso di uncinetto: la clutch bag</a></h3><p>Tessile · da martedì 24 novembre a martedì 1 dicembre, 17:30–19:30 · Lagnasco (CN) · 30 € · con Montagne di Lana</p><p>In due martedì, il 24 novembre e il 1° dicembre, si realizza all’uncinetto una clutch per le feste. Livello facile; il materiale si acquista in laboratorio e non è compreso nel prezzo. Info e iscrizioni a montagnedilana@gmail.com o al 347 621 0450.</p></li><li><h3><a href="#evento=movi-club-libro-2026-12-02">Club del libro: incontro di dicembre</a></h3><p>Carta e scrittura · mercoledì 2 dicembre · Centallo (CN) · con Movi Centallo</p><p>Un incontro del club del libro del Movi di Centallo per parlare insieme di letture. Orario e libro del mese si chiedono in DM a @movimentocentallo.</p></li><li><h3><a href="#evento=melograno-fumettiamo-2026-11-04">Fumettiamo: corso di fumetti</a></h3><p>Per famiglie · da mercoledì 4 novembre a mercoledì 9 dicembre, ogni mercoledì, 16:30–18:30 · Mondovì (CN) · 120 € per 6 incontri · con Cooperativa Il Melograno</p><p>Un corso di fumetti per bambini dagli 8 anni, tra disegno, personaggi e storie da inventare: sei mercoledì, dal 4 novembre al 9 dicembre. Iscrizioni sul portale ilmelogranoscs.segresta.it, allo 0171 697955 o a labs@ilmelogranocuneo.it.</p></li><li><h3><a href="#evento=melograno-barbachef-mondovi-2026-11-12">Barbachef: cucina per bambini</a></h3><p>Per famiglie · da giovedì 12 novembre a giovedì 3 dicembre, ogni giovedì, 17:30–18:30 · Mondovì (CN) · con Cooperativa Il Melograno</p><p>Il laboratorio di cucina per bambini arriva a Mondovì: quattro giovedì, dal 12 novembre al 3 dicembre, per sperimentare ricette, impasti e creazioni golose. Iscrizioni sul portale ilmelogranoscs.segresta.it, allo 0171 697955 o a labs@ilmelogranocuneo.it.</p></li><li><h3><a href="#evento=movi-salotto-cucito-2026-11-26">Salotto: club di cucito natalizio</a></h3><p>Tessile · da giovedì 26 novembre a giovedì 17 dicembre, 20:30–22:30 · Centallo (CN) · Gratis · con Movi Centallo</p><p>Serate libere al Bar del Movi per portare il proprio lavoro a maglia, all’uncinetto o di cucito e farlo in compagnia, in vista dei regali di Natale. Il 26 novembre e il 3, 10 e 17 dicembre; partecipazione libera e gratuita, senza prenotazione. Info da Matilde al 370 348 7472.</p></li><li><h3><a href="#evento=labceramicamanta-aperitivo-natale-2026-12-04">Aperitivo e ceramica: serata di Natale</a></h3><p>Ceramica · venerdì 4 dicembre · Manta (CN) · 60 € · con Laboratorio di Ceramica a Manta</p><p>Una serata natalizia con aperitivo nel laboratorio di Gisel López a Manta. Si crea un pezzo in ceramica che viene cotto e smaltato in laboratorio e si ritira dopo qualche settimana. Dura circa due ore e mezza o tre, non serve esperienza; posti limitati, si prenota in DM o su WhatsApp al 347 530 3663.</p></li><li><h3><a href="#evento=alventuno-centrotavola-2026-12-04">Crea il tuo centrotavola: tavola delle feste</a></h3><p>Piante · venerdì 4 dicembre, 19:00–21:00 · Pianfei (CN) · 55 € · con Florè Bottega del Fiore per Al Ventuno</p><p>Due ore con Tanya di Florè per comporre un centrotavola da mettere in tavola a Natale. Materiali inclusi, e alla fine aperitivo con un cocktail a scelta e tagliere. Con il workshop della ghirlanda del 21 novembre i due costano 95 € invece di 110 €. Posti limitati, prenotazione obbligatoria con Vittoria al 349 282 4400.</p></li><li><h3><a href="#evento=alterego-christmas-cookies-2026-12-05">Christmas Cookies Lab: biscotti decorati</a></h3><p>Cucina · sabato 5 dicembre, 14:30–17:30 · Pianfei (CN) · 25 € · con Alter Ego</p><p>Un pomeriggio per preparare e decorare biscotti di Natale con gli chef di Alter Ego, imparando ricette a sorpresa e portando a casa i biscotti in sacchettini regalo. Materiali e merenda condivisa sono inclusi. I bambini sono i benvenuti e partecipano gratis: la quota è solo per il genitore che li accompagna. Posti limitati, prenotazione obbligatoria al 346 1061470.</p></li><li><h3><a href="#evento=martaemaria-laboratorio-creativo-alba">Laboratorio creativo: pittura, disegno e riciclo</a></h3><p>Pittura · da sabato 14 novembre a sabato 19 dicembre, ogni sabato, 15:00–17:00 · Alba (CN) · Gratis · con Marta e Maria ODV</p><p>Ogni sabato pomeriggio un laboratorio gratuito con un tema diverso: le bandierine colorate (14 novembre), il bastone della pioggia (21), un albero (28), le palline dell’albero di Natale (5 dicembre) e le decorazioni natalizie con materiali di riciclo (12 dicembre). Informazioni e prenotazioni su WhatsApp al 371 435 3766.</p></li><li><h3><a href="#evento=parcomonviso-decoriamo-natura-2026-12-06">Decoriamo con la natura: addobbi di Natale</a></h3><p>Per famiglie · domenica 6 dicembre, 14:30–16:30 · Revello (CN) · Gratis · con Parco del Monviso</p><p>Laboratorio per creare addobbi di Natale con materiali naturali, guidati dagli operatori del parco e liberi di personalizzarli. Per bambini dai 5 ai 10 anni accompagnati da un adulto, che può partecipare; materiali inclusi. Gratuito, 10 posti per turno (se le richieste sono tante si aggiunge un turno alle 16:30), prenotazione su Eventbrite entro le 12 del giorno prima.</p></li><li><h3><a href="#evento=komorebi-kintsugi-bra-2026-12-08">Kintsugi contemporaneo: oro e furoshiki</a></h3><p>Ceramica · martedì 8 dicembre, 10:00–13:00 · Bra (CN) · con Komorebi Lab</p><p>Dopo un piccolo rituale del tè e un racconto sulla storia e la filosofia del kintsugi, si ripara una ceramica fino alla finitura con polvere dorata. Si chiude con un mini laboratorio di furoshiki per incartare il pezzo e portarlo a casa. Materiali, ceramica e tessuto inclusi, non serve esperienza; posti limitati, si prenota al 346 11 18 258 o in DM.</p></li><li><h3><a href="#evento=movi-candele-natale-2026-12-09">Candele di Natale: crea la tua candela</a></h3><p>Altro · mercoledì 9 dicembre, 20:30–22:30 · Centallo (CN) · 22 € · con Philo Etico per Movi Centallo</p><p>Una serata con Philo Etico per creare la propria candela, scegliere la fragranza e decorarla a tema natalizio. Tisana inclusa (si porta una tazza da casa); posti limitati, iscrizioni da Emily al 366 460 7454.</p></li><li><h3><a href="#evento=frasygiuste-giolitti-2026-12-10">Lab frasygiuste: dipingi la tua frase</a></h3><p>Pittura · giovedì 10 dicembre, 20:00–21:30 · Verzuolo (CN) · con Frasygiuste per Azienda Agricola Giolitti</p><p>Una serata di pittura che parte da una breve attività di introspezione con i colori, poi si sorteggia una delle frasi illustrate di frasygiuste e la si dipinge ad acrilico su un formato 13×18 cm, da portare a casa ed eventualmente incorniciare. Si può seguire la guida passo passo o dipingere liberamente. Per prenotare e chiedere informazioni si scrive in DM a @frasygiuste.</p></li><li><h3><a href="#evento=movi-cucina-bimbi-2026-12-12">Buffet natalizio: cucina per bambini</a></h3><p>Per famiglie · sabato 12 dicembre, 09:00–13:00 · Centallo (CN) · 10 € · con Movi Centallo</p><p>Torna la Cucina Bimbi del Movi in versione natalizia: una mattina per preparare insieme un buffet di Natale, con il pranzo incluso. Per bambine e bambini nati dal 2018 al 2020; posti limitati, info e iscrizioni da Anna al 351 970 9234.</p></li><li><h3><a href="#evento=movi-cartolina-natale-2026-12-12">Cartolina di Natale: biglietto ad acquerello</a></h3><p>Pittura · sabato 12 dicembre, 10:00–12:00 · Centallo (CN) · 22 € · con Giulia Otta per Movi Centallo</p><p>Un sabato mattina con l’illustratrice Giulia Otta per dipingere ad acquerello un biglietto d’auguri di Natale curato e decorato. Adatto a tutti i livelli; posti limitati, info e iscrizioni da Arianna al 348 112 3051.</p></li><li><h3><a href="#evento=alterego-cucito-natale-2026-12-12">Cucito a Merenda: fiocchi di Natale</a></h3><p>Tessile · sabato 12 dicembre, 14:30–17:30 · Pianfei (CN) · 65 € · con L’Isola di Pic Pic per Alter Ego</p><p>Torna all’Alter Ego Cucito a Merenda con Denise de L’Isola di Pic Pic: un pomeriggio in cui si cuciono fiocchi di Natale, adatto anche a chi non ha mai usato la macchina per cucire. Materiali e merenda inclusi; si prenota sullo shop di L’Isola di Pic Pic, su WhatsApp al 346 106 1470 o in DM a @lisoladipicpic.</p></li><li><h3><a href="#evento=valverbe-profumi-inverno-2026-12-12">Profumi d’inverno: decorazioni naturali di Natale</a></h3><p>Piante · sabato 12 dicembre, 15:00–17:00 · Melle (CN) · 15 € · con Valverbe</p><p>Un pomeriggio per comporre decorazioni natalizie per la casa o da regalare con pino, pigne, pungitopo e altri elementi naturali del giardino di Valverbe, più qualche origami con la carta filtro delle tisane; si lavora sorseggiando una tisana. Costa 15 € a persona per adulti e bambini che lavorano da soli, mentre il bambino che partecipa insieme a un adulto non paga. Prenotazione al 377 085 6179 o a eventi@valverbe.it.</p></li><li><h3><a href="#evento=melograno-acquerello-natale-2026-12-15">Workshop di acquerello: biglietti di Natale</a></h3><p>Pittura · martedì 15 dicembre, 18:30–20:30 · Mondovì (CN) · 20 € · con Cooperativa Il Melograno</p><p>Con Vanessa si dipingono ad acquerello uno o due biglietti di auguri natalizi, da regalare o tenere per sé. Non serve esperienza di pittura e la serata si chiude con un piccolo aperitivo. Posti limitati, iscrizioni online su ilmelogranoscs.segresta.it.</p></li><li><h3><a href="#evento=parcomonviso-aleve-2026-12-20">Bosco dell’Alevè: escursione invernale</a></h3><p>Movimento · domenica 20 dicembre, 09:30–15:30 · Casteldelfino (CN) · Gratis · con Parco del Monviso</p><p>Escursione guidata ad anello nella grande cembreta della valle Varaita, fino ai laghi Secco e Bagnour, a piedi o con le ciaspole a seconda della neve: circa 8 km e 650 m di dislivello. Per escursionisti e famiglie con figli dai 12 anni. Gratuita, 15 posti, prenotazione su Eventbrite entro le 12 del giorno prima.</p></li><li><h3><a href="#evento=labceramicamanta-lezioni">Lezioni di ceramica: al tuo ritmo</a></h3><p>Ceramica · Data a scelta · Manta (CN) · 125 € per 4 lezioni · con Laboratorio di Ceramica a Manta</p><p>Lezioni di ceramica senza giorni fissi: si sceglie quando venire, una o due volte a settimana o ogni 15 giorni. Pacchetti da 4 lezioni (125 €), 8 (220 €) o 10 (250 €); la prima lezione di prova è gratuita. Info e prenotazioni in DM o su WhatsApp al 347 530 3663.</p></li><li><h3><a href="#evento=museodellacasa-pittura-olio">Impara a dipingere: corso di pittura a olio</a></h3><p>Pittura · Ogni martedì · Mondovì (CN) · con Dalid Baez per Museo Della Casa</p><p>Cinque martedì sera nella sala storica del museo con la pittrice Dalid Baez, dalla prima macchia di colore a un quadro a olio firmato. Per adulti, anche senza esperienza, al massimo 8 posti; tele, colori e pennelli sono inclusi e alla fine le opere vengono esposte. Comincia a novembre; prenotazione al 338 487 6448.</p></li><li><h3><a href="#evento=lautin-cantina-barge">Vino e pietra: visita in cantina e assaggio</a></h3><p>Degustazioni · Data a scelta, 10:30 · Barge (CN) · da 25 € · con L’Autin</p><p>Una visita alle vigne e alla cantina ai piedi del Monviso con degustazione di vini biologici abbinati a specialità del territorio. Da 25 a 35 €; turni alle 10:30 e alle 15 quasi tutti i giorni fino al 27 dicembre, da prenotare su Eventbrite o su lautin.it.</p></li></ul></div><!--/seo--></div>
+  <div class="cards" id="cards"><!--seo--><script>document.documentElement.classList.add("cc-js")</script><style>.cc-js .seo-static{display:none}</style><div class="seo-static"><h2>Workshop e corsi in provincia di Cuneo</h2><ul><li><h3><a href="#evento=magicopaese-decora-natale-2026-11-21">Decora il tuo Natale: la tazza natalizia</a></h3><p>Per famiglie · da sabato 21 novembre a domenica 20 dicembre, 10:00–17:00 · Govone (CN) · 8 € · con Il Magico Paese di Natale</p><p>Dentro il Castello Reale, durante il Magico Paese di Natale, i bambini decorano la propria tazza natalizia seguiti da un’illustratrice e la portano a casa. Dura circa mezz’ora, è adatto dai 3 anni e i genitori non devono restare; serve un biglietto per ogni partecipante. Si svolge nei weekend fino al 20 dicembre (anche lunedì 7 e martedì 8 dicembre), dalle 10 alle 17, con turni da prenotare online.</p></li><li><h3><a href="#evento=melograno-lalababy-mondovi-2026-11-16">Lalababy: musica per i più piccoli</a></h3><p>Per famiglie · da lunedì 16 novembre a lunedì 14 dicembre, ogni lunedì, 16:45–18:30 · Mondovì (CN) · 45 € per 4 incontri · con Cooperativa Il Melograno</p><p>Un laboratorio ludico-musicale per bambini da 0 a 36 mesi con un genitore, tra suoni, ritmo e movimento. Quattro lunedì dal 16 novembre al 14 dicembre (escluso il 7 dicembre): 16:45–17:30 per 0–12 mesi, 17:45–18:30 per 12–36 mesi. Iscrizioni su ilmelogranoscs.segresta.it, allo 0171 697955 o a labs@ilmelogranocuneo.it.</p></li><li><h3><a href="#evento=montagnedilana-clutch-bag-2026-11-24">Corso di uncinetto: la clutch bag</a></h3><p>Tessile · da martedì 24 novembre a martedì 1 dicembre, 17:30–19:30 · Lagnasco (CN) · 30 € · con Montagne di Lana</p><p>In due martedì, il 24 novembre e il 1° dicembre, si realizza all’uncinetto una clutch per le feste. Livello facile; il materiale si acquista in laboratorio e non è compreso nel prezzo. Info e iscrizioni a montagnedilana@gmail.com o al 347 621 0450.</p></li><li><h3><a href="#evento=movi-club-libro-2026-12-02">Club del libro: incontro di dicembre</a></h3><p>Carta e scrittura · mercoledì 2 dicembre · Centallo (CN) · con Movi Centallo</p><p>Un incontro del club del libro del Movi di Centallo per parlare insieme di letture. Orario e libro del mese si chiedono in DM a @movimentocentallo.</p></li><li><h3><a href="#evento=melograno-fumettiamo-2026-11-04">Fumettiamo: corso di fumetti</a></h3><p>Per famiglie · da mercoledì 4 novembre a mercoledì 9 dicembre, ogni mercoledì, 16:30–18:30 · Mondovì (CN) · 120 € per 6 incontri · con Cooperativa Il Melograno</p><p>Un corso di fumetti per bambini dagli 8 anni, tra disegno, personaggi e storie da inventare: sei mercoledì, dal 4 novembre al 9 dicembre. Iscrizioni sul portale ilmelogranoscs.segresta.it, allo 0171 697955 o a labs@ilmelogranocuneo.it.</p></li><li><h3><a href="#evento=melograno-barbachef-mondovi-2026-11-12">Barbachef: cucina per bambini</a></h3><p>Per famiglie · da giovedì 12 novembre a giovedì 3 dicembre, ogni giovedì, 17:30–18:30 · Mondovì (CN) · con Cooperativa Il Melograno</p><p>Il laboratorio di cucina per bambini arriva a Mondovì: quattro giovedì, dal 12 novembre al 3 dicembre, per sperimentare ricette, impasti e creazioni golose. Iscrizioni sul portale ilmelogranoscs.segresta.it, allo 0171 697955 o a labs@ilmelogranocuneo.it.</p></li><li><h3><a href="#evento=movi-salotto-cucito-2026-11-26">Salotto: club di cucito natalizio</a></h3><p>Tessile · da giovedì 26 novembre a giovedì 17 dicembre, 20:30–22:30 · Centallo (CN) · Gratis · con Movi Centallo</p><p>Serate libere al Bar del Movi per portare il proprio lavoro a maglia, all’uncinetto o di cucito e farlo in compagnia, in vista dei regali di Natale. Il 26 novembre e il 3, 10 e 17 dicembre; partecipazione libera e gratuita, senza prenotazione. Info da Matilde al 370 348 7472.</p></li><li><h3><a href="#evento=labceramicamanta-aperitivo-natale-2026-12-04">Aperitivo e ceramica: serata di Natale</a></h3><p>Ceramica · venerdì 4 dicembre · Manta (CN) · 60 € · con Laboratorio di Ceramica a Manta</p><p>Una serata natalizia con aperitivo nel laboratorio di Gisel López a Manta. Si crea un pezzo in ceramica che viene cotto e smaltato in laboratorio e si ritira dopo qualche settimana. Dura circa due ore e mezza o tre, non serve esperienza; posti limitati, si prenota in DM o su WhatsApp al 347 530 3663.</p></li><li><h3><a href="#evento=alventuno-centrotavola-2026-12-04">Crea il tuo centrotavola: tavola delle feste</a></h3><p>Piante · venerdì 4 dicembre, 19:00–21:00 · Pianfei (CN) · 55 € · con Florè Bottega del Fiore per Al Ventuno</p><p>Due ore con Tanya di Florè per comporre un centrotavola da mettere in tavola a Natale. Materiali inclusi, e alla fine aperitivo con un cocktail a scelta e tagliere. Con il workshop della ghirlanda del 21 novembre i due costano 95 € invece di 110 €. Posti limitati, prenotazione obbligatoria con Vittoria al 349 282 4400.</p></li><li><h3><a href="#evento=alterego-christmas-cookies-2026-12-05">Christmas Cookies Lab: biscotti decorati</a></h3><p>Cucina · sabato 5 dicembre, 14:30–17:30 · Pianfei (CN) · 25 € · con Alter Ego</p><p>Un pomeriggio per preparare e decorare biscotti di Natale con gli chef di Alter Ego, imparando ricette a sorpresa e portando a casa i biscotti in sacchettini regalo. Materiali e merenda condivisa sono inclusi. I bambini sono i benvenuti e partecipano gratis: la quota è solo per il genitore che li accompagna. Posti limitati, prenotazione obbligatoria al 346 1061470.</p></li><li><h3><a href="#evento=martaemaria-laboratorio-creativo-alba">Laboratorio creativo: pittura, disegno e riciclo</a></h3><p>Pittura · da sabato 14 novembre a sabato 19 dicembre, ogni sabato, 15:00–17:00 · Alba (CN) · Gratis · con Marta e Maria ODV</p><p>Ogni sabato pomeriggio un laboratorio gratuito con un tema diverso: le bandierine colorate (14 novembre), il bastone della pioggia (21), un albero (28), le palline dell’albero di Natale (5 dicembre) e le decorazioni natalizie con materiali di riciclo (12 dicembre). Informazioni e prenotazioni su WhatsApp al 371 435 3766.</p></li><li><h3><a href="#evento=parcomonviso-decoriamo-natura-2026-12-06">Decoriamo con la natura: addobbi di Natale</a></h3><p>Per famiglie · domenica 6 dicembre, 14:30–16:30 · Revello (CN) · Gratis · con Parco del Monviso</p><p>Laboratorio per creare addobbi di Natale con materiali naturali, guidati dagli operatori del parco e liberi di personalizzarli. Per bambini dai 5 ai 10 anni accompagnati da un adulto, che può partecipare; materiali inclusi. Gratuito, 10 posti per turno (se le richieste sono tante si aggiunge un turno alle 16:30), prenotazione su Eventbrite entro le 12 del giorno prima.</p></li><li><h3><a href="#evento=komorebi-kintsugi-bra-2026-12-08">Kintsugi contemporaneo: oro e furoshiki</a></h3><p>Ceramica · martedì 8 dicembre, 10:00–13:00 · Bra (CN) · con Komorebi Lab</p><p>Dopo un piccolo rituale del tè e un racconto sulla storia e la filosofia del kintsugi, si ripara una ceramica fino alla finitura con polvere dorata. Si chiude con un mini laboratorio di furoshiki per incartare il pezzo e portarlo a casa. Materiali, ceramica e tessuto inclusi, non serve esperienza; posti limitati, si prenota al 346 11 18 258 o in DM.</p></li><li><h3><a href="#evento=movi-candele-natale-2026-12-09">Candele di Natale: crea la tua candela</a></h3><p>Altro · mercoledì 9 dicembre, 20:30–22:30 · Centallo (CN) · 22 € · con Philo Etico per Movi Centallo</p><p>Una serata con Philo Etico per creare la propria candela, scegliere la fragranza e decorarla a tema natalizio. Tisana inclusa (si porta una tazza da casa); posti limitati, iscrizioni da Emily al 366 460 7454.</p></li><li><h3><a href="#evento=bricabrac-candele-natale-2026-12-10">Aperi Candle: candele di Natale</a></h3><p>Altro · giovedì 10 dicembre, 18:30 · Peveragno (CN) · 25 € · con Philo Etico per Bric a Brac</p><p>Un aperitivo vegetariano con laboratorio di candele natalizie guidato da Philo Etico, tra gnomi e funghetti di cera da portare a casa. Tutti i materiali sono inclusi. Posti limitati, prenotazione obbligatoria in DM a @bricabrac_cantineludiche.</p></li><li><h3><a href="#evento=frasygiuste-giolitti-2026-12-10">Lab frasygiuste: dipingi la tua frase</a></h3><p>Pittura · giovedì 10 dicembre, 20:00–21:30 · Verzuolo (CN) · con Frasy Giuste per Azienda Agricola Giolitti</p><p>Una serata di pittura che parte da una breve attività di introspezione con i colori, poi si sorteggia una delle frasi illustrate di frasygiuste e la si dipinge ad acrilico su un formato 13×18 cm, da portare a casa ed eventualmente incorniciare. Si può seguire la guida passo passo o dipingere liberamente. Per prenotare e chiedere informazioni si scrive in DM a @frasygiuste.</p></li><li><h3><a href="#evento=movi-cucina-bimbi-2026-12-12">Buffet natalizio: cucina per bambini</a></h3><p>Per famiglie · sabato 12 dicembre, 09:00–13:00 · Centallo (CN) · 10 € · con Movi Centallo</p><p>Torna la Cucina Bimbi del Movi in versione natalizia: una mattina per preparare insieme un buffet di Natale, con il pranzo incluso. Per bambine e bambini nati dal 2018 al 2020; posti limitati, info e iscrizioni da Anna al 351 970 9234.</p></li><li><h3><a href="#evento=movi-cartolina-natale-2026-12-12">Cartolina di Natale: biglietto ad acquerello</a></h3><p>Pittura · sabato 12 dicembre, 10:00–12:00 · Centallo (CN) · 22 € · con Giulia Otta per Movi Centallo</p><p>Un sabato mattina con l’illustratrice Giulia Otta per dipingere ad acquerello un biglietto d’auguri di Natale curato e decorato. Adatto a tutti i livelli; posti limitati, info e iscrizioni da Arianna al 348 112 3051.</p></li><li><h3><a href="#evento=alterego-cucito-natale-2026-12-12">Cucito a Merenda: fiocchi di Natale</a></h3><p>Tessile · sabato 12 dicembre, 14:30–17:30 · Pianfei (CN) · 65 € · con L’Isola di Pic Pic per Alter Ego</p><p>Torna all’Alter Ego Cucito a Merenda con Denise de L’Isola di Pic Pic: un pomeriggio in cui si cuciono fiocchi di Natale, adatto anche a chi non ha mai usato la macchina per cucire. Materiali e merenda inclusi; si prenota sullo shop di L’Isola di Pic Pic, su WhatsApp al 346 106 1470 o in DM a @lisoladipicpic.</p></li><li><h3><a href="#evento=valverbe-profumi-inverno-2026-12-12">Profumi d’inverno: decorazioni naturali di Natale</a></h3><p>Piante · sabato 12 dicembre, 15:00–17:00 · Melle (CN) · 15 € · con Valverbe</p><p>Un pomeriggio per comporre decorazioni natalizie per la casa o da regalare con pino, pigne, pungitopo e altri elementi naturali del giardino di Valverbe, più qualche origami con la carta filtro delle tisane; si lavora sorseggiando una tisana. Costa 15 € a persona per adulti e bambini che lavorano da soli, mentre il bambino che partecipa insieme a un adulto non paga. Prenotazione al 377 085 6179 o a eventi@valverbe.it.</p></li><li><h3><a href="#evento=melograno-acquerello-natale-2026-12-15">Workshop di acquerello: biglietti di Natale</a></h3><p>Pittura · martedì 15 dicembre, 18:30–20:30 · Mondovì (CN) · 20 € · con Cooperativa Il Melograno</p><p>Con Vanessa si dipingono ad acquerello uno o due biglietti di auguri natalizi, da regalare o tenere per sé. Non serve esperienza di pittura e la serata si chiude con un piccolo aperitivo. Posti limitati, iscrizioni online su ilmelogranoscs.segresta.it.</p></li><li><h3><a href="#evento=bricabrac-acquerelli-natale-2026-12-17">Acquerelli di Natale: un regalo dipinto</a></h3><p>Pittura · giovedì 17 dicembre · Peveragno (CN) · con Beatrice Bianco per Bric a Brac</p><p>Una serata ad acquerello con Beatrice Bianco per dipingere un piccolo regalo di Natale personalizzato. Per orario, prezzo e prenotazioni si scrive in DM a @bricabrac_cantineludiche.</p></li><li><h3><a href="#evento=parcomonviso-aleve-2026-12-20">Bosco dell’Alevè: escursione invernale</a></h3><p>Movimento · domenica 20 dicembre, 09:30–15:30 · Casteldelfino (CN) · Gratis · con Parco del Monviso</p><p>Escursione guidata ad anello nella grande cembreta della valle Varaita, fino ai laghi Secco e Bagnour, a piedi o con le ciaspole a seconda della neve: circa 8 km e 650 m di dislivello. Per escursionisti e famiglie con figli dai 12 anni. Gratuita, 15 posti, prenotazione su Eventbrite entro le 12 del giorno prima.</p></li><li><h3><a href="#evento=labceramicamanta-lezioni">Lezioni di ceramica: al tuo ritmo</a></h3><p>Ceramica · Data a scelta · Manta (CN) · 125 € per 4 lezioni · con Laboratorio di Ceramica a Manta</p><p>Lezioni di ceramica senza giorni fissi: si sceglie quando venire, una o due volte a settimana o ogni 15 giorni. Pacchetti da 4 lezioni (125 €), 8 (220 €) o 10 (250 €); la prima lezione di prova è gratuita. Info e prenotazioni in DM o su WhatsApp al 347 530 3663.</p></li><li><h3><a href="#evento=museodellacasa-pittura-olio">Impara a dipingere: corso di pittura a olio</a></h3><p>Pittura · Ogni martedì · Mondovì (CN) · con Dalid Baez per Museo Della Casa</p><p>Cinque martedì sera nella sala storica del museo con la pittrice Dalid Baez, dalla prima macchia di colore a un quadro a olio firmato. Per adulti, anche senza esperienza, al massimo 8 posti; tele, colori e pennelli sono inclusi e alla fine le opere vengono esposte. Comincia a novembre; prenotazione al 338 487 6448.</p></li><li><h3><a href="#evento=lautin-cantina-barge">Vino e pietra: visita in cantina e assaggio</a></h3><p>Degustazioni · Data a scelta, 10:30 · Barge (CN) · da 25 € · con L’Autin</p><p>Una visita alle vigne e alla cantina ai piedi del Monviso con degustazione di vini biologici abbinati a specialità del territorio. Da 25 a 35 €; turni alle 10:30 e alle 15 quasi tutti i giorni fino al 27 dicembre, da prenotare su Eventbrite o su lautin.it.</p></li></ul></div><!--/seo--></div>
 
   <section class="org" id="org">
     <h2>Organizzi workshop o corsi?</h2>
@@ -842,6 +852,16 @@ const noDateText = w => w.ricorrenza ? w.ricorrenza[0].toUpperCase()+w.ricorrenz
 
 const heartSvg = on => `<svg viewBox="0 1.2 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="${on?"currentColor":"none"}" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
 
+// data sulla scheda: eventi su più date già cominciati (data passata, data_fine futura) mostrano la prossima lezione
+// se il corso è «ogni <giorno>», altrimenti «fino al» con l’ultima data; gli altri il primo giorno («dal» per i corsi)
+function ticketDate(w,d){
+  const t=today0(), f=parseDate(w.data_fine);
+  if(d<t && f && f>=t){
+    if(/^ogni (domenica|lunedi|martedi|mercoledi|giovedi|venerdi|sabato)/.test(norm(w.ricorrenza||""))){ const n=effDate(w); if(n>=t && n<=f) return [WD[n.getDay()], n]; }
+    return ["fino al", f];
+  }
+  return [w.tipo==="corso"?"dal":WD[d.getDay()], d];
+}
 function card(w){
   const c=catOf(w.categoria), d=parseDate(w.data);
   const heart=el("button",{class:"heart",type:"button"});
@@ -852,7 +872,7 @@ function card(w){
   const when=[w.ora_inizio, zonaLabel(w)].filter(Boolean).join(" · ");
   const box = el("div",{class:"card",role:"button",tabindex:"0",style:`--cb:${c.b}`,onclick:()=>openDetail(w),onpointerdown:()=>preloadBig(w),onmouseenter:()=>preloadBig(w),onkeydown:e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetail(w);}}},
     el("div",{class:"ticket"+(foto?" photo":""),style:foto?`background-image:url('${foto}')`:`--cc:${c.c}`},
-      d ? [el("span",{class:"wd"},w.tipo==="corso"?"dal":WD[d.getDay()]), el("span",{class:"d"},String(d.getDate())), el("span",{class:"m"},MONTHS[d.getMonth()])] : noDate(w)),
+      d ? (([lab,x])=>[el("span",{class:"wd"},lab), el("span",{class:"d"},String(x.getDate())), el("span",{class:"m"},MONTHS[x.getMonth()])])(ticketDate(w,d)) : noDate(w)),
     el("div",{class:"body"},
       el("h3",{}, el("span",{class:"bar-t",title:c.label,"aria-hidden":"true"}), w.titolo||"Workshop"),
       el("div",{class:"meta"}, when),
@@ -960,7 +980,8 @@ overlay.addEventListener("click",()=>closeSheet());
 // trascinando il pannello verso il basso si chiude (solo se il contenuto è già in cima)
 let drag=null;
 sheet.addEventListener("touchstart",e=>{
-  if(e.touches.length!==1){ drag=null; return; }
+  // sulla mappa il trascinamento sposta la mappa, non chiude il pannello
+  if(e.touches.length!==1 || e.target.closest(".mapbox")){ drag=null; return; }
   drag={x0:e.touches[0].clientX, y0:e.touches[0].clientY, t0:Date.now(), dy:0, active:false, atTop:sheet.scrollTop<=0 || e.target.classList.contains("grab")};
 },{passive:true});
 sheet.addEventListener("touchmove",e=>{
@@ -1071,7 +1092,8 @@ const LEGAL = {
 <li><strong>Salvati.</strong> I workshop che salvi con il cuore restano solo nel tuo browser (memoria locale del dispositivo): non arrivano a noi. Puoi cancellarli dalle impostazioni del browser. La zona e i filtri che scegli non vengono salvati.</li>
 <li><strong>Hosting.</strong> Il sito è ospitato da GitHub Pages (GitHub Inc., USA). Come ogni server, GitHub riceve dati tecnici della connessione (ad esempio indirizzo IP e tipo di browser) per far funzionare e proteggere il servizio. Il trasferimento negli USA avviene nel quadro dell’EU-US Data Privacy Framework. Informativa di GitHub: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.</li>
 <li><strong>Statistiche anonime.</strong> Per capire quante persone usano il sito e cosa è più utile usiamo <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>, che conta le pagine e le azioni (ad esempio quali eventi vengono aperti o prenotati, quali categorie e ricerche si usano) in forma aggregata. Non usa cookie, non salva nulla nel tuo browser, non conserva l’indirizzo IP e non permette di identificarti. I dati sono conservati su server in Finlandia e Germania. Base giuridica: il nostro legittimo interesse a migliorare il sito. <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">Informativa di GoatCounter</a>.</li>
-<li><strong>Caratteri e immagini.</strong> Caratteri tipografici, immagini e lo script delle statistiche sono ospitati sul sito stesso: aprendo le pagine non ti colleghi a Google o ad altri servizi esterni (solo il conteggio anonimo viene inviato a GoatCounter e, se usi il modulo «Scrivici», il tuo messaggio a Web3Forms).</li>
+<li><strong>Caratteri e immagini.</strong> Caratteri tipografici, immagini e lo script delle statistiche sono ospitati sul sito stesso: aprendo le pagine non ti colleghi a Google o ad altri servizi esterni (solo il conteggio anonimo viene inviato a GoatCounter, se apri la mappa le sue immagini arrivano da OpenStreetMap e, se usi il modulo «Scrivici», il tuo messaggio va a Web3Forms).</li>
+<li><strong>Mappa.</strong> La mappa dei workshop si carica solo quando la apri (pulsante accanto al calendario o voce «Mappa» del menu). Le immagini della mappa arrivano dai server di <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a> (OpenStreetMap Foundation, Regno Unito, Paese con decisione di adeguatezza UE), che come ogni server ricevono l’indirizzo IP e i dati tecnici della connessione per inviarle; non usa cookie. Il programma che disegna la mappa (Leaflet) è ospitato sul sito. Le posizioni degli eventi le calcoliamo noi a partire dagli indirizzi pubblici, con il servizio Nominatim di OpenStreetMap: il tuo browser non lo contatta. <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">Informativa di OpenStreetMap</a>.</li>
 <li><strong>Pagine degli organizzatori.</strong> Nella sezione «Cerca per organizzatore» mostriamo, per chi propone eventi sul sito, il nome, una breve descrizione scritta da noi, la foto profilo o il logo e i link pubblici (Instagram, sito). Sono informazioni già pubbliche, prese dai loro profili e siti, e le usiamo solo per presentare le loro attività (legittimo interesse a informare su eventi aperti al pubblico). Se sei un organizzatore e vuoi correggere o togliere la tua pagina, la foto o la descrizione, scrivi a <a href="mailto:${MAIL}">${MAIL}</a>: lo facciamo il prima possibile.</li>
 <li><strong>Se ci scrivi.</strong> Se ci contatti per mail, su Instagram, su TikTok, su Telegram o con il modulo «Scrivici» usiamo i tuoi dati (nome, mail, messaggio) solo per risponderti e li conserviamo per il tempo necessario. Il modulo è gestito da <a href="https://web3forms.com" target="_blank" rel="noopener">Web3Forms</a> (Web3Creative, India), che inoltra il messaggio alla nostra mail usando server negli USA e può conservarne una copia per un periodo limitato. Instagram e TikTok trattano i dati secondo le proprie informative.</li>
 <li><strong>Telegram.</strong> Il canale e il gruppo Telegram di The Crafty Club sono gestiti su Telegram (Telegram FZ-LLC, Emirati Arabi Uniti): dal sito ci sono solo dei link, nessun contenuto di Telegram viene caricato nelle pagine. Se ti iscrivi o scrivi nel gruppo, nome, username e messaggi sono visibili agli altri iscritti e sono trattati da Telegram secondo la <a href="https://telegram.org/privacy" target="_blank" rel="noopener">sua informativa</a>; noi li usiamo solo per gestire il canale e il gruppo.</li>
@@ -1082,7 +1104,7 @@ const LEGAL = {
 <p>Le schede rimandano ai siti degli organizzatori, a piattaforme di prenotazione e a Instagram. Quando li apri valgono le loro regole su privacy e cookie, che non dipendono da noi.</p>
 <h4>I tuoi diritti</h4>
 <p>Puoi chiedere in ogni momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne l’uso od opporti al loro trattamento, scrivendo a <a href="mailto:${MAIL}">${MAIL}</a>. Puoi anche presentare reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
-<p class="agg">Ultimo aggiornamento: 10 novembre 2026 (aggiunti il canale e il gruppo Telegram).</p>`},
+<p class="agg">Ultimo aggiornamento: 30 novembre 2026 (aggiunta la mappa dei workshop).</p>`},
   "note-legali": {titolo:"Note legali", testo:`
 <h4>Che cos’è The Crafty Club</h4>
 <p>The Crafty Club è una raccolta gratuita di workshop, corsi e laboratori organizzati da altri a Torino, Cuneo e dintorni. Non organizziamo gli eventi, non vendiamo biglietti e non raccogliamo prenotazioni o pagamenti: per iscriversi si usa il link o il contatto dell’organizzatore.</p>
@@ -1090,6 +1112,8 @@ const LEGAL = {
 <p>Date, orari, prezzi e descrizioni vengono da fonti pubbliche (siti e profili social degli organizzatori, siti di eventi) e sono riassunti da noi. Possono cambiare o contenere errori: prima di andare controlla sempre con l’organizzatore. The Crafty Club non risponde dello svolgimento degli eventi, di cancellazioni o modifiche, né dei contenuti dei siti esterni.</p>
 <h4>Nomi, marchi e immagini</h4>
 <p>Nomi, marchi, loghi e immagini degli eventi e degli organizzatori (comprese le foto profilo nelle pagine «Cerca per organizzatore») appartengono ai rispettivi titolari e sono mostrati solo per presentare gli eventi, con il rimando alla fonte. Se sei l’organizzatore o il titolare di un’immagine e vuoi correggere una scheda o farla togliere, scrivi a <a href="mailto:${MAIL}">${MAIL}</a>: interveniamo il prima possibile.</p>
+<h4>Mappa</h4>
+<p>I dati della mappa sono © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap e i suoi collaboratori</a>, con licenza ODbL. Le posizioni degli eventi sono calcolate dagli indirizzi e possono essere imprecise (i pallini tratteggiati sono indicativi): per il luogo esatto vale la scheda dell’evento.</p>
 <h4>Uso del sito</h4>
 <p>Il sito è gratuito. Testi, selezione degli eventi, logo e grafica di The Crafty Club non possono essere copiati o riutilizzati per scopi commerciali senza il nostro permesso. Condividere i link alle schede è benvenuto.</p>
 <h4>Motori di ricerca e intelligenza artificiale</h4>
@@ -1098,7 +1122,7 @@ const LEGAL = {
 <p>Il sito ha anche una versione in inglese (<a href="en/">craftyclub.it/en/</a>), con tutte le pagine e le schede tradotte da noi. In caso di dubbio vale la versione italiana.</p>
 <h4>Legge applicabile</h4>
 <p>Queste note sono regolate dalla legge italiana.</p>
-<p class="agg">Ultimo aggiornamento: 23 ottobre 2026 (aggiunta la versione in inglese).</p>`}
+<p class="agg">Ultimo aggiornamento: 30 novembre 2026 (aggiunta la mappa).</p>`}
 };
 // aperta dal menu: freccia «‹ Menu» in alto e, chiudendo, si torna al menu
 function openLegal(k, fromMenu){
@@ -1174,6 +1198,7 @@ function openFromHash(){
   if(lk==="chi-siamo"){ openChiSiamo(false); return; }
   if(lk==="scrivici"){ openScrivici(false); return; }
   if(lk==="contatti"){ openContatti(false); return; }
+  if(lk==="mappa"){ history.replaceState(null,"",location.pathname+location.search); openMap(); return; }
   const m=location.hash.match(/^#evento=([^&]+)(?:&torna=([a-z0-9\-\/]+))?$/); if(!m) return;
   returnTo = m[2] && /^[a-z0-9-]+(\/[a-z0-9-]+){0,2}\/$/.test(m[2]) ? m[2] : null;
   const id=decodeURIComponent(m[1]), w=state.all.find(x=>x.id===id);
@@ -1186,7 +1211,7 @@ const igPost = w => [w.post, w.link].find(u => u && /^https:\/\/(www\.)?instagra
 function openDetail(w){
   track("evento/"+w.id, w.titolo);
   // aperto dalla lista di un giorno del calendario: chiudendo si torna a quel giorno
-  if(sheet.classList.contains("open") && dayCtx){ const c=dayCtx; pendingBack=()=>openDay(c.d,c.list); }
+  if(sheet.classList.contains("open") && dayCtx){ const c=dayCtx; pendingBack=c.back || (()=>openDay(c.d,c.list)); }
   const c=catOf(w.categoria), d=parseDate(w.data);
   const dateStr = d ? `${WD_LONG[d.getDay()]} ${d.getDate()} ${MONTHS_LONG[d.getMonth()]}` : "";
   const time = [w.ora_inizio,w.ora_fine].filter(Boolean).join("–");
@@ -1301,6 +1326,60 @@ function openDay(d, list){
   dayCtx={d,list};
 }
 
+/* mappa: gli stessi eventi della lista (filtri compresi), un pallino per luogo nel colore della categoria.
+   La libreria (js/leaflet/) e le coordinate (js/coord.js, generate da geocoda.py) si caricano solo quando si apre;
+   le immagini della mappa arrivano da OpenStreetMap. Pallino tratteggiato = posizione indicativa (manca la via esatta). */
+const MAPTXT = {titolo:"Mappa", back:"‹ Mappa", carico:"Carico la mappa…", errore:"Non riesco a caricare la mappa: controlla la connessione e riprova.",
+  sulla:n=>n===1?"1 attività sulla mappa":`${n} attività sulla mappa`, senza:n=>n===1?"1 senza luogo preciso non c’è":`${n} senza luogo preciso non ci sono`,
+  filtri:" (con i filtri attivi)", tocca:"Tocca un pallino per vedere cosa c’è in quel posto; tratteggiato = posizione indicativa.",
+  qui:n=>n===1?"1 attività":`${n} attività`, indicativa:"posizione indicativa: controlla l’indirizzo nella scheda", nessuna:"Nessuna attività da mostrare sulla mappa con questi filtri"};
+const loaded={};
+const loadJs = src => loaded[src] || (loaded[src]=new Promise((ok,ko)=>{ const s=el("script",{src}); s.onload=()=>ok(); s.onerror=()=>{ delete loaded[src]; ko(); }; document.head.append(s); }));
+function loadLeaflet(){ if(!document.querySelector('link[href="js/leaflet/leaflet.css"]')) document.head.append(el("link",{rel:"stylesheet",href:"js/leaflet/leaflet.css"})); return Promise.all([loadJs("js/leaflet/leaflet.js"), loadJs("js/coord.js")]); }
+let mapView=null;
+async function openMap(keepView){
+  if(!keepView){ mapView=null; track("apri/mappa"); }
+  dayCtx=null;
+  const box=el("div",{class:"mapbox"}), hint=el("p",{class:"map-legend"},MAPTXT.carico);
+  openSheet([el("h3",{id:"sheetTitle"},MAPTXT.titolo), box, hint]);
+  try{ await loadLeaflet(); }catch(e){ hint.textContent=MAPTXT.errore; return; }
+  if(!box.isConnected) return;
+  const L=window.L, C=window.CC_COORD||{}, groups=new Map();
+  let senza=0, n=0;
+  filtered().forEach(w=>{ const c=C[w.id]; if(!c){ senza++; return; } n++; const k=c[0].toFixed(4)+","+c[1].toFixed(4); (groups.get(k)||groups.set(k,{c,ws:[]}).get(k)).ws.push(w); });
+  const map=L.map(box,{zoomControl:true});
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
+  const pts=[];
+  groups.forEach(({c,ws})=>{
+    const k=ws.length, s=k>1?30:22, cat=catOf(ws[0].categoria);
+    const icon=L.divIcon({className:"pin-wrap",iconSize:[s,s],html:`<span class="pin${c[2]?" approx":""}" style="--pc:${cat.b}">${k>1?k:""}</span>`});
+    L.marker([c[0],c[1]],{icon,title:k>1?MAPTXT.qui(k):ws[0].titolo,riseOnHover:true}).addTo(map)
+      .on("click",()=>{ mapView={center:map.getCenter(),zoom:map.getZoom()}; openPlace(ws,!!c[2]); });
+    pts.push([c[0],c[1]]);
+  });
+  map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+  // con Torino scelta in alto si parte inquadrando la città (la provincia è a un tocco di zoom)
+  const citta = areaOf()==="to" ? pts.filter(p=>Math.abs(p[0]-45.07)<0.06 && Math.abs(p[1]-7.675)<0.095) : [];
+  if(mapView) map.setView(mapView.center,mapView.zoom);
+  else if(pts.length) map.fitBounds(citta.length>4 ? citta : pts,{padding:[28,28],maxZoom:14});
+  else map.setView([45.07,7.68],11);
+  setTimeout(()=>map.invalidateSize(),320);
+  const filtri = document.getElementById("resetAll").hidden ? "" : MAPTXT.filtri;
+  hint.textContent = n ? `${MAPTXT.sulla(n)}${senza?" · "+MAPTXT.senza(senza):""}${filtri}. ${MAPTXT.tocca}` : MAPTXT.nessuna+(senza?" ("+MAPTXT.senza(senza)+")":"")+".";
+}
+// un posto della mappa: le attività che ci sono, come la lista di un giorno del calendario
+function openPlace(ws, approx){
+  pendingBack=()=>openMap(true);
+  const w0=ws[0], posto=(w0.indirizzo||"").split(",")[0] || zonaLabel(w0);
+  openSheet([
+    el("button",{class:"back",type:"button",onclick:()=>closeSheet()},MAPTXT.back),
+    el("h3",{id:"sheetTitle"}, posto),
+    el("p",{class:"meta",style:"margin:2px 0 0"}, [MAPTXT.qui(ws.length), zonaLabel(w0), approx ? MAPTXT.indicativa : ""].filter(Boolean).join(" · ")),
+    el("div",{class:"daylist"}, ws.map(w=>card(w)))
+  ]);
+  dayCtx={back:()=>openPlace(ws,approx)};
+}
+
 function scrollToList(){ window.scrollTo({top:document.querySelector(".listhead").offsetTop-70,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); }
 
 function openOrg(){
@@ -1395,6 +1474,7 @@ const MENU_ICONS = {
   account:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.2-3.9 4.2-5.8 7.5-5.8s6.3 1.9 7.5 5.8"/>',
   saved:'<path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/>',
   cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  map:'<path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/>',
   write:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
   about:'<circle cx="8.5" cy="8.5" r="3.2"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M3 19.5c.9-3.3 3.1-5 5.5-5s4.6 1.7 5.5 5"/><path d="M14.6 14.9c.6-.3 1.2-.4 1.9-.4 2 0 3.6 1.3 4.3 4"/>',
   mail:'<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M3.5 7l8.5 6.5L20.5 7"/>',
@@ -1420,6 +1500,7 @@ function openMenu(){
       accNote,
       item("saved","I tuoi salvati",()=>{ closeSheet(true); state.tab="saved"; render(); scrollToList(); },{sub: nSaved ? (nSaved===1?"1 attività salvata":nSaved+" attività salvate") : "Tocca il cuore su un workshop per salvarlo"}),
       item("cal","Calendario",()=>{ closeSheet(true); openCalendar(); }),
+      item("map","Mappa",()=>{ closeSheet(true); openMap(); },{sub:"Dove sono i workshop"}),
       item("about","Cerca per organizzatore",()=>{ track("menu/organizzatori"); location.href="organizzatori/"; },{sub:"Laboratori, atelier e artigiani"}),
       el("div",{class:"menu-sep"}),
       item("about","Chi siamo",()=>openChiSiamo(true)),
@@ -1511,6 +1592,7 @@ window.addEventListener("scroll",syncToTop,{passive:true});
 toTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 document.getElementById("logoHome").addEventListener("click",e=>{ if(ZONE) return; e.preventDefault(); if(sheet.classList.contains("open")) closeSheet(true); state.tab="explore"; resetFilters(); window.scrollTo({top:0,behavior:"smooth"}); });
 document.getElementById("calBtn").addEventListener("click",()=>{ track("apri/calendario"); openCalendar(); });
+document.getElementById("mapBtn").addEventListener("click",()=>openMap());
 document.getElementById("menuBtn").addEventListener("click",openMenu);
 
 render();
@@ -1682,6 +1764,72 @@ const WORKSHOPS = [
   "titolo": "Crea il tuo centrotavola: tavola delle feste",
   "zona": "Provincia di Cuneo",
   "id": "alventuno-centrotavola-2026-12-04"
+ },
+ {
+  "categoria": "scrittura",
+  "contatto": "Anima Atelier, +39 339 767 3417",
+  "data": "2026-12-20",
+  "descrizione": "Il club del libro di Anima Atelier comincia «Autobiografia del Rosso» di Anne Carson, tra mito, amore e desiderio, per poi parlarne insieme all’incontro successivo. Si prenota il posto in DM a @atelier_anima_art, al 339 767 3417 o ad anima.atelier@hotmail.com.",
+  "fonte": "Instagram @atelier_anima_art",
+  "indirizzo": "Anima Atelier, Corso Orbassano 98/B",
+  "link": "https://www.instagram.com/p/DgSRruLEf1I/",
+  "nuovo": "2026-11-30",
+  "organizzatore": "Anima Atelier",
+  "tipo": "attivita",
+  "titolo": "Club del Libro: Autobiografia del Rosso",
+  "zona": "Santa Rita",
+  "id": "anima-club-libro-2026-12-20"
+ },
+ {
+  "categoria": "pittura",
+  "contatto": "Anima Atelier, +39 339 767 3417",
+  "data": "2026-12-18",
+  "descrizione": "Si scelgono i colori e li si lascia colare su un orsetto da decorare, scoprendo come si mescolano tra loro; l’orsetto si porta a casa come oggetto di design o regalo. Non serve esperienza. Prenotazione in DM a @atelier_anima_art, al 339 767 3417 o ad anima.atelier@hotmail.com.",
+  "fonte": "Instagram @atelier_anima_art",
+  "foto": "img/eventi/atelier-anima-art-2026-11-27-2.jpg",
+  "indirizzo": "Anima Atelier, Corso Orbassano 98/B",
+  "link": "https://www.instagram.com/p/DgQE9HmiL7j/",
+  "nuovo": "2026-11-30",
+  "ora_inizio": "19:30",
+  "organizzatore": "Anima Atelier",
+  "tipo": "workshop",
+  "titolo": "Fluid Art: orsetto colorato",
+  "zona": "Santa Rita",
+  "id": "anima-fluid-art-2026-12-18"
+ },
+ {
+  "categoria": "pittura",
+  "contatto": "Anima Atelier, +39 339 767 3417",
+  "data": "2026-12-16",
+  "descrizione": "Si decorano bicchieri di vetro con colori e motivi a scelta, per farne pezzi unici da portare sulla tavola delle feste o da regalare. Prenotazione in DM a @atelier_anima_art, al 339 767 3417 o ad anima.atelier@hotmail.com.",
+  "fonte": "Instagram @atelier_anima_art",
+  "foto": "img/eventi/atelier-anima-art-2026-11-27-3.jpg",
+  "indirizzo": "Anima Atelier, Corso Orbassano 98/B",
+  "link": "https://www.instagram.com/p/DgPmDGOEbH-/",
+  "nuovo": "2026-11-30",
+  "ora_inizio": "19:30",
+  "organizzatore": "Anima Atelier",
+  "tipo": "workshop",
+  "titolo": "Paint Your Glass: bicchieri dipinti",
+  "zona": "Santa Rita",
+  "id": "anima-paint-your-glass-2026-12-16"
+ },
+ {
+  "categoria": "pittura",
+  "contatto": "Anima Atelier, +39 339 767 3417",
+  "data": "2026-12-07",
+  "descrizione": "Si dipinge usando il vino al posto dei colori, giocando con sfumature e trasparenze in una serata rilassata e conviviale. Aperto a tutti, anche a chi non ha mai preso in mano un pennello. Si prenota in DM a @atelier_anima_art, al 339 767 3417 o ad anima.atelier@hotmail.com.",
+  "fonte": "Instagram @atelier_anima_art",
+  "foto": "img/eventi/atelier-anima-art-2026-11-25-5.jpg",
+  "indirizzo": "Anima Atelier, Corso Orbassano 98/B",
+  "link": "https://www.instagram.com/p/DgLC3_WkdU6/",
+  "nuovo": "2026-11-30",
+  "ora_inizio": "19:30",
+  "organizzatore": "Anima Atelier",
+  "tipo": "workshop",
+  "titolo": "Pittura con il vino: acquerello di vino",
+  "zona": "Santa Rita",
+  "id": "anima-pittura-vino-2026-12-07"
  },
  {
   "categoria": "pittura",
@@ -1869,6 +2017,7 @@ const WORKSHOPS = [
   "data": "2026-12-11",
   "descrizione": "Un laboratorio esperienziale quasi tutto al buio: pratiche somatiche di ascolto e di esplorazione dello spazio, un disegno collettivo e poi una sessione d’ascolto. Lo guida Sofia Salvatori, tra grafica e ricerca somatica; non serve portare nulla, ma bisogna sentirsi a proprio agio al buio completo. Massimo 15 persone. Gratis con la tessera di Antro, iscrizione dal link in bio di @antro_torino.",
   "fonte": "Calendario eventi di Antro",
+  "foto": "img/eventi/generica-buio.jpg",
   "indirizzo": "Antro, Largo Saluzzo 34/E",
   "link": "https://www.instagram.com/antro_torino/",
   "nuovo": "2026-11-20",
@@ -2231,7 +2380,7 @@ const WORKSHOPS = [
   "foto": "img/eventi/bocciofilavanchiglietta-2026-10-20-3.jpg",
   "indirizzo": "Bocciofila Vanchiglietta, Lungo Dora Colletta 39/A",
   "link": "https://www.instagram.com/p/DetWsSQFcCC/",
-  "ora_inizio": "18:30",
+  "ora_inizio": "19:30",
   "organizzatore": "Bocciofila Vanchiglietta",
   "tipo": "corso",
   "titolo": "Giocare coi segni: introduzione alla LIS",
@@ -2260,15 +2409,16 @@ const WORKSHOPS = [
   "categoria": "scrittura",
   "contatto": "Bocciofila su WhatsApp, +39 345 035 5900",
   "data": "2026-12-09",
-  "descrizione": "Un laboratorio di rilegatura giapponese per cucire a mano un quaderno, con @elmofiore. Fa parte di Mani, i laboratori del mercoledì pomeriggio in Bocciofila; ingresso con tessera ARCI. Info e prenotazioni solo su WhatsApp al 345 035 5900.",
+  "descrizione": "Un laboratorio di rilegatura giapponese per cucire a mano un quaderno, con @elmofiore, materiali inclusi. Fa parte di Mani, i laboratori del mercoledì pomeriggio in Bocciofila; ingresso con tessera ARCI. Info e prenotazioni solo su WhatsApp al 345 035 5900.",
   "fonte": "Instagram @bocciofilavanchiglietta",
   "foto": "img/eventi/generica-rilegatura.jpg",
   "indirizzo": "Bocciofila Vanchiglietta, Lungo Dora Colletta 39/A",
-  "link": "https://www.instagram.com/p/Dfo86ufFXUG/",
+  "link": "https://www.instagram.com/p/DgTActRCKEl/",
   "nuovo": "2026-11-12",
   "ora_fine": "19:00",
   "ora_inizio": "17:00",
   "organizzatore": "Elmofiore per Bocciofila Vanchiglietta",
+  "prezzo": 7,
   "tipo": "workshop",
   "titolo": "Mani: rilegatura giapponese",
   "zona": "Vanchiglietta",
@@ -2435,6 +2585,39 @@ const WORKSHOPS = [
   "id": "bottegabotanica-kokedama-2027-01-28"
  },
  {
+  "categoria": "pittura",
+  "comune": "Peveragno",
+  "contatto": "@bricabrac_cantineludiche in DM",
+  "data": "2026-12-17",
+  "descrizione": "Una serata ad acquerello con Beatrice Bianco per dipingere un piccolo regalo di Natale personalizzato. Per orario, prezzo e prenotazioni si scrive in DM a @bricabrac_cantineludiche.",
+  "fonte": "Instagram @bricabrac_cantineludiche",
+  "foto": "img/eventi/bricabrac-cantineludiche-2026-10-22-1.jpg",
+  "link": "https://www.instagram.com/p/DgQY-r7gqZv/",
+  "nuovo": "2026-11-30",
+  "organizzatore": "Beatrice Bianco per Bric a Brac",
+  "tipo": "workshop",
+  "titolo": "Acquerelli di Natale: un regalo dipinto",
+  "zona": "Provincia di Cuneo",
+  "id": "bricabrac-acquerelli-natale-2026-12-17"
+ },
+ {
+  "categoria": "altro",
+  "comune": "Peveragno",
+  "data": "2026-12-10",
+  "descrizione": "Un aperitivo vegetariano con laboratorio di candele natalizie guidato da Philo Etico, tra gnomi e funghetti di cera da portare a casa. Tutti i materiali sono inclusi. Posti limitati, prenotazione obbligatoria in DM a @bricabrac_cantineludiche.",
+  "fonte": "Instagram @bricabrac_cantineludiche",
+  "foto": "img/eventi/bricabrac-cantineludiche-2026-11-25-2.jpg",
+  "link": "https://www.instagram.com/p/DgKyxqCgenf/",
+  "nuovo": "2026-11-30",
+  "ora_inizio": "18:30",
+  "organizzatore": "Philo Etico per Bric a Brac",
+  "prezzo": 25,
+  "tipo": "workshop",
+  "titolo": "Aperi Candle: candele di Natale",
+  "zona": "Provincia di Cuneo",
+  "id": "bricabrac-candele-natale-2026-12-10"
+ },
+ {
   "categoria": "famiglia",
   "contatto": "Bunbury, +39 340 705 9088",
   "descrizione": "Il corso settimanale per bambini dai 6 ai 10 anni: pittura, disegno e ceramica, anche al tornio, sperimentando materiali e tecniche diverse. Materiali inclusi; iscrizioni in DM a @laboratorio_bunbury o al 340 705 9088.",
@@ -2517,6 +2700,43 @@ const WORKSHOPS = [
  },
  {
   "categoria": "famiglia",
+  "data": "2027-01-23",
+  "descrizione": "Un pomeriggio di colori e pittura libera per bambini dai 18 mesi ai 4 anni, per sperimentare, divertirsi e fare amicizia. Meglio vestiti che si possono macchiare; posti limitati, prenotazione obbligatoria in DM a @laboratorio_bunbury.",
+  "fonte": "Instagram @laboratorio_bunbury",
+  "foto": "img/eventi/laboratorio-bunbury-2026-11-25-2.jpg",
+  "indirizzo": "Bunbury, Via Frinco 26",
+  "link": "https://www.instagram.com/p/DgKuEnno9lm/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "18:00",
+  "ora_inizio": "16:30",
+  "organizzatore": "Bunbury",
+  "prezzo": 15,
+  "tipo": "workshop",
+  "titolo": "Mini Lab: pittura per i più piccoli",
+  "zona": "Santa Rita",
+  "id": "bunbury-mini-lab-2027-01-23"
+ },
+ {
+  "categoria": "famiglia",
+  "data": "2027-01-30",
+  "descrizione": "Un laboratorio per bambini dai 6 ai 12 anni in cui ognuno prepara la propria saponetta e la porta a casa. Prenotazione in DM a @laboratorio_bunbury.",
+  "fonte": "Instagram @laboratorio_bunbury",
+  "foto": "img/eventi/laboratorio-bunbury-2026-11-25-1.jpg",
+  "indirizzo": "Bunbury, Via Frinco 26",
+  "link": "https://www.instagram.com/p/DgKu6bzIXbs/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "17:30",
+  "ora_inizio": "16:00",
+  "organizzatore": "Bunbury",
+  "prezzo": 15,
+  "prezzo_per": "a bambino",
+  "tipo": "workshop",
+  "titolo": "Laboratorio di sapone: la tua saponetta",
+  "zona": "Santa Rita",
+  "id": "bunbury-sapone-2027-01-30"
+ },
+ {
+  "categoria": "famiglia",
   "contatto": "Bunbury, +39 340 705 9088",
   "descrizione": "Il corso settimanale di teatro per bambini dai 6 ai 12 anni: recitazione ed espressione corporea, giochi teatrali e improvvisazione, e in più la creazione di scenografie e costumi. Iscrizioni in DM a @laboratorio_bunbury o al 340 705 9088.",
   "fonte": "Instagram @laboratorio_bunbury",
@@ -2555,6 +2775,24 @@ const WORKSHOPS = [
   "titolo": "Laboratorio di tornio: argilla con mamma e papà",
   "zona": "Santa Rita",
   "id": "bunbury-tornio-genitori-2026-12-12"
+ },
+ {
+  "altre_categorie": ["ceramica"],
+  "categoria": "famiglia",
+  "data": "2027-01-16",
+  "descrizione": "Un laboratorio di tornio per bambini dai 12 mesi ai 5 anni insieme a un genitore: si scopre l’argilla al tornio e si crea un piccolo pezzo insieme. Ogni adulto o bambino in più costa 10 €; posti limitati, orario e prenotazioni in DM a @laboratorio_bunbury.",
+  "fonte": "Instagram @laboratorio_bunbury",
+  "foto": "img/eventi/laboratorio-bunbury-2026-11-25-3.jpg",
+  "indirizzo": "Bunbury, Via Frinco 26",
+  "link": "https://www.instagram.com/p/DgKsfWhozzD/",
+  "nuovo": "2026-11-30",
+  "organizzatore": "Bunbury",
+  "prezzo": 25,
+  "prezzo_per": "bambino e genitore",
+  "tipo": "workshop",
+  "titolo": "Laboratorio di tornio: argilla con mamma e papà",
+  "zona": "Santa Rita",
+  "id": "bunbury-tornio-genitori-2027-01-16"
  },
  {
   "categoria": "movimento",
@@ -5133,6 +5371,22 @@ const WORKSHOPS = [
   "id": "favolediseta-corso-base"
  },
  {
+  "categoria": "tessile",
+  "data": "2026-12-15",
+  "descrizione": "L’appuntamento conclusivo di Fili di Culture: si ricama insieme un lavoro collettivo sul tessile come memoria e cura, con il Collettivo Carovane Migranti. Prima, alle 18, c’è una tavola rotonda sui saperi tessili. Partecipazione gratuita su prenotazione, con il modulo nel link in bio di @fiumidiculture.",
+  "fonte": "Instagram @fiumidiculture",
+  "indirizzo": "Polo del ’900, Via del Carmine 14",
+  "link": "https://www.instagram.com/p/DgPhgfrAiRI/",
+  "nuovo": "2026-11-30",
+  "ora_inizio": "19:30",
+  "organizzatore": "Collettivo Carovane Migranti per Fiumi di Culture",
+  "prezzo": 0,
+  "tipo": "workshop",
+  "titolo": "Laboratorio di ricamo: ricamo collettivo",
+  "zona": "Quadrilatero",
+  "id": "fiumidiculture-ricamo-collettivo-2026-12-15"
+ },
+ {
   "categoria": "cucina",
   "contatto": "getyourguide.com",
   "descrizione": "Lezioni di cucina a casa di Matteo e Ivan, poi si mangia insieme ciò che si è preparato: pasta fresca o risotto con tiramisù (95 €), pizza nel forno a legna e tiramisù (70 €) o tagliatelle e tiramisù express (65 €). Ingredienti e vino inclusi, piccoli gruppi. Date a scelta su GetYourGuide.",
@@ -5163,11 +5417,28 @@ const WORKSHOPS = [
   "nuovo": "2026-11-19",
   "ora_fine": "21:30",
   "ora_inizio": "20:00",
-  "organizzatore": "Frasygiuste per Azienda Agricola Giolitti",
+  "organizzatore": "Frasy Giuste per Azienda Agricola Giolitti",
   "tipo": "workshop",
   "titolo": "Lab frasygiuste: dipingi la tua frase",
   "zona": "Provincia di Cuneo",
   "id": "frasygiuste-giolitti-2026-12-10"
+ },
+ {
+  "categoria": "tessile",
+  "data": "2026-12-03",
+  "descrizione": "Un aperitivo all’uncinetto pensato anche per chi non l’ha mai usato: partendo da un semplice rettangolo si impara una tecnica e si realizza un piccolo progetto, magari da regalare a Natale. Cibo, drink e materiali sono inclusi. Posti limitati, prenotazione dal link in bio di @gastronomialagenziadiviaggi.",
+  "fonte": "Instagram @gastronomialagenziadiviaggi",
+  "foto": "img/eventi/gastronomialagenziadiviaggi-2026-11-26-2.jpg",
+  "indirizzo": "Gastronomia L’Agenzia di Viaggi, Via Gropello 17bis",
+  "link": "https://www.instagram.com/p/DgK3gxyIH-3/",
+  "nuovo": "2026-11-30",
+  "ora_inizio": "18:30",
+  "organizzatore": "Gastronomia L’Agenzia di Viaggi",
+  "prezzo": 20,
+  "tipo": "workshop",
+  "titolo": "Apericrochet: uncinetto per tutti",
+  "zona": "San Donato",
+  "id": "gastronomia-apericrochet-2026-12-03"
  },
  {
   "categoria": "giochi",
@@ -5186,6 +5457,22 @@ const WORKSHOPS = [
   "titolo": "Lega Commander: torneo di Magic",
   "zona": "Novara",
   "id": "giocatoririsaie-lega-commander-2026-12-06"
+ },
+ {
+  "categoria": "cucina",
+  "contatto": "@giuppipasticceria in DM",
+  "data": "2026-12-12",
+  "descrizione": "Si farcisce e si decora da zero la propria mini torta bento, tra creme colorate e sac à poche, da portare a casa o regalare prima di Natale. Posti limitati; per orario, costi e prenotazioni si scrive in DM a @giuppipasticceria.",
+  "fonte": "Instagram @giuppipasticceria",
+  "foto": "img/eventi/giuppipasticceria-2026-11-25-1.jpg",
+  "indirizzo": "Eppi Lab, Via Principe Tommaso 38/A",
+  "link": "https://www.instagram.com/reel/DgLLbVgBHCn/",
+  "nuovo": "2026-11-30",
+  "organizzatore": "Giuppi Pasticceria",
+  "tipo": "workshop",
+  "titolo": "Workshop di bento cake: torta da decorare",
+  "zona": "San Salvario",
+  "id": "giuppi-bentocake-2026-12-12"
  },
  {
   "categoria": "cucina",
@@ -5849,6 +6136,25 @@ const WORKSHOPS = [
   "id": "lestrade-knitting-club-2026-11-25"
  },
  {
+  "altre_categorie": ["scrittura"],
+  "categoria": "famiglia",
+  "comune": "Collegno",
+  "data": "2026-12-05",
+  "descrizione": "Un laboratorio creativo e di lettura per bambini dai 3 ai 5 anni con le loro famiglie: tra movimento, ascolto e fantasia si scoprono le cose che fanno stare bene. Lo conduce Giulia Cetani, consulente Gaby Books. Serve un genitore per tutta la durata; massimo 20 posti, gratis con iscrizione obbligatoria dal link in bio di @leumannhub.",
+  "fonte": "Instagram @leumannhub",
+  "indirizzo": "Biblioteca Civica di Collegno, Corso Francia 275",
+  "link": "https://www.instagram.com/p/DgPiQvGIgDE/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "17:00",
+  "ora_inizio": "15:00",
+  "organizzatore": "Giulia Cetani per Leumann Hub",
+  "prezzo": 0,
+  "tipo": "workshop",
+  "titolo": "I palloncini dei pensieri felici: lettura",
+  "zona": "Provincia di Torino",
+  "id": "leumannhub-palloncini-pensieri-2026-12-05"
+ },
+ {
   "categoria": "cucina",
   "contatto": "Limaco’s su WhatsApp, +39 320 574 7024",
   "data": "2026-12-17",
@@ -6053,6 +6359,24 @@ const WORKSHOPS = [
   "titolo": "Improvvisazione base: corso di teatro",
   "zona": "Barriera di Milano",
   "id": "malaerba-impro-base"
+ },
+ {
+  "categoria": "altro",
+  "contatto": "info@anomaliateatro.it",
+  "data": "2026-12-12",
+  "descrizione": "Un laboratorio creativo per costruire insieme un museo collettivo sull’aborto e parlare di tabù e stereotipi, a cura dell’associazione transfemminista Alma Futura. Fa parte dei tre giorni di «Scusatemi l’interruzione», tra spettacoli e laboratori dall’11 al 13 dicembre. Info e iscrizioni a info@anomaliateatro.it.",
+  "fonte": "Instagram @laboratorio_malaerba",
+  "foto": "img/eventi/laboratorio-malaerba-2026-11-26-1.jpg",
+  "indirizzo": "Laboratorio MalaErba, Via Verrès 4/c",
+  "link": "https://www.instagram.com/p/DgNl7qsDhTB/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "18:00",
+  "ora_inizio": "15:00",
+  "organizzatore": "Alma Futura per Laboratorio MalaErba",
+  "tipo": "workshop",
+  "titolo": "Maneggiare con cura: museo collettivo",
+  "zona": "Barriera di Milano",
+  "id": "malaerba-maneggiare-con-cura-2026-12-12"
  },
  {
   "categoria": "musica",
@@ -6713,6 +7037,42 @@ const WORKSHOPS = [
  },
  {
   "categoria": "ceramica",
+  "data": "2026-12-04",
+  "descrizione": "Con Marica del Laboratorio Artistico Naif si modellano piccoli ciondoli in ceramica bianca da profumare con oli essenziali, e con Alice di Naturali Creazioni si preparano tart di cera di soia profumate e decorate con fiori secchi: da appendere all’albero, comporre in una ghirlanda o regalare. Portando una tazzina o un vasetto di vetro si fa anche una candela. Materiali e cotture inclusi; c’è un’altra data sabato 5 dicembre dalle 10 alle 12. Si prenota entro il 3 dicembre da Alice al 333 445 7688 o da Marica su WhatsApp al 348 641 1571.",
+  "fonte": "Instagram @naif_asti",
+  "foto": "img/eventi/naif-asti-2026-11-24-3.jpg",
+  "indirizzo": "Laboratorio Artistico Naif, Piazza Astesano 11",
+  "link": "https://www.instagram.com/p/DgHn5X3MB6S/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "20:00",
+  "ora_inizio": "18:00",
+  "organizzatore": "Laboratorio Artistico Naif con Naturali Creazioni",
+  "prezzo": 45,
+  "tipo": "workshop",
+  "titolo": "Workshop natalizio: addobbi in ceramica e cera",
+  "zona": "Asti",
+  "id": "naif-asti-addobbi-natale-2026-12-04"
+ },
+ {
+  "categoria": "ceramica",
+  "data": "2026-12-05",
+  "descrizione": "Con Marica del Laboratorio Artistico Naif si modellano piccoli ciondoli in ceramica bianca da profumare con oli essenziali, e con Alice di Naturali Creazioni si preparano tart di cera di soia profumate e decorate con fiori secchi: da appendere all’albero, comporre in una ghirlanda o regalare. Portando una tazzina o un vasetto di vetro si fa anche una candela. Materiali e cotture inclusi; c’è un’altra data venerdì 4 dicembre dalle 18 alle 20. Si prenota entro il 3 dicembre da Alice al 333 445 7688 o da Marica su WhatsApp al 348 641 1571.",
+  "fonte": "Instagram @naif_asti",
+  "foto": "img/eventi/naif-asti-2026-11-24-3.jpg",
+  "indirizzo": "Laboratorio Artistico Naif, Piazza Astesano 11",
+  "link": "https://www.instagram.com/p/DgHn5X3MB6S/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "12:00",
+  "ora_inizio": "10:00",
+  "organizzatore": "Laboratorio Artistico Naif con Naturali Creazioni",
+  "prezzo": 45,
+  "tipo": "workshop",
+  "titolo": "Workshop natalizio: addobbi in ceramica e cera",
+  "zona": "Asti",
+  "id": "naif-asti-addobbi-natale-2026-12-05"
+ },
+ {
+  "categoria": "ceramica",
   "descrizione": "Uno studio di pittura libera su ceramica: si sceglie un oggetto (tazze, ciotole, piatti, vasi), si scelgono i colori e lo staff spiega come usare gli smalti e qualche tecnica; dopo la cottura si torna a ritirarlo. Il prezzo dipende dall’oggetto, da 15 €. Aperto lunedì 11–19, giovedì e venerdì 15–19, sabato e domenica 10–19, più serate speciali dalle 20 alle 22:30; si prenota in DM a @naiftorino.",
   "fonte": "Instagram @naiftorino",
   "foto": "img/eventi/naiftorino-2026-10-25-3.jpg",
@@ -7037,6 +7397,23 @@ const WORKSHOPS = [
  {
   "categoria": "famiglia",
   "comune": "Borgaro Torinese",
+  "data": "2026-12-06",
+  "descrizione": "Un laboratorio a tema Harry Potter con l’artista Giulia Candido (Bucaneve), in cui ogni piccolo mago crea la propria buffa mandragola durante una «lezione di Erbologia», in un allestimento ispirato a Hogwarts. Merenda e gadget inclusi. Dai 4 anni, con un adulto; sconto di 5 € per i fratelli. Posti limitati, prenotazioni al 324 045 2244.",
+  "fonte": "Instagram @gabrieladuranevent",
+  "indirizzo": "Nikin House, Piazza Europa 15",
+  "link": "https://www.instagram.com/p/DgFoKjQu9nn/",
+  "nuovo": "2026-11-30",
+  "ora_inizio": "10:30",
+  "organizzatore": "Giulia Candido per Nikin House",
+  "prezzo": 40,
+  "tipo": "workshop",
+  "titolo": "Lezione di Erbologia: la tua mandragola",
+  "zona": "Provincia di Torino",
+  "id": "nikin-mandragola-2026-12-06"
+ },
+ {
+  "categoria": "famiglia",
+  "comune": "Borgaro Torinese",
   "contatto": "Gabriela su WhatsApp, +39 329 558 6959",
   "data": "2026-12-13",
   "descrizione": "Un laboratorio per bambini dai 3 ai 12 anni: si decora un piccolo panettone con una renna Rudolph in pasta di zucchero, ascoltando la sua storia. I più piccoli partecipano con un genitore. Prenotazioni su WhatsApp al 329 558 6959.",
@@ -7111,9 +7488,7 @@ const WORKSHOPS = [
   "id": "nodo-bestiario-natale-2026-12-11"
  },
  {
-  "altre_categorie": [
-   "tessile"
-  ],
+  "altre_categorie": ["tessile"],
   "categoria": "stampa",
   "contatto": "tuftingtorino@gmail.com",
   "data": "2026-12-12",
@@ -7123,7 +7498,7 @@ const WORKSHOPS = [
   "indirizzo": "Nodo, Via Guastalla 6",
   "link": "https://www.instagram.com/p/DfUh2wlG8sc/",
   "nuovo": "2026-11-06",
-  "ora_inizio": "15:30",
+  "ora_inizio": "15:00",
   "organizzatore": "Babel e Chiara Allione per Nodo Tufting Torino",
   "prezzo": 80,
   "tipo": "workshop",
@@ -7135,14 +7510,16 @@ const WORKSHOPS = [
   "categoria": "tessile",
   "contatto": "tuftingtorino@gmail.com",
   "data": "2026-12-16",
-  "descrizione": "Una serata di punch needle con Chiara Allione per ricamare un ciondolo morbido, un charm da appendere a borse o chiavi. Come gli altri workshop di Natale di Nodo dura circa 2–3 ore e comprende un kit con i materiali, anche per altri regali da fare a casa. Info e prenotazioni a tuftingtorino@gmail.com.",
+  "descrizione": "Una serata di punch needle con Chiara Allione per ricamare un ciondolo morbido, un charm da appendere a borse o chiavi. Dura 3 ore e comprende un kit con i materiali, anche per altri regali da fare a casa. Info e prenotazioni a tuftingtorino@gmail.com.",
   "fonte": "Instagram @nodo.tuftingtorino",
   "foto": "img/eventi/nodo-punch-needle.jpg",
   "indirizzo": "Nodo, Via Guastalla 6",
-  "link": "https://www.instagram.com/p/DfUh2wlG8sc/",
+  "link": "https://www.instagram.com/p/DgHeddqTYug/",
   "nuovo": "2026-11-06",
+  "ora_fine": "21:30",
   "ora_inizio": "18:30",
   "organizzatore": "Chiara Allione per Nodo Tufting Torino",
+  "prezzo": 70,
   "tipo": "workshop",
   "titolo": "Fluffy Charm: ciondolo in punch needle",
   "zona": "Vanchiglia",
@@ -7187,7 +7564,7 @@ const WORKSHOPS = [
  },
  {
   "categoria": "tessile",
-  "descrizione": "Impari a usare la tufting gun e realizzi un tappeto con il tuo disegno, scegliendo tra 70 colori di filato e rifinendolo fino al retro antiscivolo. Tre misure: S 40×40 cm (80 €, circa 4 ore), M 50×50 cm (95 €, circa 6 ore), L 60×80 cm (175 €, circa 10 ore); materiali inclusi, sconto del 15% per studenti under 26. Sabato e domenica, 10–14 o 15:30–20; si prenota a tuftingtorino@gmail.com indicando data e misura. Riservato agli adulti, workshop individuale.",
+  "descrizione": "Impari a usare la tufting gun e realizzi un tappeto con il tuo disegno, scegliendo tra 70 colori di filato e rifinendolo fino al retro antiscivolo. Tre misure: S 40×40 cm (80 €, circa 4 ore), M 50×50 cm (95 €, circa 6 ore), L 60×80 cm (175 €, circa 10 ore); materiali inclusi, sconto del 15% per studenti under 26. Sabato e domenica dalle 10 alle 15:30 (a dicembre liberi il 6 e il 20; dal 21 lo spazio è chiuso); si prenota a tuftingtorino@gmail.com indicando data e misura. Riservato agli adulti, workshop individuale.",
   "fonte": "tuftingtorino.it",
   "foto": "img/eventi/nodo-tuftingtorino-2026-09-30-4.jpg",
   "indirizzo": "Via Guastalla 6",
@@ -7795,6 +8172,41 @@ const WORKSHOPS = [
   "id": "philoetico-laboratorio-celeste-2026-12-03"
  },
  {
+  "categoria": "scrittura",
+  "contatto": "@pintology_it in DM",
+  "data": "2026-12-13",
+  "descrizione": "Un laboratorio di scrittura creativa con la scrittrice Adele Chiabodo che prende spunto da tre autori: Hemingway per togliere il superfluo, Wilde per trovare la propria voce, Kafka per scrivere una lettera mai spedita. Non serve esperienza; alla fine c’è un aperitivo e si porta a casa un quadernino. Il prezzo indicato è quello early bird; biglietti dal link in bio di @pintology_it.",
+  "fonte": "Instagram @pintology_it",
+  "foto": "img/eventi/pintology-it-2026-11-25-3.jpg",
+  "indirizzo": "La Drogheria, Piazza Vittorio Veneto",
+  "link": "https://www.instagram.com/p/DgKdapbDeZr/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "19:00",
+  "ora_inizio": "16:00",
+  "organizzatore": "Adele Chiabodo per Pintology",
+  "prezzo": 25,
+  "tipo": "workshop",
+  "titolo": "Pinte & Penne: scrivere con Hemingway e Kafka",
+  "zona": "Centro",
+  "id": "pintology-pinte-penne-2026-12-13"
+ },
+ {
+  "categoria": "altro",
+  "data": "2026-12-16",
+  "descrizione": "Una serata di laboratorio per preparare da sé i propri regali di Natale, in compagnia. Prenotazione obbligatoria al 340 303 3637.",
+  "fonte": "Instagram @piuspazioquattro",
+  "indirizzo": "Piano0, Piazza Paravia 3/d",
+  "link": "https://www.instagram.com/p/DgSeRCTnCSK/",
+  "nuovo": "2026-11-30",
+  "ora_inizio": "19:00",
+  "organizzatore": "Più SpazioQuattro",
+  "prezzo": 15,
+  "tipo": "workshop",
+  "titolo": "Piccole storie da regalare: regali di Natale",
+  "zona": "San Donato",
+  "id": "piuspazioquattro-piccole-storie-2026-12-16"
+ },
+ {
   "categoria": "tessile",
   "contatto": "theorsotoys@gmail.com",
   "descrizione": "Un gruppo dedicato a ricamo, rammendo e sashiko, la tecnica giapponese di cucitura a punti in vista, per imparare a riparare e decorare i tessuti a mano. Si ritrova il giovedì alla Casa del Quartiere di San Donato; info e iscrizioni a theorsotoys@gmail.com.",
@@ -8000,6 +8412,24 @@ const WORKSHOPS = [
  },
  {
   "categoria": "ceramica",
+  "data": "2026-12-05",
+  "descrizione": "Una mattinata con la biologa nutrizionista Chiara Moroni su come colori e forme influenzano il piacere di stare a tavola. Dopo una breve introduzione si modella in ceramica un contenitore personalizzato da usare ai pasti, e si chiude con un brunch. Aperto a tutti, anche senza esperienza; prenotazione dal sito di Pottery Lab.",
+  "fonte": "Instagram @pottery_lab",
+  "foto": "img/eventi/pottery-lab-2026-11-25-2.jpg",
+  "indirizzo": "Pottery Lab 2, Via San Pio V 13",
+  "link": "https://www.instagram.com/p/DgKVxKNDerZ/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "12:00",
+  "ora_inizio": "09:30",
+  "organizzatore": "Pottery Lab con Chiara Moroni",
+  "prezzo": 52,
+  "tipo": "workshop",
+  "titolo": "Piacere a tavola: ciotola in ceramica e brunch",
+  "zona": "San Salvario",
+  "id": "pottery-lab-piacere-a-tavola-2026-12-05"
+ },
+ {
+  "categoria": "ceramica",
   "contatto": "Diletta su WhatsApp, +39 348 134 8009",
   "descrizione": "Ogni giovedì pomeriggio si decora una mug già cotta con pennelli e colori, bevendo un tè offerto dal laboratorio; la merenda si può portare. La tazza si ritira cotta dopo una decina di giorni e una seconda mug costa 5 € in più. Solo 4 posti: si prenota su WhatsApp da Diletta al 348 134 8009.",
   "fonte": "potterylab16.com",
@@ -8164,6 +8594,42 @@ const WORKSHOPS = [
   "titolo": "Lezioni individuali di maglia e uncinetto",
   "zona": "San Salvario",
   "id": "raggomitolando-lezioni-individuali"
+ },
+ {
+  "categoria": "tessile",
+  "data": "2026-12-10",
+  "descrizione": "Due ore di maglia ai ferri per principianti e per chi è al secondo livello, per imparare i punti base e qualcosa in più. Si ripete martedì 15 dicembre dalle 10:30 alle 12:30. Materiali esclusi; prenotazione su WhatsApp al 375 717 2431.",
+  "fonte": "Instagram @raggomitolando",
+  "foto": "img/eventi/raggomitolando-2026-11-28-1.jpg",
+  "indirizzo": "Raggomitolando, Via Donizetti 12a",
+  "link": "https://www.instagram.com/p/DgR1xsloRC-/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "19:00",
+  "ora_inizio": "17:00",
+  "organizzatore": "Raggomitolando",
+  "prezzo": 20,
+  "tipo": "workshop",
+  "titolo": "Scuola di ferri: maglia per principianti",
+  "zona": "San Salvario",
+  "id": "raggomitolando-scuola-ferri-2026-12-10"
+ },
+ {
+  "categoria": "tessile",
+  "data": "2026-12-15",
+  "descrizione": "Due ore di uncinetto per chi vuole cominciare da zero o andare un passo oltre le basi. Si ripete venerdì 18 dicembre dalle 10:30 alle 12:30. Materiali esclusi; prenotazione su WhatsApp al 375 717 2431.",
+  "fonte": "Instagram @raggomitolando",
+  "foto": "img/eventi/raggomitolando-2026-11-28-1.jpg",
+  "indirizzo": "Raggomitolando, Via Donizetti 12a",
+  "link": "https://www.instagram.com/p/DgR1xsloRC-/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "19:00",
+  "ora_inizio": "17:00",
+  "organizzatore": "Raggomitolando",
+  "prezzo": 20,
+  "tipo": "workshop",
+  "titolo": "Scuola di uncinetto: per principianti",
+  "zona": "San Salvario",
+  "id": "raggomitolando-scuola-uncinetto-2026-12-15"
  },
  {
   "categoria": "tessile",
@@ -8946,6 +9412,23 @@ const WORKSHOPS = [
   "id": "rosine-street-art"
  },
  {
+  "altre_categorie": ["musica"],
+  "categoria": "famiglia",
+  "contatto": "Polo Le Rosine su WhatsApp, +39 334 749 6371",
+  "data_da_confermare": true,
+  "descrizione": "Un corso di teatro in cui nonni e nipoti costruiscono insieme uno spettacolo con Danilo Bertazzi, un’ora alla settimana da gennaio a maggio. I proventi sostengono le opere sociali gratuite della Fondazione Istituto delle Rosine. Giorno, prezzo e iscrizioni a info@lerosine.it o su WhatsApp al 334 749 6371.",
+  "fonte": "Instagram @polodellerosine",
+  "indirizzo": "Polo Le Rosine, Via delle Rosine 11",
+  "link": "https://www.instagram.com/reel/DgRztolRu1M/",
+  "nuovo": "2026-11-30",
+  "organizzatore": "Danilo Bertazzi per Polo Le Rosine",
+  "su_prenotazione": true,
+  "tipo": "corso",
+  "titolo": "Corso di teatro: nonni e nipoti in scena",
+  "zona": "Centro",
+  "id": "rosine-teatro-nonni-nipoti"
+ },
+ {
   "categoria": "movimento",
   "descrizione": "Una lezione settimanale di danza Bollywood: passi tipici e coreografie sui ritmi del cinema indiano, aperta a tutti, dai principianti a chi ha già ballato. Ogni martedì 20–21, 15 € a lezione; si prenota la singola serata su Eventbrite.",
   "fonte": "eventbrite.it",
@@ -9284,6 +9767,23 @@ const WORKSHOPS = [
   "id": "signorvino-bollicine-2026-12-02"
  },
  {
+  "categoria": "scrittura",
+  "data": "2026-12-05",
+  "descrizione": "In due ore si sperimenta con carta, ritagli e disegni per costruire una mini zine collettiva, e ognuno porta a casa la propria copia. Lo conduce Olga & Felce. L’ingresso a Stampè è riservato ai soci ARCI; prenotazione dal link in bio di @solocosebelle_aps.",
+  "fonte": "Instagram @solocosebelle_aps",
+  "indirizzo": "Stampè, Via Stampatori 5",
+  "link": "https://www.instagram.com/p/DgVQjaLCEv9/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "18:00",
+  "ora_inizio": "16:00",
+  "organizzatore": "Olga & Felce per Solo Cose Belle",
+  "prezzo": 12,
+  "tipo": "workshop",
+  "titolo": "Workshop di zine: mini zine collettiva",
+  "zona": "Centro",
+  "id": "solocosebelle-mini-zine-2026-12-05"
+ },
+ {
   "altre_categorie": [
    "famiglia"
   ],
@@ -9416,7 +9916,7 @@ const WORKSHOPS = [
   "categoria": "ceramica",
   "contatto": "Spazio IAIA su WhatsApp, +39 378 425 9038",
   "data": "2026-12-13",
-  "descrizione": "Si modellano da zero e si dipingono medaglioni e grandi calamite in argilla con i propri buoni propositi per l’anno nuovo. Prenotazione in DM a @spazioiaia o su WhatsApp al 378 425 9038.",
+  "descrizione": "Si modellano da zero e si dipingono medaglioni e grandi calamite in argilla con i propri buoni propositi per l’anno nuovo; cotture incluse. Si può organizzare anche in privato per un piccolo gruppo, in un altro giorno. Prenotazione in DM a @spazioiaia o su WhatsApp al 378 425 9038.",
   "fonte": "Instagram @spazioiaia",
   "foto": "img/eventi/spazioiaia-decora-tazza.jpg",
   "indirizzo": "Spazio IAIA, Via Verzuolo 36",
@@ -9425,6 +9925,7 @@ const WORKSHOPS = [
   "ora_fine": "19:00",
   "ora_inizio": "16:00",
   "organizzatore": "Spazio IAIA",
+  "prezzo": 33,
   "tipo": "workshop",
   "titolo": "Propositi d’argilla: medaglioni e calamite",
   "zona": "Torino",
@@ -9487,6 +9988,43 @@ const WORKSHOPS = [
   "titolo": "SPLIT Teatro: recitazione, musical e canto",
   "zona": "Mirafiori",
   "id": "split-teatro-corsi"
+ },
+ {
+  "altre_categorie": ["musica"],
+  "categoria": "famiglia",
+  "data": "2026-12-05",
+  "descrizione": "Un laboratorio per bambini dai 6 ai 10 anni, con un adulto, per sonorizzare fiabe e racconti: con strumenti musicali, oggetti sonori e materiali di tutti i giorni si esplorano timbri e rumori e si inventano colonne sonore. Gratuito, con prenotazione obbligatoria e posti limitati: si chiama o si scrive su WhatsApp ad APS Pentatonica al 345 589 3015.",
+  "fonte": "Instagram @stam_pe5",
+  "foto": "img/eventi/stam-pe5-2026-11-27-1.jpg",
+  "indirizzo": "Stampè, Via Stampatori 5",
+  "link": "https://www.instagram.com/p/DgPwPBWDa4v/",
+  "nuovo": "2026-11-30",
+  "ora_inizio": "17:00",
+  "organizzatore": "APS Pentatonica per Stampè",
+  "prezzo": 0,
+  "tipo": "workshop",
+  "titolo": "Suonastorie: fiabe da sonorizzare",
+  "zona": "Centro",
+  "id": "stampe-suonastorie-2026-12-05"
+ },
+ {
+  "categoria": "altro",
+  "contatto": "La Strega di Breda, +39 347 536 8033",
+  "data": "2026-12-09",
+  "descrizione": "Una serata tra tarocchi, erbe e intenzioni: si estrae un Arcano guida per il nuovo ciclo lunare, si compone un sacchetto delle intenzioni con erbe aromatiche, fiori e un piccolo charm da portare a casa, poi una meditazione guidata di Luna Nuova. Posti limitati; prenotazioni al 347 536 8033, in DM a @la_strega_di_breda o ad Anima Atelier al 339 767 3417.",
+  "fonte": "Instagram @la_strega_di_breda",
+  "foto": "img/eventi/la-strega-di-breda-2026-11-25-2.jpg",
+  "indirizzo": "Anima Atelier, Corso Orbassano 98/B",
+  "link": "https://www.instagram.com/p/DgLG_prxgZz/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "20:30",
+  "ora_inizio": "19:00",
+  "organizzatore": "La Strega di Breda per Anima Atelier",
+  "post": "https://www.instagram.com/p/DgLG_prxgZz/",
+  "tipo": "workshop",
+  "titolo": "Arcani di Luna Nuova: tarocchi ed erbe",
+  "zona": "Santa Rita",
+  "id": "stregadibreda-arcani-luna-nuova-2026-12-09"
  },
  {
   "altre_categorie": [
@@ -10099,6 +10637,22 @@ const WORKSHOPS = [
   "id": "tobe-xmas-cookie-lab-2026-12-19"
  },
  {
+  "categoria": "ceramica",
+  "contatto": "@to_much_experience in DM",
+  "data": "2026-12-12",
+  "descrizione": "Un pomeriggio per modellare in argilla una decorazione personalizzata con i propri buoni propositi per il 2027. Tisana e biscotti inclusi; posti limitati, luogo, prezzo e prenotazioni in DM a @to_much_experience.",
+  "fonte": "Instagram @to_much_experience",
+  "foto": "img/eventi/to-much-experience-2026-11-27-1.jpg",
+  "link": "https://www.instagram.com/p/DgPzrNUAubw/",
+  "nuovo": "2026-11-30",
+  "ora_inizio": "17:00",
+  "organizzatore": "To Much Experience",
+  "tipo": "workshop",
+  "titolo": "Propositi d’argilla: decorazione per il 2027",
+  "zona": "Torino",
+  "id": "tomuchexperience-propositi-argilla-2026-12-12"
+ },
+ {
   "altre_categorie": [
    "musica"
   ],
@@ -10167,7 +10721,7 @@ const WORKSHOPS = [
   "categoria": "tessile",
   "contatto": "Uncinetto Ieri e Oggi, 350 014 3243",
   "data": "2026-12-05",
-  "descrizione": "Una mattina per realizzare all’uncinetto un cestino a forma di stella di Natale da portare a casa. Non serve essere esperti; posti limitati, info e prenotazioni al 350 014 3243.",
+  "descrizione": "Una mattina per realizzare all’uncinetto un cestino a forma di stella di Natale, in fettuccia su base di legno, con un effetto da vaso di fiori. Adatto anche a chi conosce solo i punti base; materiale incluso. Posti limitati, info e prenotazioni al 350 014 3243.",
   "fonte": "Instagram @uncinetto.ierieoggi",
   "foto": "img/eventi/uncinetto-ierieoggi-2026-11-11-0.jpg",
   "indirizzo": "Spazio Saper Fare, Via Postumia 17/E",
@@ -10176,10 +10730,29 @@ const WORKSHOPS = [
   "ora_fine": "12:00",
   "ora_inizio": "10:00",
   "organizzatore": "Uncinetto Ieri e Oggi per Spazio Saper Fare",
+  "prezzo": 20,
   "tipo": "workshop",
   "titolo": "Laboratorio di uncinetto: cestino stella",
   "zona": "Pozzo Strada",
   "id": "uncinetto-ierieoggi-cestino-stella-2026-12-05"
+ },
+ {
+  "categoria": "scrittura",
+  "contatto": "@unosteopataperamica in DM",
+  "data": "2026-12-13",
+  "descrizione": "Una mattinata per immaginare il 2027: si comincia con un’ora di pilates, si prosegue con il brunch e si chiude con un workshop di vision board guidato da Giada di Voilà Events, per mettere su carta desideri e obiettivi. Biglietti dal link in bio di @unosteopataperamica.",
+  "fonte": "Instagram @unosteopataperamica",
+  "foto": "img/eventi/unosteopataperamica-2026-11-25-2.jpg",
+  "indirizzo": "Ultraspazio Club, Via San Francesco da Paola 17",
+  "link": "https://www.instagram.com/p/DgKTqKqgp76/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "14:00",
+  "ora_inizio": "10:00",
+  "organizzatore": "Alessia Calora e Voilà Events per Ultraspazio Club",
+  "tipo": "workshop",
+  "titolo": "Vision Board 2027: pilates e brunch",
+  "zona": "Centro",
+  "id": "unosteopata-vision-board-2026-12-13"
  },
  {
   "altre_categorie": [
@@ -10238,6 +10811,25 @@ const WORKSHOPS = [
   "titolo": "Lezioni di basso e beatmaking: per tutti",
   "zona": "Provincia di Torino",
   "id": "uptoyou-basso-beatmaking"
+ },
+ {
+  "categoria": "fiori",
+  "comune": "San Mauro Torinese",
+  "contatto": "upTOyou, +39 352 010 0262",
+  "data": "2026-12-05",
+  "descrizione": "Con Carla Garelli si prepara una composizione di Natale con rami di abete, pigne, candele e nastri, da mettere in tavola o sulla porta. Info e prenotazioni da upTOyou al 352 010 0262.",
+  "fonte": "Instagram @uptoyou_torino",
+  "foto": "img/eventi/uptoyou-torino-2026-11-25-3.jpg",
+  "indirizzo": "upTOyou, Via Torino 175",
+  "link": "https://www.instagram.com/p/DgKjY_hokir/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "16:00",
+  "ora_inizio": "14:00",
+  "organizzatore": "Carla Garelli per upTOyou",
+  "tipo": "workshop",
+  "titolo": "Laboratorio di Natale: composizione con candele",
+  "zona": "Provincia di Torino",
+  "id": "uptoyou-composizione-natalizia-2026-12-05"
  },
  {
   "categoria": "tessile",
@@ -10393,6 +10985,25 @@ const WORKSHOPS = [
   "id": "uptoyou-fumetto"
  },
  {
+  "categoria": "altro",
+  "comune": "San Mauro Torinese",
+  "contatto": "upTOyou, +39 352 010 0262",
+  "data": "2026-12-09",
+  "descrizione": "Un laboratorio di decorazioni natalizie in gesso con Chiara Bertino: angioletti, casette, stelle e altre forme da decorare e appendere all’albero o regalare. Info e prenotazioni da upTOyou al 352 010 0262.",
+  "fonte": "Instagram @uptoyou_torino",
+  "foto": "img/eventi/uptoyou-torino-2026-11-27-2.jpg",
+  "indirizzo": "upTOyou, Via Torino 175",
+  "link": "https://www.instagram.com/p/DgPavp1BTm4/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "20:00",
+  "ora_inizio": "18:00",
+  "organizzatore": "Chiara Bertino per upTOyou",
+  "tipo": "workshop",
+  "titolo": "Gessetti in festa: decorazioni di Natale",
+  "zona": "Provincia di Torino",
+  "id": "uptoyou-gessetti-festa-2026-12-09"
+ },
+ {
   "categoria": "musica",
   "comune": "San Mauro Torinese",
   "contatto": "upTOyou, +39 352 010 0262",
@@ -10427,6 +11038,26 @@ const WORKSHOPS = [
   "titolo": "Laboratorio di origami: dalla carta all’oggetto",
   "zona": "Provincia di Torino",
   "id": "uptoyou-origami"
+ },
+ {
+  "altre_categorie": ["gioielli"],
+  "categoria": "scrittura",
+  "comune": "San Mauro Torinese",
+  "contatto": "upTOyou, +39 352 010 0262",
+  "data": "2026-12-05",
+  "descrizione": "Un laboratorio di origami per adulti in versione natalizia con Golnaz Esmaeeli: si piegano fogli di carta colorata per farne gioielli da indossare alle feste o da regalare. Non serve esperienza. Info e prenotazioni al 352 010 0262.",
+  "fonte": "Instagram @uptoyou_torino",
+  "foto": "img/eventi/uptoyou-torino-2026-11-25-4.jpg",
+  "indirizzo": "upTOyou, Via Torino 175",
+  "link": "https://www.instagram.com/p/DgKhPE5iIsT/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "13:00",
+  "ora_inizio": "11:00",
+  "organizzatore": "Golnaz Esmaeeli per upTOyou",
+  "tipo": "workshop",
+  "titolo": "Origami di Natale: gioielli di carta",
+  "zona": "Provincia di Torino",
+  "id": "uptoyou-origami-natale-2026-12-05"
  },
  {
   "categoria": "pittura",

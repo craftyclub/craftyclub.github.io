@@ -153,6 +153,13 @@ header.top.shrunk .icon-btn{width:32px;height:32px}
 .cal-day .more{font-size:10px;font-weight:700;color:var(--ink-soft)}
 .cal-hint{margin:12px 0 0;color:var(--ink-soft);font-size:14px;text-align:center}
 .daylist{display:grid;gap:12px;margin-top:14px}
+/* mappa (Leaflet, caricata solo quando si apre) */
+.mapbox{height:min(66vh,640px);min-height:300px;margin-top:12px;border:2px solid var(--ink);border-radius:18px;overflow:hidden;position:relative;z-index:0;background:#E8E4EE}
+.mapbox .leaflet-container,.mapbox.leaflet-container{font:inherit}
+.pin-wrap{background:none;border:0}
+.pin{display:grid;place-items:center;width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:var(--pc);border:2.5px solid #2A1440;box-shadow:2px 2px 0 #2A1440;color:#fff;font-weight:800;font-size:13px;line-height:1;text-shadow:0 1px 1px rgba(0,0,0,.35)}
+.pin.approx{border-style:dashed;opacity:.85}
+.map-legend{margin:10px 0 0;color:var(--ink-soft);font-size:13px;text-align:center}
 .back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:4px 0;margin-bottom:8px;font-weight:700;color:var(--ink-soft);cursor:pointer}
 
 /* categories */
@@ -453,6 +460,9 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
       <button class="calbtn" id="calBtn" type="button" aria-label="Workshop calendar">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="14.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="14.5" r="1" fill="currentColor" stroke="none"/></svg>
       </button>
+      <button class="calbtn" id="mapBtn" type="button" aria-label="Workshop map">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg>
+      </button>
       <div class="tipo-seg" role="group" aria-label="Workshops, courses or other activities">
         <button type="button" data-tipo="workshop" aria-pressed="false">Workshops</button>
         <button type="button" data-tipo="corso" aria-pressed="false">Courses</button>
@@ -478,7 +488,7 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
     <h2 id="listTitle">What’s on in Turin</h2>
     <small id="listCount"></small>
   </div>
-  <div class="cards" id="cards"><!--seo--><script>document.documentElement.classList.add("cc-js")</script><style>.cc-js .seo-static{display:none}</style><div class="seo-static"><h2>Upcoming workshops and courses in Turin</h2><ul><li><h3><a href="en/#evento=aquarius-ceramica-secondo-ciclo-2026-11-17">Ceramics course: wheel or hand-building</a></h3><p>Ceramics · from Wednesday 18 November to Tuesday 22 December · Aurora (TO) · 100 € for 4 sessions · with Aquarius Ceramica</p><p>Four two-hour sessions, with a maximum of six students, to learn the wheel or hand-building (pinch pots, slabs, coils); pieces are glazed and fired twice, with firings not included in the price. Groups on Tuesdays, Wednesdays and Thursdays from 18 November, morning, afternoon or evening. Sign up by calling the teacher for your group: Lilli Morgando 335 659 1832, Maria Teresa Frizzarin 334 395 3497, Paola Ceriotti 328 864 1640.</p></li><li><h3><a href="en/#evento=malaerba-nessuno-2026-11-15">Nessuno: a theatre workshop on masculinity</a></h3><p>Music and theatre · from Sunday 15 November to Sunday 16 May, every month · Barriera di Milano (TO) · 370 € · with Mauro Groppo at Laboratorio MalaErba</p><p>A theatre workshop for men and trans people, no experience needed, led by Mauro Groppo: through improvisation and physical theatre it explores what it means to be a man today. Eight sessions, one a month: 15 November, 6 December, 17 January, 28 February, 14 March, 18 April and 15–16 May; the first also works as a trial. Sign up with the form on the MalaErba website; an ARCI membership card is required.</p></li><li><h3><a href="en/#evento=roccafranca-valigia-cuoco-2026-11-30">La Valigia del Cuoco: cooking for kids</a></h3><p>For families · Monday 30 November · Mirafiori (TO) · with La Valigia del Cuoco at Cascina Roccafranca</p><p>An afternoon in the kitchen for little ones, discovering ingredients and healthy recipes, as part of the Semi di Benessere project. It runs again on Monday 14 December. Limited places, booking required by email.</p></li><li><h3><a href="en/#evento=indaco-sashiko-intro-2026-11-30">Introduction to sashiko: Japanese embroidery</a></h3><p>Textiles · Monday 30 November, 09:00–13:00 · Settimo Torinese (TO) · 30 € · with Officina Sashiko di Studio Indaco</p><p>A beginners’ morning on the basics of sashiko: tools, the traditional stitch, drawing grids on fabric and hitomezashi patterns, put into practice in a small project to take home. Materials included. Sign up with Emanuela on WhatsApp (+39 339 244 8516) or by DM to @piazza.astengo.1.</p></li><li><h3><a href="en/#evento=cecchipoint-collage-bestiario-2026-11-14">Possible worlds: collage and acrylic markers</a></h3><p>Paper and writing · from Saturday 14 November to Saturday 19 December, 16:30–18:30 · Aurora (TO) · Pay what you like · with Gabriella Saiello at Cecchi Point</p><p>One Saturday afternoon every two weeks of collage with artist Gabriella Saiello: on 14 November «Possible worlds», collage with graphic work in acrylic markers. The next dates are 14 and 28 November and 12 and 19 December; pay what you like and book by DM to @gaa_aab_collage.</p></li><li><h3><a href="en/#evento=antro-con-teatro-2026-11-24">CON: open theatre workshop</a></h3><p>Music and theatre · from Tuesday 24 November to Tuesday 15 December, 17:30–19:30 · San Salvario (TO) · Free · with Giulia Cermelli at Antro</p><p>An open theatre workshop that uses theatre as play, connection and a way to discover yourself and others, rather than to learn acting technique. Led by playwright Giulia Cermelli; no experience needed. Next sessions on 24 November and 1 and 15 December. Free with an Antro membership card; sign up via the link in @antro_torino’s bio.</p></li><li><h3><a href="en/#evento=trentanovebarrato-zentangle-2026-10-27">Zentangle: drawing to stay in the moment</a></h3><p>Painting · from Tuesday 27 October to Tuesday 8 December, every two weeks, 17:30–19:00 · Pinerolo (TO) · Pay what you like · with Silvia Gardiol at 39/ Tramediffuse</p><p>Four meetings every two weeks with Silvia Gardiol to learn Zentangle, a drawing method built on repeated patterns that helps you focus and stay in the moment. No drawing skills needed. Pay what you like, with an ARCI membership card; sign up at trentanovebarrato@gmail.com.</p></li><li><h3><a href="en/#evento=antro-ciclozine">Ciclozine: zines against the nausea</a></h3><p>Paper and writing · from Thursday 26 November to Thursday 24 June, 18:30–20:30 · San Salvario (TO) · Free · with Antro</p><p>A collective zine workshop in two meetings a month: in the first you choose ideas and media on the month’s theme (writing, graphics, photography, drawing), in the second you create and lay out the zine together. Next sessions: 26 November, 10 and 16 December, 28 January, 11 and 17 February, 11 and 25 March, 8 and 22 April, 13 and 27 May, 10 and 24 June. Maximum 10 people; sign-up covers both meetings of the month, with an Antro membership card, via the bio link of @antro_torino.</p></li><li><h3><a href="en/#evento=bocciofila-lis-2026-11-03">Playing with signs: Italian Sign Language</a></h3><p>Other · from Tuesday 3 November to Tuesday 15 December, 18:30 · Vanchiglietta (TO) · with Bocciofila Vanchiglietta</p><p>An introduction to Italian Sign Language (LIS) and visual-gestural communication, over an apericena. Sessions on 3 and 24 November and 15 December; participation by voluntary contribution. ARCI members only; booking required on 340 763 7042.</p></li><li><h3><a href="en/#evento=lestrade-knitting-club-2026-11-25">Knitting Club: a hat on circular needles</a></h3><p>Textiles · from Wednesday 25 November to Wednesday 9 December, 19:00–21:00 · Aurora (TO) · 60 € for 2 sessions · with Wool au Vent at Le Strade Creative Studio</p><p>Two evenings with Federica of Wool au Vent to learn circular-needle knitting and make a winter hat, to keep or give for Christmas. The sessions are Wednesday 25 November and Wednesday 9 December; a drink is included. Needles and yarn are bought separately: you get instructions for the kit before the first session. Sign up by commenting on the @lestradeditorino post.</p></li><li><h3><a href="en/#evento=nikin-colori-di-me-2026-11-30">Colori di me: art therapy evening</a></h3><p>Painting · Monday 30 November, 20:00 · Borgaro Torinese (TO) · Free · with Giulia Candido at Nikin House</p><p>An art therapy evening with art therapist Giulia Candido: colours and free expression to give shape to emotions, no drawing skills needed. Free, booking required on 324 045 2244; limited places.</p></li><li><h3><a href="en/#evento=antro-archeologie-divenire-2026-11-03">Archeologie del divenire: art therapy</a></h3><p>Painting · from Tuesday 3 November to Wednesday 16 June, 20:30 · San Salvario (TO) · Free · with Isabella Sartoris at Antro</p><p>An art therapy cycle with painter Isabella Sartoris: starting from your own roots to create an art object that represents you. Six sessions, on 3 and 18 November, 2 and 9 March, 1 and 16 June; registration covers the whole cycle and regular attendance is needed. No experience required. Free with the Antro membership card, maximum 10 people, booking via the link in @antro_torino’s bio.</p></li><li><h3><a href="en/#evento=antro-autofiction-2026-11-24">Autofiction: collective theatre making</a></h3><p>Music and theatre · from Tuesday 24 November to Tuesday 15 December, 20:30–22:30 · San Salvario (TO) · with Giulia Cermelli at Antro</p><p>The fourth module of Giulia Cermelli’s theatre workshop: improvisation, exercises and scene writing around autofiction, building up to a half-hour group performance at the end. Sessions on 24 November and 1, 10 and 15 December; no experience needed. Up to 10 people; there is a fee, sign up via the link in @antro_torino’s bio.</p></li><li><h3><a href="en/#evento=regione-gaming-2026-12-01">Gaming: board games at the library</a></h3><p>Games · Tuesday 1 December, 16:00–17:30 · Centro (TO) · Free · with Biblioteca della Regione Piemonte</p><p>An afternoon of head-to-head games with today’s most popular board games, for children aged 4 and up and adults. Free, sign up on Eventbrite or by emailing partecipa.eventi@cr.piemonte.it.</p></li><li><h3><a href="en/#evento=studiobiscotto-decorazioni-natale-2026-12-01">Decorating workshop: ceramic ornaments</a></h3><p>Ceramics · from Tuesday 1 December to Wednesday 2 December, 18:00–19:30 · San Salvario (TO) · 40 € · with Studio Biscotto</p><p>Decorate three Christmas ceramic shapes to hang on the tree, using different techniques and colours; collect them after firing. No experience needed. Choose between Tuesday 1 and Wednesday 2 December; limited places, book by DM to @lostudiobiscotto.</p></li><li><h3><a href="en/#evento=blablanche-uncinetto-base-2026-11-03">Crochet course: a beanie</a></h3><p>Textiles · from Tuesday 3 November to Tuesday 22 December, every Tuesday, 18:30–20:00 · Pozzo Strada (TO) · 180 € for 8 lessons · with BlaBlanche Lab</p><p>Eight lessons to learn the basic crochet stitches from scratch, left-handers welcome, making a warm winter beanie together that you can repeat and give as a Christmas present. Herbal tea and biscuits always on hand; limited places, sign up at blablanche.lab@gmail.com.</p></li><li><h3><a href="en/#evento=blablanche-uncinetto-base-2026-11-24">Crochet course: a beanie for beginners</a></h3><p>Textiles · from Tuesday 24 November to Tuesday 15 December, every Tuesday, 18:30–20:00 · Pozzo Strada (TO) · 90 € for 4 lessons · with BlaBlanche Lab</p><p>A four-lesson crochet course for complete beginners, left-handers welcome: you learn the basic stitches and make a warm winter beanie, easy to repeat and give as a Christmas present. Herbal tea included; sign up by DM to @blablanche.lab.</p></li><li><h3><a href="en/#evento=bagnipubblici-intaglio-2026-11-10">Relief carving: a wooden bas-relief</a></h3><p>Other · from Tuesday 10 November to Tuesday 1 December, every Tuesday, 19:00–21:30 · Barriera di Milano (TO) · with Rašid Nikolić (The Gipsy Marionettist) at Bagni Pubblici</p><p>Four sessions to get started with woodcarving: using gouges and chisels you bring out shapes and textures from plain boards, ending with your own bas-relief. It’s led by puppeteer and former Accademia di Belle Arti di Torino lecturer Rašid Nikolić in his workshop, in small groups, with materials and tools provided; no experience needed. Places are limited; sign up on WhatsApp at 346 579 8020.</p></li><li><h3><a href="en/#evento=bocciofila-mani-animazione-2026-12-02">Mani: animation «pictures in motion»</a></h3><p>Painting · Wednesday 2 December, 17:00–19:00 · Vanchiglietta (TO) · with Nie Dala at Bocciofila Vanchiglietta</p><p>An animation workshop bringing images to life frame by frame, with @nie_dala. Part of Mani, the Wednesday afternoon workshops at the Bocciofila; entry with an ARCI membership card. Info and booking on WhatsApp only, 345 035 5900.</p></li><li><h3><a href="en/#evento=saperfare-decoden-2026-12-02">Decoden workshop: Christmas phone case</a></h3><p>Other · Wednesday 2 December, 17:15–18:30 · Pozzo Strada (TO) · from 15 € · with Lumos Magic Decoden at Spazio Saper Fare</p><p>Decorate a phone case or a photo frame in decoden style, with fake whipped cream, sweets and festive details. The case costs €20 (provided by the space: just tell them your phone model), the photo frame €15; non-toxic materials included. Limited places, book on 350 0143243 or by DM to @spazio.saperfare.</p></li><li><h3><a href="en/#evento=casanelparco-come-si-racconta-una-storia">How to tell a story: creative writing</a></h3><p>Paper and writing · from Wednesday 2 December to Wednesday 27 January, every Wednesday, 17:30–19:00 · Mirafiori (TO) · 50 € for 5 lessons · with Giulietta Vacis at Casa nel Parco</p><p>A creative writing course to learn how to build and tell a story: six Wednesday sessions, on 2, 9 and 16 December and 13, 20 and 27 January. The first session is a free trial lesson. Sign up at giuliettavs@hotmail.it.</p></li><li><h3><a href="en/#evento=abigail-balsamo-regalo-2026-12-02">Make your own gift: natural balm</a></h3><p>Other · Wednesday 2 December, 18:00–20:00 · San Salvario (TO) · with Il Laboratorio di Abigail at Retrobottega</p><p>Blend your own moisturising balm with the essential oils you like best, then put together a gift box decorated with mountain flowers to take home. Led by Nicol of Il Laboratorio di Abigail, who makes natural soaps and cosmetics in Val di Susa. Materials and a small aperitivo included; info and bookings on WhatsApp at +39 346 521 0325 or by DM to @il_laboratorio_di_abigail.</p></li><li><h3><a href="en/#evento=antro-biblioterapia-2026-12-02">Bibliotherapy: reading to know yourself</a></h3><p>Paper and writing · from Wednesday 2 December to Wednesday 9 June, 18:30–20:30 · San Salvario (TO) · Free · with Giulia Maria Calderoni at Antro</p><p>A monthly bibliotherapy series with librarian and psychologist Giulia Maria Calderoni: reading aloud, guided discussion of the texts and, depending on the session, autobiographical writing and psychodrama exercises. For adults; no experience needed. Sessions on 2 December, 20 January, 3 February, 3 March, 7 April, 5 May and 9 June, 5 to 15 people. Free with an Antro membership card; sign up via the link in @antro_torino’s bio.</p></li><li><h3><a href="en/#evento=arcade-briscola-2026-12-02">Briscola Night: briscola chiamata tournament</a></h3><p>Games · Wednesday 2 December, 18:30–23:30 · Lingotto (TO) · Free · with Arcade</p><p>A friendly tournament of briscola chiamata, the Italian card game, with prizes for the winners. Free sign-up on Eventbrite; food and drinks available all evening.</p></li><li><h3><a href="en/#evento=blablanche-ferri-base-2026-11-04">Knitting course: a scarf</a></h3><p>Textiles · from Wednesday 4 November to Wednesday 23 December, every Wednesday, 18:30–20:00 · Pozzo Strada (TO) · 180 € for 8 lessons · with BlaBlanche Lab</p><p>Eight lessons to learn the basic knitting techniques from scratch, left-handers welcome, making a personalised little scarf. Herbal tea and biscuits always on hand; limited places, sign up at blablanche.lab@gmail.com.</p></li><li><h3><a href="en/#evento=oltreidesideri-aperiworkshop-profumatori-2026-12-02">Aperiworkshop: room spray and soy wax scent tablets</a></h3><p>Other · Wednesday 2 December, 18:30–20:30 · Centro (TO) · 35 € · with Oltre i Desideri at Winelivery</p><p>You pour soy wax into moulds to make scent tablets for wardrobes and drawers and mix a room spray with the fragrance you choose, then take them home. While the wax sets there is an aperitivo with a drink (alcohol-free too) and buffet, included in the price. Sign up with the online form, then confirm by paying a deposit.</p></li><li><h3><a href="en/#evento=velvet-open-studio-natale-2026-12-02">Christmas Open Studio: gifts and decorations</a></h3><p>Other · Wednesday 2 December, 19:00–21:30 · Aurora (TO) · 15 € per evening · with Velvet Truffle Riot</p><p>A free-form evening, with no lesson, to make Christmas gifts and decorations: clay baubles and coasters, painted glasses and candle holders, candles, frames and metal ornaments. Materials and a drink (alcohol-free too) are included. It runs again on Thursday 10 and Wednesday 16 December at the same time: come to just one evening or come back for another project. Book through the bio link of @velvetruffleriot.</p></li><li><h3><a href="en/#evento=bagnipubblici-sartoria-2026-10-14">Ande Neek Been: a tailoring course</a></h3><p>Textiles · from Wednesday 14 October to Wednesday 16 December, every Wednesday, 19:15–21:00 · Barriera di Milano (TO) · 80 € · with Malick Niang (Baobab Couture) at Bagni Pubblici</p><p>An introduction to cutting and sewing with Senegalese tailor Malick Niang: embroidery, hemming, pattern making and your first basic garments, with a programme adapted to the group. Bring your own sewing machine – an old one is fine. Info and sign-up at Bagni Pubblici, on 011 553 3938 or at bagnipubblici@coopliberitutti.it.</p></li><li><h3><a href="en/#evento=spazioiaia-decora-ceramica-2026-12-03">Paint ceramics: free decorating</a></h3><p>Ceramics · Thursday 3 December, 16:00–21:00 · Turin · with Spazio IAIA</p><p>An afternoon of free decorating on Christmas baubles, plates, mugs and more: choose what to paint and drop in whenever you like between 4 and 9 pm. Book by DM to @spazioiaia or on WhatsApp at 378 425 9038.</p></li><li><h3><a href="en/#evento=marti-kids-cestino-2026-12-03">Giovedì Kids: a basket from a T-shirt</a></h3><p>For families · Thursday 3 December, 17:00–18:30 · Pinerolo (TO) · 15 € · with Le Arti di Marti</p><p>For children aged 6 and up: creative upcycling to turn an old T-shirt into a colourful basket. Part of «Giovedì Kids», creative workshops for children on Thursday afternoons; materials and snack included, limited places, booking on WhatsApp at 324 638 8901.</p></li><li><h3><a href="en/#evento=perlaluna-ceramiche-merenda-2026-12-03">Ceramics and snacks: Christmas centrepiece</a></h3><p>Ceramics · Thursday 3 December, 17:30–19:30 · Chivasso (TO) · 25 € · with Laboratorio Perlaluna</p><p>Shape the clay pieces of a Christmas centrepiece and choose how to arrange it; the workshop’s artisans, part of a social craft project by Cooperativa Alfieri, then glaze, fire and package it. The finished centrepiece can be collected from 15 December at the Re Mida shop, Via Aldo Moro 47, Chivasso. The price covers materials, firing, packaging and an afternoon snack; ages 15 and up, no experience needed.</p></li><li><h3><a href="en/#evento=bottegabotanica-ghirlanda-2026-12-03">Wreath workshop: a Christmas centrepiece</a></h3><p>Plants · Thursday 3 December, 18:30–20:00 · Turin · 55 € · with Bottega Botanica</p><p>An evening of tea and biscuits while you make a Christmas wreath centrepiece from pine, resin and moss, learning a technique you can repeat with fresh or dried materials. About an hour and a half, maximum 10 people; materials included. Book on the Bottega Botanica website.</p></li><li><h3><a href="en/#evento=psicolab-cervello-poeta-2026-12-03">Il Cervello Poeta: mending with gold</a></h3><p>Painting · Thursday 3 December, 18:30–20:30 · San Donato (TO) · 30 € · with Psicolab at La Falegnameria</p><p>An experiential workshop led by three psychologists and psychotherapists, using creative techniques and art materials to give voice to emotions and thoughts; this session’s theme is repair, inspired by the Japanese art of kintsugi. No artistic experience needed. Sign up via the form in @_psico.lab’s bio link: €25 until 24 November, then €30.</p></li><li><h3><a href="en/#evento=zac-degustazione-la-source-2026-12-04">Tasting: the wines of La Source</a></h3><p>Tastings · Friday 4 December · Ivrea (TO) · 20 € · with ZAC! with La Source Winefarm</p><p>A guided tasting with the producers of La Source: four glasses paired with bites from the ZAC! kitchen. 20 €; booking recommended on 0125 362715 or 389 591 5390.</p></li><li><h3><a href="en/#evento=barbara-sirtoli-biglietti-natale-2026-12-04">Season’s greetings: watercolour cards</a></h3><p>Painting · Friday 4 December, 17:00–19:00 · Centro (TO) · 40 € · with Barbara Sirtoli</p><p>Paint a small Christmas illustration in watercolour to give as a gift, use as a bookmark or pair with a present as a greeting card. A two-hour workshop with illustrator Barbara Sirtoli, all materials included. Info and bookings by DM to @workshop.arte.torino.</p></li><li><h3><a href="en/#evento=igonfi-christmas-lab-2026-12-04">Christmas Lab: Christmas crafts</a></h3><p>For families · Friday 4 December, 17:00–19:00 · Candiolo (TO) · 12 € per child · with I Gonfi</p><p>A Christmas workshop for children aged 3 to 12 with the artist Alessandra: everyone takes home their own creation, then it’s playtime on the bouncy castles. For association members only; limited places, booking required on WhatsApp at 388 258 8308.</p></li><li><h3><a href="en/#evento=nanulab-casetta-pan-zenzero-2026-12-04">Christmas workshop: gingerbread house</a></h3><p>Cooking · Friday 4 December, 17:00–19:00 · Bricherasio (TO) · with Nanù Lab</p><p>Decorate an edible gingerbread house with icing, sweets and sprinkles, and take it home. Open to an adult on their own or a child with a companion (included in the price); kit and afternoon snack buffet included. Limited places, booking required with a deposit on WhatsApp at 327 1350715.</p></li><li><h3><a href="en/#evento=masala-profumo-presenza-2026-12-04">The Scent of Presence: natural incense</a></h3><p>Other · Friday 4 December, 18:00–20:00 · San Salvario (TO) · 45 € · with Masala Studio with Terra Yoga</p><p>Two hours of meditation and scent: it begins with a guided meditation led by Stefania of Terra Yoga, then Federica of Masala Studio talks about the history and raw materials of natural incense and you make your own incense to take home. Info and bookings at info@terrayoga.it or fg@masalastudio.art.</p></li><li><h3><a href="en/#evento=bagnipubblici-scrittura-creativa-2026-10-16">Creative writing: reading and storytelling</a></h3><p>Paper and writing · from Friday 16 October to Friday 28 May, every Friday, 18:30–20:00 · Barriera di Milano (TO) · Free · with Cascina Macondo at Bagni Pubblici</p><p>An inclusive, accessible workshop in creative writing and reading aloud: through games and exercises you learn to tell stories, both on paper and out loud. Free to attend; regular attendance is appreciated. Info and sign-up at Bagni Pubblici, on 011 553 3938 or at bagnipubblici@coopliberitutti.it.</p></li><li><h3><a href="en/#evento=bottegabotanica-ghirlanda-2026-12-04">Wreath workshop: a Christmas centrepiece</a></h3><p>Plants · Friday 4 December, 18:30–20:00 · Turin · 55 € · with Bottega Botanica</p><p>An evening of tea and biscuits while you make a Christmas wreath centrepiece from pine, resin and moss, learning a technique you can repeat with fresh or dried materials. About an hour and a half, maximum 10 people; materials included. Book on the Bottega Botanica website.</p></li></ul></div><!--/seo--></div>
+  <div class="cards" id="cards"><!--seo--><script>document.documentElement.classList.add("cc-js")</script><style>.cc-js .seo-static{display:none}</style><div class="seo-static"><h2>Upcoming workshops and courses in Turin</h2><ul><li><h3><a href="en/#evento=aquarius-ceramica-secondo-ciclo-2026-11-17">Ceramics course: wheel or hand-building</a></h3><p>Ceramics · from Wednesday 18 November to Tuesday 22 December · Aurora (TO) · 100 € for 4 sessions · with Aquarius Ceramica</p><p>Four two-hour sessions, with a maximum of six students, to learn the wheel or hand-building (pinch pots, slabs, coils); pieces are glazed and fired twice, with firings not included in the price. Groups on Tuesdays, Wednesdays and Thursdays from 18 November, morning, afternoon or evening. Sign up by calling the teacher for your group: Lilli Morgando 335 659 1832, Maria Teresa Frizzarin 334 395 3497, Paola Ceriotti 328 864 1640.</p></li><li><h3><a href="en/#evento=malaerba-nessuno-2026-11-15">Nessuno: a theatre workshop on masculinity</a></h3><p>Music and theatre · from Sunday 15 November to Sunday 16 May, every month · Barriera di Milano (TO) · 370 € · with Mauro Groppo at Laboratorio MalaErba</p><p>A theatre workshop for men and trans people, no experience needed, led by Mauro Groppo: through improvisation and physical theatre it explores what it means to be a man today. Eight sessions, one a month: 15 November, 6 December, 17 January, 28 February, 14 March, 18 April and 15–16 May; the first also works as a trial. Sign up with the form on the MalaErba website; an ARCI membership card is required.</p></li><li><h3><a href="en/#evento=roccafranca-valigia-cuoco-2026-11-30">La Valigia del Cuoco: cooking for kids</a></h3><p>For families · Monday 30 November · Mirafiori (TO) · with La Valigia del Cuoco at Cascina Roccafranca</p><p>An afternoon in the kitchen for little ones, discovering ingredients and healthy recipes, as part of the Semi di Benessere project. It runs again on Monday 14 December. Limited places, booking required by email.</p></li><li><h3><a href="en/#evento=indaco-sashiko-intro-2026-11-30">Introduction to sashiko: Japanese embroidery</a></h3><p>Textiles · Monday 30 November, 09:00–13:00 · Settimo Torinese (TO) · 30 € · with Officina Sashiko di Studio Indaco</p><p>A beginners’ morning on the basics of sashiko: tools, the traditional stitch, drawing grids on fabric and hitomezashi patterns, put into practice in a small project to take home. Materials included. Sign up with Emanuela on WhatsApp (+39 339 244 8516) or by DM to @piazza.astengo.1.</p></li><li><h3><a href="en/#evento=cecchipoint-collage-bestiario-2026-11-14">Possible worlds: collage and acrylic markers</a></h3><p>Paper and writing · from Saturday 14 November to Saturday 19 December, 16:30–18:30 · Aurora (TO) · Pay what you like · with Gabriella Saiello at Cecchi Point</p><p>One Saturday afternoon every two weeks of collage with artist Gabriella Saiello: on 14 November «Possible worlds», collage with graphic work in acrylic markers. The next dates are 14 and 28 November and 12 and 19 December; pay what you like and book by DM to @gaa_aab_collage.</p></li><li><h3><a href="en/#evento=antro-con-teatro-2026-11-24">CON: open theatre workshop</a></h3><p>Music and theatre · from Tuesday 24 November to Tuesday 15 December, 17:30–19:30 · San Salvario (TO) · Free · with Giulia Cermelli at Antro</p><p>An open theatre workshop that uses theatre as play, connection and a way to discover yourself and others, rather than to learn acting technique. Led by playwright Giulia Cermelli; no experience needed. Next sessions on 24 November and 1 and 15 December. Free with an Antro membership card; sign up via the link in @antro_torino’s bio.</p></li><li><h3><a href="en/#evento=trentanovebarrato-zentangle-2026-10-27">Zentangle: drawing to stay in the moment</a></h3><p>Painting · from Tuesday 27 October to Tuesday 8 December, every two weeks, 17:30–19:00 · Pinerolo (TO) · Pay what you like · with Silvia Gardiol at 39/ Tramediffuse</p><p>Four meetings every two weeks with Silvia Gardiol to learn Zentangle, a drawing method built on repeated patterns that helps you focus and stay in the moment. No drawing skills needed. Pay what you like, with an ARCI membership card; sign up at trentanovebarrato@gmail.com.</p></li><li><h3><a href="en/#evento=antro-ciclozine">Ciclozine: zines against the nausea</a></h3><p>Paper and writing · from Thursday 26 November to Thursday 24 June, 18:30–20:30 · San Salvario (TO) · Free · with Antro</p><p>A collective zine workshop in two meetings a month: in the first you choose ideas and media on the month’s theme (writing, graphics, photography, drawing), in the second you create and lay out the zine together. Next sessions: 26 November, 10 and 16 December, 28 January, 11 and 17 February, 11 and 25 March, 8 and 22 April, 13 and 27 May, 10 and 24 June. Maximum 10 people; sign-up covers both meetings of the month, with an Antro membership card, via the bio link of @antro_torino.</p></li><li><h3><a href="en/#evento=lestrade-knitting-club-2026-11-25">Knitting Club: a hat on circular needles</a></h3><p>Textiles · from Wednesday 25 November to Wednesday 9 December, 19:00–21:00 · Aurora (TO) · 60 € for 2 sessions · with Wool au Vent at Le Strade Creative Studio</p><p>Two evenings with Federica of Wool au Vent to learn circular-needle knitting and make a winter hat, to keep or give for Christmas. The sessions are Wednesday 25 November and Wednesday 9 December; a drink is included. Needles and yarn are bought separately: you get instructions for the kit before the first session. Sign up by commenting on the @lestradeditorino post.</p></li><li><h3><a href="en/#evento=bocciofila-lis-2026-11-03">Playing with signs: Italian Sign Language</a></h3><p>Other · from Tuesday 3 November to Tuesday 15 December, 19:30 · Vanchiglietta (TO) · with Bocciofila Vanchiglietta</p><p>An introduction to Italian Sign Language (LIS) and visual-gestural communication, over an apericena. Sessions on 3 and 24 November and 15 December; participation by voluntary contribution. ARCI members only; booking required on 340 763 7042.</p></li><li><h3><a href="en/#evento=nikin-colori-di-me-2026-11-30">Colori di me: art therapy evening</a></h3><p>Painting · Monday 30 November, 20:00 · Borgaro Torinese (TO) · Free · with Giulia Candido at Nikin House</p><p>An art therapy evening with art therapist Giulia Candido: colours and free expression to give shape to emotions, no drawing skills needed. Free, booking required on 324 045 2244; limited places.</p></li><li><h3><a href="en/#evento=antro-archeologie-divenire-2026-11-03">Archeologie del divenire: art therapy</a></h3><p>Painting · from Tuesday 3 November to Wednesday 16 June, 20:30 · San Salvario (TO) · Free · with Isabella Sartoris at Antro</p><p>An art therapy cycle with painter Isabella Sartoris: starting from your own roots to create an art object that represents you. Six sessions, on 3 and 18 November, 2 and 9 March, 1 and 16 June; registration covers the whole cycle and regular attendance is needed. No experience required. Free with the Antro membership card, maximum 10 people, booking via the link in @antro_torino’s bio.</p></li><li><h3><a href="en/#evento=antro-autofiction-2026-11-24">Autofiction: collective theatre making</a></h3><p>Music and theatre · from Tuesday 24 November to Tuesday 15 December, 20:30–22:30 · San Salvario (TO) · with Giulia Cermelli at Antro</p><p>The fourth module of Giulia Cermelli’s theatre workshop: improvisation, exercises and scene writing around autofiction, building up to a half-hour group performance at the end. Sessions on 24 November and 1, 10 and 15 December; no experience needed. Up to 10 people; there is a fee, sign up via the link in @antro_torino’s bio.</p></li><li><h3><a href="en/#evento=regione-gaming-2026-12-01">Gaming: board games at the library</a></h3><p>Games · Tuesday 1 December, 16:00–17:30 · Centro (TO) · Free · with Biblioteca della Regione Piemonte</p><p>An afternoon of head-to-head games with today’s most popular board games, for children aged 4 and up and adults. Free, sign up on Eventbrite or by emailing partecipa.eventi@cr.piemonte.it.</p></li><li><h3><a href="en/#evento=studiobiscotto-decorazioni-natale-2026-12-01">Decorating workshop: ceramic ornaments</a></h3><p>Ceramics · from Tuesday 1 December to Wednesday 2 December, 18:00–19:30 · San Salvario (TO) · 40 € · with Studio Biscotto</p><p>Decorate three Christmas ceramic shapes to hang on the tree, using different techniques and colours; collect them after firing. No experience needed. Choose between Tuesday 1 and Wednesday 2 December; limited places, book by DM to @lostudiobiscotto.</p></li><li><h3><a href="en/#evento=blablanche-uncinetto-base-2026-11-03">Crochet course: a beanie</a></h3><p>Textiles · from Tuesday 3 November to Tuesday 22 December, every Tuesday, 18:30–20:00 · Pozzo Strada (TO) · 180 € for 8 lessons · with BlaBlanche Lab</p><p>Eight lessons to learn the basic crochet stitches from scratch, left-handers welcome, making a warm winter beanie together that you can repeat and give as a Christmas present. Herbal tea and biscuits always on hand; limited places, sign up at blablanche.lab@gmail.com.</p></li><li><h3><a href="en/#evento=blablanche-uncinetto-base-2026-11-24">Crochet course: a beanie for beginners</a></h3><p>Textiles · from Tuesday 24 November to Tuesday 15 December, every Tuesday, 18:30–20:00 · Pozzo Strada (TO) · 90 € for 4 lessons · with BlaBlanche Lab</p><p>A four-lesson crochet course for complete beginners, left-handers welcome: you learn the basic stitches and make a warm winter beanie, easy to repeat and give as a Christmas present. Herbal tea included; sign up by DM to @blablanche.lab.</p></li><li><h3><a href="en/#evento=bagnipubblici-intaglio-2026-11-10">Relief carving: a wooden bas-relief</a></h3><p>Other · from Tuesday 10 November to Tuesday 1 December, every Tuesday, 19:00–21:30 · Barriera di Milano (TO) · with Rašid Nikolić (The Gipsy Marionettist) at Bagni Pubblici</p><p>Four sessions to get started with woodcarving: using gouges and chisels you bring out shapes and textures from plain boards, ending with your own bas-relief. It’s led by puppeteer and former Accademia di Belle Arti di Torino lecturer Rašid Nikolić in his workshop, in small groups, with materials and tools provided; no experience needed. Places are limited; sign up on WhatsApp at 346 579 8020.</p></li><li><h3><a href="en/#evento=bocciofila-mani-animazione-2026-12-02">Mani: animation «pictures in motion»</a></h3><p>Painting · Wednesday 2 December, 17:00–19:00 · Vanchiglietta (TO) · with Nie Dala at Bocciofila Vanchiglietta</p><p>An animation workshop bringing images to life frame by frame, with @nie_dala. Part of Mani, the Wednesday afternoon workshops at the Bocciofila; entry with an ARCI membership card. Info and booking on WhatsApp only, 345 035 5900.</p></li><li><h3><a href="en/#evento=saperfare-decoden-2026-12-02">Decoden workshop: Christmas phone case</a></h3><p>Other · Wednesday 2 December, 17:15–18:30 · Pozzo Strada (TO) · from 15 € · with Lumos Magic Decoden at Spazio Saper Fare</p><p>Decorate a phone case or a photo frame in decoden style, with fake whipped cream, sweets and festive details. The case costs €20 (provided by the space: just tell them your phone model), the photo frame €15; non-toxic materials included. Limited places, book on 350 0143243 or by DM to @spazio.saperfare.</p></li><li><h3><a href="en/#evento=casanelparco-come-si-racconta-una-storia">How to tell a story: creative writing</a></h3><p>Paper and writing · from Wednesday 2 December to Wednesday 27 January, every Wednesday, 17:30–19:00 · Mirafiori (TO) · 50 € for 5 lessons · with Giulietta Vacis at Casa nel Parco</p><p>A creative writing course to learn how to build and tell a story: six Wednesday sessions, on 2, 9 and 16 December and 13, 20 and 27 January. The first session is a free trial lesson. Sign up at giuliettavs@hotmail.it.</p></li><li><h3><a href="en/#evento=abigail-balsamo-regalo-2026-12-02">Make your own gift: natural balm</a></h3><p>Other · Wednesday 2 December, 18:00–20:00 · San Salvario (TO) · with Il Laboratorio di Abigail at Retrobottega</p><p>Blend your own moisturising balm with the essential oils you like best, then put together a gift box decorated with mountain flowers to take home. Led by Nicol of Il Laboratorio di Abigail, who makes natural soaps and cosmetics in Val di Susa. Materials and a small aperitivo included; info and bookings on WhatsApp at +39 346 521 0325 or by DM to @il_laboratorio_di_abigail.</p></li><li><h3><a href="en/#evento=antro-biblioterapia-2026-12-02">Bibliotherapy: reading to know yourself</a></h3><p>Paper and writing · from Wednesday 2 December to Wednesday 9 June, 18:30–20:30 · San Salvario (TO) · Free · with Giulia Maria Calderoni at Antro</p><p>A monthly bibliotherapy series with librarian and psychologist Giulia Maria Calderoni: reading aloud, guided discussion of the texts and, depending on the session, autobiographical writing and psychodrama exercises. For adults; no experience needed. Sessions on 2 December, 20 January, 3 February, 3 March, 7 April, 5 May and 9 June, 5 to 15 people. Free with an Antro membership card; sign up via the link in @antro_torino’s bio.</p></li><li><h3><a href="en/#evento=arcade-briscola-2026-12-02">Briscola Night: briscola chiamata tournament</a></h3><p>Games · Wednesday 2 December, 18:30–23:30 · Lingotto (TO) · Free · with Arcade</p><p>A friendly tournament of briscola chiamata, the Italian card game, with prizes for the winners. Free sign-up on Eventbrite; food and drinks available all evening.</p></li><li><h3><a href="en/#evento=blablanche-ferri-base-2026-11-04">Knitting course: a scarf</a></h3><p>Textiles · from Wednesday 4 November to Wednesday 23 December, every Wednesday, 18:30–20:00 · Pozzo Strada (TO) · 180 € for 8 lessons · with BlaBlanche Lab</p><p>Eight lessons to learn the basic knitting techniques from scratch, left-handers welcome, making a personalised little scarf. Herbal tea and biscuits always on hand; limited places, sign up at blablanche.lab@gmail.com.</p></li><li><h3><a href="en/#evento=oltreidesideri-aperiworkshop-profumatori-2026-12-02">Aperiworkshop: room spray and soy wax scent tablets</a></h3><p>Other · Wednesday 2 December, 18:30–20:30 · Centro (TO) · 35 € · with Oltre i Desideri at Winelivery</p><p>You pour soy wax into moulds to make scent tablets for wardrobes and drawers and mix a room spray with the fragrance you choose, then take them home. While the wax sets there is an aperitivo with a drink (alcohol-free too) and buffet, included in the price. Sign up with the online form, then confirm by paying a deposit.</p></li><li><h3><a href="en/#evento=velvet-open-studio-natale-2026-12-02">Christmas Open Studio: gifts and decorations</a></h3><p>Other · Wednesday 2 December, 19:00–21:30 · Aurora (TO) · 15 € per evening · with Velvet Truffle Riot</p><p>A free-form evening, with no lesson, to make Christmas gifts and decorations: clay baubles and coasters, painted glasses and candle holders, candles, frames and metal ornaments. Materials and a drink (alcohol-free too) are included. It runs again on Thursday 10 and Wednesday 16 December at the same time: come to just one evening or come back for another project. Book through the bio link of @velvetruffleriot.</p></li><li><h3><a href="en/#evento=bagnipubblici-sartoria-2026-10-14">Ande Neek Been: a tailoring course</a></h3><p>Textiles · from Wednesday 14 October to Wednesday 16 December, every Wednesday, 19:15–21:00 · Barriera di Milano (TO) · 80 € · with Malick Niang (Baobab Couture) at Bagni Pubblici</p><p>An introduction to cutting and sewing with Senegalese tailor Malick Niang: embroidery, hemming, pattern making and your first basic garments, with a programme adapted to the group. Bring your own sewing machine – an old one is fine. Info and sign-up at Bagni Pubblici, on 011 553 3938 or at bagnipubblici@coopliberitutti.it.</p></li><li><h3><a href="en/#evento=spazioiaia-decora-ceramica-2026-12-03">Paint ceramics: free decorating</a></h3><p>Ceramics · Thursday 3 December, 16:00–21:00 · Turin · with Spazio IAIA</p><p>An afternoon of free decorating on Christmas baubles, plates, mugs and more: choose what to paint and drop in whenever you like between 4 and 9 pm. Book by DM to @spazioiaia or on WhatsApp at 378 425 9038.</p></li><li><h3><a href="en/#evento=marti-kids-cestino-2026-12-03">Giovedì Kids: a basket from a T-shirt</a></h3><p>For families · Thursday 3 December, 17:00–18:30 · Pinerolo (TO) · 15 € · with Le Arti di Marti</p><p>For children aged 6 and up: creative upcycling to turn an old T-shirt into a colourful basket. Part of «Giovedì Kids», creative workshops for children on Thursday afternoons; materials and snack included, limited places, booking on WhatsApp at 324 638 8901.</p></li><li><h3><a href="en/#evento=perlaluna-ceramiche-merenda-2026-12-03">Ceramics and snacks: Christmas centrepiece</a></h3><p>Ceramics · Thursday 3 December, 17:30–19:30 · Chivasso (TO) · 25 € · with Laboratorio Perlaluna</p><p>Shape the clay pieces of a Christmas centrepiece and choose how to arrange it; the workshop’s artisans, part of a social craft project by Cooperativa Alfieri, then glaze, fire and package it. The finished centrepiece can be collected from 15 December at the Re Mida shop, Via Aldo Moro 47, Chivasso. The price covers materials, firing, packaging and an afternoon snack; ages 15 and up, no experience needed.</p></li><li><h3><a href="en/#evento=bottegabotanica-ghirlanda-2026-12-03">Wreath workshop: a Christmas centrepiece</a></h3><p>Plants · Thursday 3 December, 18:30–20:00 · Turin · 55 € · with Bottega Botanica</p><p>An evening of tea and biscuits while you make a Christmas wreath centrepiece from pine, resin and moss, learning a technique you can repeat with fresh or dried materials. About an hour and a half, maximum 10 people; materials included. Book on the Bottega Botanica website.</p></li><li><h3><a href="en/#evento=gastronomia-apericrochet-2026-12-03">Apericrochet: crochet for everyone</a></h3><p>Textiles · Thursday 3 December, 18:30 · San Donato (TO) · 20 € · with Gastronomia L’Agenzia di Viaggi</p><p>A crochet aperitivo also for complete beginners: starting from a simple rectangle you learn a technique and make a small project, perhaps as a Christmas present. Food, drinks and materials included. Limited places, book via the link in @gastronomialagenziadiviaggi’s bio.</p></li><li><h3><a href="en/#evento=psicolab-cervello-poeta-2026-12-03">Il Cervello Poeta: mending with gold</a></h3><p>Painting · Thursday 3 December, 18:30–20:30 · San Donato (TO) · 30 € · with Psicolab at La Falegnameria</p><p>An experiential workshop led by three psychologists and psychotherapists, using creative techniques and art materials to give voice to emotions and thoughts; this session’s theme is repair, inspired by the Japanese art of kintsugi. No artistic experience needed. Sign up via the form in @_psico.lab’s bio link: €25 until 24 November, then €30.</p></li><li><h3><a href="en/#evento=zac-degustazione-la-source-2026-12-04">Tasting: the wines of La Source</a></h3><p>Tastings · Friday 4 December · Ivrea (TO) · 20 € · with ZAC! with La Source Winefarm</p><p>A guided tasting with the producers of La Source: four glasses paired with bites from the ZAC! kitchen. 20 €; booking recommended on 0125 362715 or 389 591 5390.</p></li><li><h3><a href="en/#evento=barbara-sirtoli-biglietti-natale-2026-12-04">Season’s greetings: watercolour cards</a></h3><p>Painting · Friday 4 December, 17:00–19:00 · Centro (TO) · 40 € · with Barbara Sirtoli</p><p>Paint a small Christmas illustration in watercolour to give as a gift, use as a bookmark or pair with a present as a greeting card. A two-hour workshop with illustrator Barbara Sirtoli, all materials included. Info and bookings by DM to @workshop.arte.torino.</p></li><li><h3><a href="en/#evento=igonfi-christmas-lab-2026-12-04">Christmas Lab: Christmas crafts</a></h3><p>For families · Friday 4 December, 17:00–19:00 · Candiolo (TO) · 12 € per child · with I Gonfi</p><p>A Christmas workshop for children aged 3 to 12 with the artist Alessandra: everyone takes home their own creation, then it’s playtime on the bouncy castles. For association members only; limited places, booking required on WhatsApp at 388 258 8308.</p></li><li><h3><a href="en/#evento=nanulab-casetta-pan-zenzero-2026-12-04">Christmas workshop: gingerbread house</a></h3><p>Cooking · Friday 4 December, 17:00–19:00 · Bricherasio (TO) · with Nanù Lab</p><p>Decorate an edible gingerbread house with icing, sweets and sprinkles, and take it home. Open to an adult on their own or a child with a companion (included in the price); kit and afternoon snack buffet included. Limited places, booking required with a deposit on WhatsApp at 327 1350715.</p></li><li><h3><a href="en/#evento=masala-profumo-presenza-2026-12-04">The Scent of Presence: natural incense</a></h3><p>Other · Friday 4 December, 18:00–20:00 · San Salvario (TO) · 45 € · with Masala Studio with Terra Yoga</p><p>Two hours of meditation and scent: it begins with a guided meditation led by Stefania of Terra Yoga, then Federica of Masala Studio talks about the history and raw materials of natural incense and you make your own incense to take home. Info and bookings at info@terrayoga.it or fg@masalastudio.art.</p></li><li><h3><a href="en/#evento=bagnipubblici-scrittura-creativa-2026-10-16">Creative writing: reading and storytelling</a></h3><p>Paper and writing · from Friday 16 October to Friday 28 May, every Friday, 18:30–20:00 · Barriera di Milano (TO) · Free · with Cascina Macondo at Bagni Pubblici</p><p>An inclusive, accessible workshop in creative writing and reading aloud: through games and exercises you learn to tell stories, both on paper and out loud. Free to attend; regular attendance is appreciated. Info and sign-up at Bagni Pubblici, on 011 553 3938 or at bagnipubblici@coopliberitutti.it.</p></li></ul></div><!--/seo--></div>
 
   <section class="org" id="org">
     <h2>Do you run workshops or courses?</h2>
@@ -840,6 +850,16 @@ const noDateText = w => w.ricorrenza ? w.ricorrenza[0].toUpperCase()+w.ricorrenz
 
 const heartSvg = on => `<svg viewBox="0 1.2 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="${on?"currentColor":"none"}" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
 
+// data sulla scheda: eventi su più date già cominciati (data passata, data_fine futura) mostrano la prossima lezione
+// se il corso è «ogni <giorno>», altrimenti «fino al» con l’ultima data; gli altri il primo giorno («dal» per i corsi)
+function ticketDate(w,d){
+  const t=today0(), f=parseDate(w.data_fine);
+  if(d<t && f && f>=t){
+    if(/^ogni (domenica|lunedi|martedi|mercoledi|giovedi|venerdi|sabato)/.test(norm(w.ricorrenza||""))){ const n=effDate(w); if(n>=t && n<=f) return [WD[n.getDay()], n]; }
+    return ["until", f];
+  }
+  return [w.tipo==="corso"?"from":WD[d.getDay()], d];
+}
 function card(w){
   const c=catOf(w.categoria), d=parseDate(w.data);
   const heart=el("button",{class:"heart",type:"button"});
@@ -850,7 +870,7 @@ function card(w){
   const when=[w.ora_inizio, zonaLabel(w)].filter(Boolean).join(" · ");
   const box = el("div",{class:"card",role:"button",tabindex:"0",style:`--cb:${c.b}`,onclick:()=>openDetail(w),onpointerdown:()=>preloadBig(w),onmouseenter:()=>preloadBig(w),onkeydown:e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetail(w);}}},
     el("div",{class:"ticket"+(foto?" photo":""),style:foto?`background-image:url('${foto}')`:`--cc:${c.c}`},
-      d ? [el("span",{class:"wd"},w.tipo==="corso"?"from":WD[d.getDay()]), el("span",{class:"d"},String(d.getDate())), el("span",{class:"m"},MONTHS[d.getMonth()])] : noDate(w)),
+      d ? (([lab,x])=>[el("span",{class:"wd"},lab), el("span",{class:"d"},String(x.getDate())), el("span",{class:"m"},MONTHS[x.getMonth()])])(ticketDate(w,d)) : noDate(w)),
     el("div",{class:"body"},
       el("h3",{}, el("span",{class:"bar-t",title:c.label,"aria-hidden":"true"}), w.titolo||"Workshop"),
       el("div",{class:"meta"}, when),
@@ -958,7 +978,8 @@ overlay.addEventListener("click",()=>closeSheet());
 // trascinando il pannello verso il basso si chiude (solo se il contenuto è già in cima)
 let drag=null;
 sheet.addEventListener("touchstart",e=>{
-  if(e.touches.length!==1){ drag=null; return; }
+  // sulla mappa il trascinamento sposta la mappa, non chiude il pannello
+  if(e.touches.length!==1 || e.target.closest(".mapbox")){ drag=null; return; }
   drag={x0:e.touches[0].clientX, y0:e.touches[0].clientY, t0:Date.now(), dy:0, active:false, atTop:sheet.scrollTop<=0 || e.target.classList.contains("grab")};
 },{passive:true});
 sheet.addEventListener("touchmove",e=>{
@@ -1069,7 +1090,8 @@ const LEGAL = {
 <li><strong>Saved events.</strong> The workshops you save with the heart stay only in your browser (the device’s local storage): they never reach us. You can delete them from your browser settings. The area and filters you choose are not saved.</li>
 <li><strong>Hosting.</strong> The site is hosted by GitHub Pages (GitHub Inc., USA). Like any server, GitHub receives technical connection data (for example IP address and browser type) to run and protect the service. The transfer to the USA takes place under the EU-US Data Privacy Framework. GitHub’s notice: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.</li>
 <li><strong>Anonymous statistics.</strong> To understand how many people use the site and what is most useful we use <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>, which counts pages and actions (for example which events are opened or booked, which categories and searches are used) in aggregate form. It uses no cookies, stores nothing in your browser, does not keep your IP address and does not allow you to be identified. The data is stored on servers in Finland and Germany. Legal basis: our legitimate interest in improving the site. <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter’s notice</a>.</li>
-<li><strong>Fonts and images.</strong> Fonts, images and the statistics script are hosted on the site itself: opening the pages does not connect you to Google or other external services (only the anonymous count is sent to GoatCounter and, if you use the «Write to us» form, your message to Web3Forms).</li>
+<li><strong>Fonts and images.</strong> Fonts, images and the statistics script are hosted on the site itself: opening the pages does not connect you to Google or other external services (only the anonymous count is sent to GoatCounter, if you open the map its images come from OpenStreetMap and, if you use the «Write to us» form, your message goes to Web3Forms).</li>
+<li><strong>Map.</strong> The workshop map loads only when you open it (button next to the calendar or «Map» in the menu). The map images come from the servers of <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a> (OpenStreetMap Foundation, United Kingdom, a country with an EU adequacy decision), which, like any server, receive your IP address and technical connection data in order to send them; it uses no cookies. The program that draws the map (Leaflet) is hosted on the site. We work out the events’ positions ourselves from their public addresses, using OpenStreetMap’s Nominatim service: your browser does not contact it. <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">OpenStreetMap privacy policy</a>.</li>
 <li><strong>Organizer pages.</strong> In the «Browse by organizer» section we show, for those who offer events on the site, their name, a short description written by us, their profile picture or logo and their public links (Instagram, website). This information is already public, taken from their profiles and websites, and we use it only to present their activities (legitimate interest in informing about events open to the public). If you are an organizer and want to correct or remove your page, picture or description, write to <a href="mailto:${MAIL}">${MAIL}</a>: we will do it as soon as possible.</li>
 <li><strong>If you write to us.</strong> If you contact us by email, on Instagram, on TikTok, on Telegram or with the «Write to us» form, we use your data (name, email, message) only to reply to you and keep it for as long as necessary. The form is handled by <a href="https://web3forms.com" target="_blank" rel="noopener">Web3Forms</a> (Web3Creative, India), which forwards the message to our email using servers in the USA and may keep a copy for a limited period. Instagram and TikTok process data according to their own notices.</li>
 <li><strong>Telegram.</strong> The Crafty Club’s Telegram channel and group are run on Telegram (Telegram FZ-LLC, United Arab Emirates): the site only links to them and loads no Telegram content in its pages. If you join or post in the group, your name, username and messages are visible to other members and are processed by Telegram under <a href="https://telegram.org/privacy" target="_blank" rel="noopener">its privacy policy</a>; we use them only to run the channel and the group.</li>
@@ -1080,7 +1102,7 @@ const LEGAL = {
 <p>The listings link to organizers’ websites, booking platforms and Instagram. When you open them, their own privacy and cookie rules apply, which do not depend on us.</p>
 <h4>Your rights</h4>
 <p>You can ask at any time to access, correct or delete your data, restrict its use or object to its processing, by writing to <a href="mailto:${MAIL}">${MAIL}</a>. You can also lodge a complaint with the <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Italian Data Protection Authority (Garante per la protezione dei dati personali)</a>.</p>
-<p class="agg">Last updated: 10 November 2026 (Telegram channel and group added).</p>`},
+<p class="agg">Last updated: 30 November 2026 (workshop map added).</p>`},
   "note-legali": {titolo:"Legal notes", testo:`
 <h4>What The Crafty Club is</h4>
 <p>The Crafty Club is a free collection of workshops, courses and classes organized by others in Turin, Cuneo and around. We don’t organize the events, we don’t sell tickets and we don’t take bookings or payments: to sign up you use the organizer’s link or contact. This is a translation: in case of doubt the Italian version prevails.</p>
@@ -1088,13 +1110,15 @@ const LEGAL = {
 <p>Dates, times, prices and descriptions come from public sources (organizers’ websites and social profiles, event websites) and are summarised and translated by us. They may change or contain mistakes: always check with the organizer before you go. The Crafty Club is not responsible for how events take place, for cancellations or changes, or for the content of external websites.</p>
 <h4>Names, brands and images</h4>
 <p>Names, brands, logos and images of events and organizers (including the profile pictures on the «Browse by organizer» pages) belong to their respective owners and are shown only to present the events, with a link to the source. If you are the organizer or the owner of an image and want to correct a listing or have it removed, write to <a href="mailto:${MAIL}">${MAIL}</a>: we will act as soon as possible.</p>
+<h4>Map</h4>
+<p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, licensed under the ODbL. The events’ positions are worked out from their addresses and may be imprecise (dashed dots are approximate): for the exact place, the event listing prevails.</p>
 <h4>Use of the site</h4>
 <p>The site is free. The Crafty Club’s texts, selection of events, logo and design may not be copied or reused for commercial purposes without our permission. Sharing links to the listings is welcome.</p>
 <h4>Search engines and artificial intelligence</h4>
 <p>The site’s pages are public: search engines and AI assistants (such as Google, ChatGPT, Claude or Perplexity) may read, index and quote them. The rules for their crawlers are in the <a href="robots.txt">robots.txt</a> file, and a description of the site written for them is in <a href="llms.txt">llms.txt</a>.</p>
 <h4>Applicable law</h4>
 <p>These notes are governed by Italian law.</p>
-<p class="agg">Last updated: 23 October 2026 (English version of the site added).</p>`}
+<p class="agg">Last updated: 30 November 2026 (map added).</p>`}
 };
 // aperta dal menu: freccia «‹ Menu» in alto e, chiudendo, si torna al menu
 function openLegal(k, fromMenu){
@@ -1170,6 +1194,7 @@ function openFromHash(){
   if(lk==="chi-siamo"){ openChiSiamo(false); return; }
   if(lk==="scrivici"){ openScrivici(false); return; }
   if(lk==="contatti"){ openContatti(false); return; }
+  if(lk==="mappa"){ history.replaceState(null,"",location.pathname+location.search); openMap(); return; }
   const m=location.hash.match(/^#evento=([^&]+)(?:&torna=([a-z0-9\-\/]+))?$/); if(!m) return;
   returnTo = m[2] && /^[a-z0-9-]+(\/[a-z0-9-]+){0,2}\/$/.test(m[2]) ? m[2] : null;
   const id=decodeURIComponent(m[1]), w=state.all.find(x=>x.id===id);
@@ -1182,7 +1207,7 @@ const igPost = w => [w.post, w.link].find(u => u && /^https:\/\/(www\.)?instagra
 function openDetail(w){
   track("evento/"+w.id, w.titolo);
   // aperto dalla lista di un giorno del calendario: chiudendo si torna a quel giorno
-  if(sheet.classList.contains("open") && dayCtx){ const c=dayCtx; pendingBack=()=>openDay(c.d,c.list); }
+  if(sheet.classList.contains("open") && dayCtx){ const c=dayCtx; pendingBack=c.back || (()=>openDay(c.d,c.list)); }
   const c=catOf(w.categoria), d=parseDate(w.data);
   const dateStr = d ? `${WD_LONG[d.getDay()]} ${d.getDate()} ${MONTHS_LONG[d.getMonth()]}` : "";
   const time = [w.ora_inizio,w.ora_fine].filter(Boolean).join("–");
@@ -1297,6 +1322,60 @@ function openDay(d, list){
   dayCtx={d,list};
 }
 
+/* mappa: gli stessi eventi della lista (filtri compresi), un pallino per luogo nel colore della categoria.
+   La libreria (js/leaflet/) e le coordinate (js/coord.js, generate da geocoda.py) si caricano solo quando si apre;
+   le immagini della mappa arrivano da OpenStreetMap. Pallino tratteggiato = posizione indicativa (manca la via esatta). */
+const MAPTXT = {titolo:"Map", back:"‹ Map", carico:"Loading the map…", errore:"The map could not be loaded: check your connection and try again.",
+  sulla:n=>n===1?"1 activity on the map":`${n} activities on the map`, senza:n=>n===1?"1 without an exact location is not shown":`${n} without an exact location are not shown`,
+  filtri:" (with the active filters)", tocca:"Tap a dot to see what is on there; dashed = approximate location.",
+  qui:n=>n===1?"1 activity":`${n} activities`, indicativa:"approximate location: check the address in the listing", nessuna:"No activities to show on the map with these filters"};
+const loaded={};
+const loadJs = src => loaded[src] || (loaded[src]=new Promise((ok,ko)=>{ const s=el("script",{src}); s.onload=()=>ok(); s.onerror=()=>{ delete loaded[src]; ko(); }; document.head.append(s); }));
+function loadLeaflet(){ if(!document.querySelector('link[href="js/leaflet/leaflet.css"]')) document.head.append(el("link",{rel:"stylesheet",href:"js/leaflet/leaflet.css"})); return Promise.all([loadJs("js/leaflet/leaflet.js"), loadJs("js/coord.js")]); }
+let mapView=null;
+async function openMap(keepView){
+  if(!keepView){ mapView=null; track("apri/mappa"); }
+  dayCtx=null;
+  const box=el("div",{class:"mapbox"}), hint=el("p",{class:"map-legend"},MAPTXT.carico);
+  openSheet([el("h3",{id:"sheetTitle"},MAPTXT.titolo), box, hint]);
+  try{ await loadLeaflet(); }catch(e){ hint.textContent=MAPTXT.errore; return; }
+  if(!box.isConnected) return;
+  const L=window.L, C=window.CC_COORD||{}, groups=new Map();
+  let senza=0, n=0;
+  filtered().forEach(w=>{ const c=C[w.id]; if(!c){ senza++; return; } n++; const k=c[0].toFixed(4)+","+c[1].toFixed(4); (groups.get(k)||groups.set(k,{c,ws:[]}).get(k)).ws.push(w); });
+  const map=L.map(box,{zoomControl:true});
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
+  const pts=[];
+  groups.forEach(({c,ws})=>{
+    const k=ws.length, s=k>1?30:22, cat=catOf(ws[0].categoria);
+    const icon=L.divIcon({className:"pin-wrap",iconSize:[s,s],html:`<span class="pin${c[2]?" approx":""}" style="--pc:${cat.b}">${k>1?k:""}</span>`});
+    L.marker([c[0],c[1]],{icon,title:k>1?MAPTXT.qui(k):ws[0].titolo,riseOnHover:true}).addTo(map)
+      .on("click",()=>{ mapView={center:map.getCenter(),zoom:map.getZoom()}; openPlace(ws,!!c[2]); });
+    pts.push([c[0],c[1]]);
+  });
+  map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+  // con Torino scelta in alto si parte inquadrando la città (la provincia è a un tocco di zoom)
+  const citta = areaOf()==="to" ? pts.filter(p=>Math.abs(p[0]-45.07)<0.06 && Math.abs(p[1]-7.675)<0.095) : [];
+  if(mapView) map.setView(mapView.center,mapView.zoom);
+  else if(pts.length) map.fitBounds(citta.length>4 ? citta : pts,{padding:[28,28],maxZoom:14});
+  else map.setView([45.07,7.68],11);
+  setTimeout(()=>map.invalidateSize(),320);
+  const filtri = document.getElementById("resetAll").hidden ? "" : MAPTXT.filtri;
+  hint.textContent = n ? `${MAPTXT.sulla(n)}${senza?" · "+MAPTXT.senza(senza):""}${filtri}. ${MAPTXT.tocca}` : MAPTXT.nessuna+(senza?" ("+MAPTXT.senza(senza)+")":"")+".";
+}
+// un posto della mappa: le attività che ci sono, come la lista di un giorno del calendario
+function openPlace(ws, approx){
+  pendingBack=()=>openMap(true);
+  const w0=ws[0], posto=(w0.indirizzo||"").split(",")[0] || zonaLabel(w0);
+  openSheet([
+    el("button",{class:"back",type:"button",onclick:()=>closeSheet()},MAPTXT.back),
+    el("h3",{id:"sheetTitle"}, posto),
+    el("p",{class:"meta",style:"margin:2px 0 0"}, [MAPTXT.qui(ws.length), zonaLabel(w0), approx ? MAPTXT.indicativa : ""].filter(Boolean).join(" · ")),
+    el("div",{class:"daylist"}, ws.map(w=>card(w)))
+  ]);
+  dayCtx={back:()=>openPlace(ws,approx)};
+}
+
 function scrollToList(){ window.scrollTo({top:document.querySelector(".listhead").offsetTop-70,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); }
 
 function openOrg(){
@@ -1391,6 +1470,7 @@ const MENU_ICONS = {
   account:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.2-3.9 4.2-5.8 7.5-5.8s6.3 1.9 7.5 5.8"/>',
   saved:'<path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/>',
   cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  map:'<path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/>',
   write:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
   about:'<circle cx="8.5" cy="8.5" r="3.2"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M3 19.5c.9-3.3 3.1-5 5.5-5s4.6 1.7 5.5 5"/><path d="M14.6 14.9c.6-.3 1.2-.4 1.9-.4 2 0 3.6 1.3 4.3 4"/>',
   mail:'<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M3.5 7l8.5 6.5L20.5 7"/>',
@@ -1416,6 +1496,7 @@ function openMenu(){
       accNote,
       item("saved","Your saved events",()=>{ closeSheet(true); state.tab="saved"; render(); scrollToList(); },{sub: nSaved ? (nSaved===1?"1 saved event":nSaved+" saved events") : "Tap the heart on a workshop to save it"}),
       item("cal","Calendar",()=>{ closeSheet(true); openCalendar(); }),
+      item("map","Map",()=>{ closeSheet(true); openMap(); },{sub:"Where the workshops are"}),
       item("about","Browse by organizer",()=>{ track("menu/organizzatori"); location.href="en/organizzatori/"; },{sub:"Studios, ateliers and makers"}),
       el("div",{class:"menu-sep"}),
       item("about","About us",()=>openChiSiamo(true)),
@@ -1507,6 +1588,7 @@ window.addEventListener("scroll",syncToTop,{passive:true});
 toTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 document.getElementById("logoHome").addEventListener("click",e=>{ return; e.preventDefault(); if(sheet.classList.contains("open")) closeSheet(true); state.tab="explore"; resetFilters(); window.scrollTo({top:0,behavior:"smooth"}); });
 document.getElementById("calBtn").addEventListener("click",()=>{ track("apri/calendario"); openCalendar(); });
+document.getElementById("mapBtn").addEventListener("click",()=>openMap());
 document.getElementById("menuBtn").addEventListener("click",openMenu);
 
 render();
@@ -1678,6 +1760,72 @@ const WORKSHOPS = [
   "titolo": "Make your own centrepiece: a festive table",
   "zona": "Provincia di Cuneo",
   "id": "alventuno-centrotavola-2026-12-04"
+ },
+ {
+  "categoria": "scrittura",
+  "contatto": "Anima Atelier, +39 339 767 3417",
+  "data": "2026-12-20",
+  "descrizione": "Anima Atelier’s book club starts Anne Carson’s «Autobiography of Red», between myth, love and desire, to talk about it together at the following meeting. Book your place by DM to @atelier_anima_art, on 339 767 3417 or at anima.atelier@hotmail.com.",
+  "fonte": "Instagram @atelier_anima_art",
+  "indirizzo": "Anima Atelier, Corso Orbassano 98/B",
+  "link": "https://www.instagram.com/p/DgSRruLEf1I/",
+  "nuovo": "2026-11-30",
+  "organizzatore": "Anima Atelier",
+  "tipo": "attivita",
+  "titolo": "Book club: Autobiography of Red",
+  "zona": "Santa Rita",
+  "id": "anima-club-libro-2026-12-20"
+ },
+ {
+  "categoria": "pittura",
+  "contatto": "Anima Atelier, +39 339 767 3417",
+  "data": "2026-12-18",
+  "descrizione": "You choose your colours and let them flow over a teddy bear figure, seeing how they blend; you take it home as a design object or a present. No experience needed. Book by DM to @atelier_anima_art, on 339 767 3417 or at anima.atelier@hotmail.com.",
+  "fonte": "Instagram @atelier_anima_art",
+  "foto": "img/eventi/atelier-anima-art-2026-11-27-2.jpg",
+  "indirizzo": "Anima Atelier, Corso Orbassano 98/B",
+  "link": "https://www.instagram.com/p/DgQE9HmiL7j/",
+  "nuovo": "2026-11-30",
+  "ora_inizio": "19:30",
+  "organizzatore": "Anima Atelier",
+  "tipo": "workshop",
+  "titolo": "Fluid Art: a colourful teddy bear",
+  "zona": "Santa Rita",
+  "id": "anima-fluid-art-2026-12-18"
+ },
+ {
+  "categoria": "pittura",
+  "contatto": "Anima Atelier, +39 339 767 3417",
+  "data": "2026-12-16",
+  "descrizione": "You decorate glass tumblers with colours and patterns of your choice, making unique pieces for the festive table or to give as presents. Book by DM to @atelier_anima_art, on 339 767 3417 or at anima.atelier@hotmail.com.",
+  "fonte": "Instagram @atelier_anima_art",
+  "foto": "img/eventi/atelier-anima-art-2026-11-27-3.jpg",
+  "indirizzo": "Anima Atelier, Corso Orbassano 98/B",
+  "link": "https://www.instagram.com/p/DgPmDGOEbH-/",
+  "nuovo": "2026-11-30",
+  "ora_inizio": "19:30",
+  "organizzatore": "Anima Atelier",
+  "tipo": "workshop",
+  "titolo": "Paint Your Glass: painted glasses",
+  "zona": "Santa Rita",
+  "id": "anima-paint-your-glass-2026-12-16"
+ },
+ {
+  "categoria": "pittura",
+  "contatto": "Anima Atelier, +39 339 767 3417",
+  "data": "2026-12-07",
+  "descrizione": "You paint using wine instead of colours, playing with shades and transparencies in a relaxed, friendly evening. Open to everyone, even if you have never held a brush. Book by DM to @atelier_anima_art, on 339 767 3417 or at anima.atelier@hotmail.com.",
+  "fonte": "Instagram @atelier_anima_art",
+  "foto": "img/eventi/atelier-anima-art-2026-11-25-5.jpg",
+  "indirizzo": "Anima Atelier, Corso Orbassano 98/B",
+  "link": "https://www.instagram.com/p/DgLC3_WkdU6/",
+  "nuovo": "2026-11-30",
+  "ora_inizio": "19:30",
+  "organizzatore": "Anima Atelier",
+  "tipo": "workshop",
+  "titolo": "Painting with wine: wine watercolour",
+  "zona": "Santa Rita",
+  "id": "anima-pittura-vino-2026-12-07"
  },
  {
   "categoria": "pittura",
@@ -1865,6 +2013,7 @@ const WORKSHOPS = [
   "data": "2026-12-11",
   "descrizione": "An experiential workshop held mostly in the dark: somatic listening practices and exploring the space, a group drawing and then a listening session. Led by Sofia Salvatori, who works between graphic design and somatic research; nothing to bring, but you need to be comfortable in total darkness. Up to 15 people. Free with an Antro membership card; sign up via the link in @antro_torino’s bio.",
   "fonte": "Calendario eventi di Antro",
+  "foto": "img/eventi/generica-buio.jpg",
   "indirizzo": "Antro, Largo Saluzzo 34/E",
   "link": "https://www.instagram.com/antro_torino/",
   "nuovo": "2026-11-20",
@@ -2227,7 +2376,7 @@ const WORKSHOPS = [
   "foto": "img/eventi/bocciofilavanchiglietta-2026-10-20-3.jpg",
   "indirizzo": "Bocciofila Vanchiglietta, Lungo Dora Colletta 39/A",
   "link": "https://www.instagram.com/p/DetWsSQFcCC/",
-  "ora_inizio": "18:30",
+  "ora_inizio": "19:30",
   "organizzatore": "Bocciofila Vanchiglietta",
   "tipo": "corso",
   "titolo": "Playing with signs: Italian Sign Language",
@@ -2256,15 +2405,16 @@ const WORKSHOPS = [
   "categoria": "scrittura",
   "contatto": "Bocciofila on WhatsApp, +39 345 035 5900",
   "data": "2026-12-09",
-  "descrizione": "A Japanese bookbinding workshop to hand-sew a notebook, with @elmofiore. Part of Mani, the Wednesday afternoon workshops at the Bocciofila; entry with an ARCI membership card. Info and booking on WhatsApp only, 345 035 5900.",
+  "descrizione": "A Japanese bookbinding workshop to hand-sew a notebook, with @elmofiore, materials included. Part of Mani, the Wednesday afternoon workshops at the Bocciofila; entry with an ARCI membership card. Info and booking on WhatsApp only, 345 035 5900.",
   "fonte": "Instagram @bocciofilavanchiglietta",
   "foto": "img/eventi/generica-rilegatura.jpg",
   "indirizzo": "Bocciofila Vanchiglietta, Lungo Dora Colletta 39/A",
-  "link": "https://www.instagram.com/p/Dfo86ufFXUG/",
+  "link": "https://www.instagram.com/p/DgTActRCKEl/",
   "nuovo": "2026-11-12",
   "ora_fine": "19:00",
   "ora_inizio": "17:00",
   "organizzatore": "Elmofiore per Bocciofila Vanchiglietta",
+  "prezzo": 7,
   "tipo": "workshop",
   "titolo": "Mani: Japanese bookbinding",
   "zona": "Vanchiglietta",
@@ -2431,6 +2581,39 @@ const WORKSHOPS = [
   "id": "bottegabotanica-kokedama-2027-01-28"
  },
  {
+  "categoria": "pittura",
+  "comune": "Peveragno",
+  "contatto": "@bricabrac_cantineludiche in DM",
+  "data": "2026-12-17",
+  "descrizione": "A watercolour evening with Beatrice Bianco to paint a small personalised Christmas present. For time, price and booking write by DM to @bricabrac_cantineludiche.",
+  "fonte": "Instagram @bricabrac_cantineludiche",
+  "foto": "img/eventi/bricabrac-cantineludiche-2026-10-22-1.jpg",
+  "link": "https://www.instagram.com/p/DgQY-r7gqZv/",
+  "nuovo": "2026-11-30",
+  "organizzatore": "Beatrice Bianco per Bric a Brac",
+  "tipo": "workshop",
+  "titolo": "Christmas watercolours: a painted present",
+  "zona": "Provincia di Cuneo",
+  "id": "bricabrac-acquerelli-natale-2026-12-17"
+ },
+ {
+  "categoria": "altro",
+  "comune": "Peveragno",
+  "data": "2026-12-10",
+  "descrizione": "A vegetarian aperitivo with a Christmas candle workshop led by Philo Etico, with little wax gnomes and mushrooms to take home. All materials included. Limited places, booking required by DM to @bricabrac_cantineludiche.",
+  "fonte": "Instagram @bricabrac_cantineludiche",
+  "foto": "img/eventi/bricabrac-cantineludiche-2026-11-25-2.jpg",
+  "link": "https://www.instagram.com/p/DgKyxqCgenf/",
+  "nuovo": "2026-11-30",
+  "ora_inizio": "18:30",
+  "organizzatore": "Philo Etico per Bric a Brac",
+  "prezzo": 25,
+  "tipo": "workshop",
+  "titolo": "Aperi Candle: Christmas candles",
+  "zona": "Provincia di Cuneo",
+  "id": "bricabrac-candele-natale-2026-12-10"
+ },
+ {
   "categoria": "famiglia",
   "contatto": "Bunbury, +39 340 705 9088",
   "descrizione": "The weekly course for children aged 6 to 10: painting, drawing and ceramics, including the wheel, trying out different materials and techniques. Materials included; sign up by DM to @laboratorio_bunbury or on 340 705 9088.",
@@ -2513,6 +2696,43 @@ const WORKSHOPS = [
  },
  {
   "categoria": "famiglia",
+  "data": "2027-01-23",
+  "descrizione": "An afternoon of colours and free painting for children from 18 months to 4 years, to experiment, have fun and make friends. Clothes that can get stained are best; limited places, booking required by DM to @laboratorio_bunbury.",
+  "fonte": "Instagram @laboratorio_bunbury",
+  "foto": "img/eventi/laboratorio-bunbury-2026-11-25-2.jpg",
+  "indirizzo": "Bunbury, Via Frinco 26",
+  "link": "https://www.instagram.com/p/DgKuEnno9lm/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "18:00",
+  "ora_inizio": "16:30",
+  "organizzatore": "Bunbury",
+  "prezzo": 15,
+  "tipo": "workshop",
+  "titolo": "Mini Lab: painting for the little ones",
+  "zona": "Santa Rita",
+  "id": "bunbury-mini-lab-2027-01-23"
+ },
+ {
+  "categoria": "famiglia",
+  "data": "2027-01-30",
+  "descrizione": "A workshop for children aged 6 to 12 where everyone makes their own bar of soap to take home. Booking by DM to @laboratorio_bunbury.",
+  "fonte": "Instagram @laboratorio_bunbury",
+  "foto": "img/eventi/laboratorio-bunbury-2026-11-25-1.jpg",
+  "indirizzo": "Bunbury, Via Frinco 26",
+  "link": "https://www.instagram.com/p/DgKu6bzIXbs/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "17:30",
+  "ora_inizio": "16:00",
+  "organizzatore": "Bunbury",
+  "prezzo": 15,
+  "prezzo_per": "per child",
+  "tipo": "workshop",
+  "titolo": "Soap workshop: your own bar of soap",
+  "zona": "Santa Rita",
+  "id": "bunbury-sapone-2027-01-30"
+ },
+ {
+  "categoria": "famiglia",
   "contatto": "Bunbury, +39 340 705 9088",
   "descrizione": "The weekly theatre course for children aged 6 to 12: acting and body expression, drama games and improvisation, plus making sets and costumes. Sign up by DM to @laboratorio_bunbury or on 340 705 9088.",
   "fonte": "Instagram @laboratorio_bunbury",
@@ -2551,6 +2771,26 @@ const WORKSHOPS = [
   "titolo": "Pottery wheel workshop: clay with mum and dad",
   "zona": "Santa Rita",
   "id": "bunbury-tornio-genitori-2026-12-12"
+ },
+ {
+  "altre_categorie": [
+   "ceramica"
+  ],
+  "categoria": "famiglia",
+  "data": "2027-01-16",
+  "descrizione": "A pottery wheel workshop for children from 12 months to 5 years together with a parent: you discover clay on the wheel and make a small piece together. Each extra adult or child costs €10; limited places, time and booking by DM to @laboratorio_bunbury.",
+  "fonte": "Instagram @laboratorio_bunbury",
+  "foto": "img/eventi/laboratorio-bunbury-2026-11-25-3.jpg",
+  "indirizzo": "Bunbury, Via Frinco 26",
+  "link": "https://www.instagram.com/p/DgKsfWhozzD/",
+  "nuovo": "2026-11-30",
+  "organizzatore": "Bunbury",
+  "prezzo": 25,
+  "prezzo_per": "child and parent",
+  "tipo": "workshop",
+  "titolo": "Pottery wheel workshop: clay with mum and dad",
+  "zona": "Santa Rita",
+  "id": "bunbury-tornio-genitori-2027-01-16"
  },
  {
   "categoria": "movimento",
@@ -5129,6 +5369,22 @@ const WORKSHOPS = [
   "id": "favolediseta-corso-base"
  },
  {
+  "categoria": "tessile",
+  "data": "2026-12-15",
+  "descrizione": "The closing event of Fili di Culture: together you embroider a collective piece about textiles as memory and care, with the Collettivo Carovane Migranti. Before it, at 18:00, there is a round table on textile knowledge. Free, booking required via the form in @fiumidiculture’s bio.",
+  "fonte": "Instagram @fiumidiculture",
+  "indirizzo": "Polo del ’900, Via del Carmine 14",
+  "link": "https://www.instagram.com/p/DgPhgfrAiRI/",
+  "nuovo": "2026-11-30",
+  "ora_inizio": "19:30",
+  "organizzatore": "Collettivo Carovane Migranti per Fiumi di Culture",
+  "prezzo": 0,
+  "tipo": "workshop",
+  "titolo": "Embroidery workshop: collective embroidery",
+  "zona": "Quadrilatero",
+  "id": "fiumidiculture-ricamo-collettivo-2026-12-15"
+ },
+ {
   "categoria": "cucina",
   "contatto": "getyourguide.com",
   "descrizione": "Cooking classes at Matteo and Ivan’s home, followed by a meal of everything you’ve made: fresh pasta or risotto with tiramisù (95 €), wood-fired pizza and tiramisù (70 €) or tagliatelle and express tiramisù (65 €). Ingredients and wine included, small groups. Pick your date on GetYourGuide.",
@@ -5159,11 +5415,28 @@ const WORKSHOPS = [
   "nuovo": "2026-11-19",
   "ora_fine": "21:30",
   "ora_inizio": "20:00",
-  "organizzatore": "Frasygiuste per Azienda Agricola Giolitti",
+  "organizzatore": "Frasy Giuste per Azienda Agricola Giolitti",
   "tipo": "workshop",
   "titolo": "Lab frasygiuste: paint your phrase",
   "zona": "Provincia di Cuneo",
   "id": "frasygiuste-giolitti-2026-12-10"
+ },
+ {
+  "categoria": "tessile",
+  "data": "2026-12-03",
+  "descrizione": "A crochet aperitivo also for complete beginners: starting from a simple rectangle you learn a technique and make a small project, perhaps as a Christmas present. Food, drinks and materials included. Limited places, book via the link in @gastronomialagenziadiviaggi’s bio.",
+  "fonte": "Instagram @gastronomialagenziadiviaggi",
+  "foto": "img/eventi/gastronomialagenziadiviaggi-2026-11-26-2.jpg",
+  "indirizzo": "Gastronomia L’Agenzia di Viaggi, Via Gropello 17bis",
+  "link": "https://www.instagram.com/p/DgK3gxyIH-3/",
+  "nuovo": "2026-11-30",
+  "ora_inizio": "18:30",
+  "organizzatore": "Gastronomia L’Agenzia di Viaggi",
+  "prezzo": 20,
+  "tipo": "workshop",
+  "titolo": "Apericrochet: crochet for everyone",
+  "zona": "San Donato",
+  "id": "gastronomia-apericrochet-2026-12-03"
  },
  {
   "categoria": "giochi",
@@ -5182,6 +5455,22 @@ const WORKSHOPS = [
   "titolo": "Commander League: Magic tournament",
   "zona": "Novara",
   "id": "giocatoririsaie-lega-commander-2026-12-06"
+ },
+ {
+  "categoria": "cucina",
+  "contatto": "@giuppipasticceria in DM",
+  "data": "2026-12-12",
+  "descrizione": "You fill and decorate your own mini bento cake from scratch, with coloured creams and piping bags, to take home or give before Christmas. Limited places; for time, prices and booking write by DM to @giuppipasticceria.",
+  "fonte": "Instagram @giuppipasticceria",
+  "foto": "img/eventi/giuppipasticceria-2026-11-25-1.jpg",
+  "indirizzo": "Eppi Lab, Via Principe Tommaso 38/A",
+  "link": "https://www.instagram.com/reel/DgLLbVgBHCn/",
+  "nuovo": "2026-11-30",
+  "organizzatore": "Giuppi Pasticceria",
+  "tipo": "workshop",
+  "titolo": "Bento cake workshop: a cake to decorate",
+  "zona": "San Salvario",
+  "id": "giuppi-bentocake-2026-12-12"
  },
  {
   "categoria": "cucina",
@@ -5849,6 +6138,27 @@ const WORKSHOPS = [
   "id": "lestrade-knitting-club-2026-11-25"
  },
  {
+  "altre_categorie": [
+   "scrittura"
+  ],
+  "categoria": "famiglia",
+  "comune": "Collegno",
+  "data": "2026-12-05",
+  "descrizione": "A creative reading workshop for children aged 3 to 5 with their families: through movement, listening and imagination they discover what makes them feel good. Led by Giulia Cetani, Gaby Books consultant. A parent must stay throughout; 20 places max, free with required sign-up via the link in @leumannhub’s bio.",
+  "fonte": "Instagram @leumannhub",
+  "indirizzo": "Biblioteca Civica di Collegno, Corso Francia 275",
+  "link": "https://www.instagram.com/p/DgPiQvGIgDE/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "17:00",
+  "ora_inizio": "15:00",
+  "organizzatore": "Giulia Cetani per Leumann Hub",
+  "prezzo": 0,
+  "tipo": "workshop",
+  "titolo": "Happy-thoughts balloons: a reading workshop",
+  "zona": "Provincia di Torino",
+  "id": "leumannhub-palloncini-pensieri-2026-12-05"
+ },
+ {
   "categoria": "cucina",
   "contatto": "Limaco’s on WhatsApp, +39 320 574 7024",
   "data": "2026-12-17",
@@ -6053,6 +6363,24 @@ const WORKSHOPS = [
   "titolo": "Beginner improv: theatre course",
   "zona": "Barriera di Milano",
   "id": "malaerba-impro-base"
+ },
+ {
+  "categoria": "altro",
+  "contatto": "info@anomaliateatro.it",
+  "data": "2026-12-12",
+  "descrizione": "A creative workshop to build together a collective museum about abortion and talk about taboos and stereotypes, run by the transfeminist association Alma Futura. It is part of the three days of «Scusatemi l’interruzione», with shows and workshops from 11 to 13 December. Info and sign-up at info@anomaliateatro.it.",
+  "fonte": "Instagram @laboratorio_malaerba",
+  "foto": "img/eventi/laboratorio-malaerba-2026-11-26-1.jpg",
+  "indirizzo": "Laboratorio MalaErba, Via Verrès 4/c",
+  "link": "https://www.instagram.com/p/DgNl7qsDhTB/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "18:00",
+  "ora_inizio": "15:00",
+  "organizzatore": "Alma Futura per Laboratorio MalaErba",
+  "tipo": "workshop",
+  "titolo": "Handle with care: a collective museum",
+  "zona": "Barriera di Milano",
+  "id": "malaerba-maneggiare-con-cura-2026-12-12"
  },
  {
   "categoria": "musica",
@@ -6713,6 +7041,42 @@ const WORKSHOPS = [
  },
  {
   "categoria": "ceramica",
+  "data": "2026-12-04",
+  "descrizione": "With Marica of Laboratorio Artistico Naif you shape small white ceramic pendants to scent with essential oils, and with Alice of Naturali Creazioni you make scented soy wax tarts decorated with dried flowers: to hang on the tree, arrange in a wreath or give away. Bring a small cup or glass jar to make a candle too. Materials and firing included; there is another date on Saturday 5 December from 10:00 to 12:00. Book by 3 December with Alice on 333 445 7688 or Marica on WhatsApp at 348 641 1571.",
+  "fonte": "Instagram @naif_asti",
+  "foto": "img/eventi/naif-asti-2026-11-24-3.jpg",
+  "indirizzo": "Laboratorio Artistico Naif, Piazza Astesano 11",
+  "link": "https://www.instagram.com/p/DgHn5X3MB6S/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "20:00",
+  "ora_inizio": "18:00",
+  "organizzatore": "Laboratorio Artistico Naif con Naturali Creazioni",
+  "prezzo": 45,
+  "tipo": "workshop",
+  "titolo": "Christmas workshop: ceramic and wax decorations",
+  "zona": "Asti",
+  "id": "naif-asti-addobbi-natale-2026-12-04"
+ },
+ {
+  "categoria": "ceramica",
+  "data": "2026-12-05",
+  "descrizione": "With Marica of Laboratorio Artistico Naif you shape small white ceramic pendants to scent with essential oils, and with Alice of Naturali Creazioni you make scented soy wax tarts decorated with dried flowers: to hang on the tree, arrange in a wreath or give away. Bring a small cup or glass jar to make a candle too. Materials and firing included; there is another date on Friday 4 December from 18:00 to 20:00. Book by 3 December with Alice on 333 445 7688 or Marica on WhatsApp at 348 641 1571.",
+  "fonte": "Instagram @naif_asti",
+  "foto": "img/eventi/naif-asti-2026-11-24-3.jpg",
+  "indirizzo": "Laboratorio Artistico Naif, Piazza Astesano 11",
+  "link": "https://www.instagram.com/p/DgHn5X3MB6S/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "12:00",
+  "ora_inizio": "10:00",
+  "organizzatore": "Laboratorio Artistico Naif con Naturali Creazioni",
+  "prezzo": 45,
+  "tipo": "workshop",
+  "titolo": "Christmas workshop: ceramic and wax decorations",
+  "zona": "Asti",
+  "id": "naif-asti-addobbi-natale-2026-12-05"
+ },
+ {
+  "categoria": "ceramica",
   "descrizione": "A paint-your-own ceramics studio: choose an object (mugs, bowls, plates, vases), pick your colours and the staff explain how to use the glazes and a few techniques; after firing you come back to collect it. The price depends on the object, from 15 €. Open Monday 11–19, Thursday and Friday 15–19, Saturday and Sunday 10–19, plus special evenings from 20:00 to 22:30; book by DM to @naiftorino.",
   "fonte": "Instagram @naiftorino",
   "foto": "img/eventi/naiftorino-2026-10-25-3.jpg",
@@ -7037,6 +7401,23 @@ const WORKSHOPS = [
  {
   "categoria": "famiglia",
   "comune": "Borgaro Torinese",
+  "data": "2026-12-06",
+  "descrizione": "A Harry Potter–themed workshop with artist Giulia Candido (Bucaneve), where each little wizard makes their own funny mandrake during a “Herbology lesson”, in a Hogwarts-inspired setting. Snack and magic gadgets included. From age 4, with an adult; €5 discount for siblings. Limited places, booking on 324 045 2244.",
+  "fonte": "Instagram @gabrieladuranevent",
+  "indirizzo": "Nikin House, Piazza Europa 15",
+  "link": "https://www.instagram.com/p/DgFoKjQu9nn/",
+  "nuovo": "2026-11-30",
+  "ora_inizio": "10:30",
+  "organizzatore": "Giulia Candido per Nikin House",
+  "prezzo": 40,
+  "tipo": "workshop",
+  "titolo": "Herbology lesson: your own mandrake",
+  "zona": "Provincia di Torino",
+  "id": "nikin-mandragola-2026-12-06"
+ },
+ {
+  "categoria": "famiglia",
+  "comune": "Borgaro Torinese",
   "contatto": "Gabriela on WhatsApp, +39 329 558 6959",
   "data": "2026-12-13",
   "descrizione": "A workshop for children aged 3 to 12: they decorate a small panettone with a sugar-paste Rudolph reindeer while hearing his story. The youngest take part with a parent. Book on WhatsApp at 329 558 6959.",
@@ -7123,7 +7504,7 @@ const WORKSHOPS = [
   "indirizzo": "Nodo, Via Guastalla 6",
   "link": "https://www.instagram.com/p/DfUh2wlG8sc/",
   "nuovo": "2026-11-06",
-  "ora_inizio": "15:30",
+  "ora_inizio": "15:00",
   "organizzatore": "Babel e Chiara Allione per Nodo Tufting Torino",
   "prezzo": 80,
   "tipo": "workshop",
@@ -7135,14 +7516,16 @@ const WORKSHOPS = [
   "categoria": "tessile",
   "contatto": "tuftingtorino@gmail.com",
   "data": "2026-12-16",
-  "descrizione": "An evening of punch needle with Chiara Allione to make a soft charm to hang on a bag or keys. Like Nodo’s other Christmas workshops it lasts about 2–3 hours and includes a materials kit, with extra for more gifts to make at home. Info and bookings at tuftingtorino@gmail.com.",
+  "descrizione": "An evening of punch needle with Chiara Allione to make a soft pendant, a charm to hang on bags or keys. It lasts 3 hours and includes a kit with materials, also for other presents to make at home. Info and booking at tuftingtorino@gmail.com.",
   "fonte": "Instagram @nodo.tuftingtorino",
   "foto": "img/eventi/nodo-punch-needle.jpg",
   "indirizzo": "Nodo, Via Guastalla 6",
-  "link": "https://www.instagram.com/p/DfUh2wlG8sc/",
+  "link": "https://www.instagram.com/p/DgHeddqTYug/",
   "nuovo": "2026-11-06",
+  "ora_fine": "21:30",
   "ora_inizio": "18:30",
   "organizzatore": "Chiara Allione per Nodo Tufting Torino",
+  "prezzo": 70,
   "tipo": "workshop",
   "titolo": "Fluffy Charm: punch needle pendant",
   "zona": "Vanchiglia",
@@ -7187,7 +7570,7 @@ const WORKSHOPS = [
  },
  {
   "categoria": "tessile",
-  "descrizione": "Learn to use a tufting gun and make a rug from your own design, choosing from 70 yarn colours and finishing it all the way to the non-slip backing. Three sizes: S 40×40 cm (80 €, about 4 hours), M 50×50 cm (95 €, about 6 hours), L 60×80 cm (175 €, about 10 hours); materials included, 15% off for students under 26. Saturdays and Sundays, 10:00–14:00 or 15:30–20:00; book at tuftingtorino@gmail.com with your preferred date and size. Adults only, one-to-one workshop.",
+  "descrizione": "Learn to use a tufting gun and make a rug from your own design, choosing from 70 yarn colours and finishing it all the way to the non-slip backing. Three sizes: S 40×40 cm (80 €, about 4 hours), M 50×50 cm (95 €, about 6 hours), L 60×80 cm (175 €, about 10 hours); materials included, 15% off for students under 26. Saturdays and Sundays from 10:00 to 15:30 (in December 6 and 20 are still free; the space is closed from the 21st); book at tuftingtorino@gmail.com with your preferred date and size. Adults only, one-to-one workshop.",
   "fonte": "tuftingtorino.it",
   "foto": "img/eventi/nodo-tuftingtorino-2026-09-30-4.jpg",
   "indirizzo": "Via Guastalla 6",
@@ -7795,6 +8178,41 @@ const WORKSHOPS = [
   "id": "philoetico-laboratorio-celeste-2026-12-03"
  },
  {
+  "categoria": "scrittura",
+  "contatto": "@pintology_it in DM",
+  "data": "2026-12-13",
+  "descrizione": "A creative writing workshop with writer Adele Chiabodo inspired by three authors: Hemingway to cut the superfluous, Wilde to find your own voice, Kafka to write a letter never sent. No experience needed; it ends with an aperitivo and you take home a small notebook. The price shown is the early-bird one; tickets via the link in @pintology_it’s bio.",
+  "fonte": "Instagram @pintology_it",
+  "foto": "img/eventi/pintology-it-2026-11-25-3.jpg",
+  "indirizzo": "La Drogheria, Piazza Vittorio Veneto",
+  "link": "https://www.instagram.com/p/DgKdapbDeZr/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "19:00",
+  "ora_inizio": "16:00",
+  "organizzatore": "Adele Chiabodo per Pintology",
+  "prezzo": 25,
+  "tipo": "workshop",
+  "titolo": "Pints & Pens: writing with Hemingway and Kafka",
+  "zona": "Centro",
+  "id": "pintology-pinte-penne-2026-12-13"
+ },
+ {
+  "categoria": "altro",
+  "data": "2026-12-16",
+  "descrizione": "An evening workshop to make your own Christmas presents, in company. Booking required on 340 303 3637.",
+  "fonte": "Instagram @piuspazioquattro",
+  "indirizzo": "Piano0, Piazza Paravia 3/d",
+  "link": "https://www.instagram.com/p/DgSeRCTnCSK/",
+  "nuovo": "2026-11-30",
+  "ora_inizio": "19:00",
+  "organizzatore": "Più SpazioQuattro",
+  "prezzo": 15,
+  "tipo": "workshop",
+  "titolo": "Little stories to give: Christmas presents",
+  "zona": "San Donato",
+  "id": "piuspazioquattro-piccole-storie-2026-12-16"
+ },
+ {
   "categoria": "tessile",
   "contatto": "theorsotoys@gmail.com",
   "descrizione": "A group devoted to embroidery, mending and sashiko, the Japanese stitching technique with visible stitches, where you learn to repair and decorate fabric by hand. It meets on Thursdays at the Casa del Quartiere di San Donato; info and sign-up at theorsotoys@gmail.com.",
@@ -8000,6 +8418,24 @@ const WORKSHOPS = [
  },
  {
   "categoria": "ceramica",
+  "data": "2026-12-05",
+  "descrizione": "A morning with nutritionist Chiara Moroni on how colours and shapes affect our pleasure at the table. After a short introduction you shape a personalised ceramic container to use at meals, and finish with brunch. Open to everyone, no experience needed; book on the Pottery Lab website.",
+  "fonte": "Instagram @pottery_lab",
+  "foto": "img/eventi/pottery-lab-2026-11-25-2.jpg",
+  "indirizzo": "Pottery Lab 2, Via San Pio V 13",
+  "link": "https://www.instagram.com/p/DgKVxKNDerZ/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "12:00",
+  "ora_inizio": "09:30",
+  "organizzatore": "Pottery Lab con Chiara Moroni",
+  "prezzo": 52,
+  "tipo": "workshop",
+  "titolo": "Pleasure at the table: ceramic bowl and brunch",
+  "zona": "San Salvario",
+  "id": "pottery-lab-piacere-a-tavola-2026-12-05"
+ },
+ {
+  "categoria": "ceramica",
   "contatto": "Diletta on WhatsApp, +39 348 134 8009",
   "descrizione": "Every Thursday afternoon you decorate a pre-fired mug with brushes and colours over a cup of tea on the house; feel free to bring a snack. The mug is ready to collect, fired, after about ten days, and a second mug is 5 € extra. Only 4 places: book on WhatsApp with Diletta at 348 134 8009.",
   "fonte": "potterylab16.com",
@@ -8164,6 +8600,42 @@ const WORKSHOPS = [
   "titolo": "Private lessons: knitting and crochet",
   "zona": "San Salvario",
   "id": "raggomitolando-lezioni-individuali"
+ },
+ {
+  "categoria": "tessile",
+  "data": "2026-12-10",
+  "descrizione": "Two hours of knitting for beginners and second-level knitters, to learn the basic stitches and a little more. It runs again on Tuesday 15 December from 10:30 to 12:30. Materials not included; booking on WhatsApp at 375 717 2431.",
+  "fonte": "Instagram @raggomitolando",
+  "foto": "img/eventi/raggomitolando-2026-11-28-1.jpg",
+  "indirizzo": "Raggomitolando, Via Donizetti 12a",
+  "link": "https://www.instagram.com/p/DgR1xsloRC-/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "19:00",
+  "ora_inizio": "17:00",
+  "organizzatore": "Raggomitolando",
+  "prezzo": 20,
+  "tipo": "workshop",
+  "titolo": "Knitting school: for beginners",
+  "zona": "San Salvario",
+  "id": "raggomitolando-scuola-ferri-2026-12-10"
+ },
+ {
+  "categoria": "tessile",
+  "data": "2026-12-15",
+  "descrizione": "Two hours of crochet for complete beginners or those who want to go a step beyond the basics. It runs again on Friday 18 December from 10:30 to 12:30. Materials not included; booking on WhatsApp at 375 717 2431.",
+  "fonte": "Instagram @raggomitolando",
+  "foto": "img/eventi/raggomitolando-2026-11-28-1.jpg",
+  "indirizzo": "Raggomitolando, Via Donizetti 12a",
+  "link": "https://www.instagram.com/p/DgR1xsloRC-/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "19:00",
+  "ora_inizio": "17:00",
+  "organizzatore": "Raggomitolando",
+  "prezzo": 20,
+  "tipo": "workshop",
+  "titolo": "Crochet school: for beginners",
+  "zona": "San Salvario",
+  "id": "raggomitolando-scuola-uncinetto-2026-12-15"
  },
  {
   "categoria": "tessile",
@@ -8946,6 +9418,25 @@ const WORKSHOPS = [
   "id": "rosine-street-art"
  },
  {
+  "altre_categorie": [
+   "musica"
+  ],
+  "categoria": "famiglia",
+  "contatto": "Polo Le Rosine su WhatsApp, +39 334 749 6371",
+  "data_da_confermare": true,
+  "descrizione": "A theatre course where grandparents and grandchildren put on a show together with Danilo Bertazzi, one hour a week from January to May. Proceeds support the free social work of the Fondazione Istituto delle Rosine. Day, price and sign-up at info@lerosine.it or on WhatsApp at 334 749 6371.",
+  "fonte": "Instagram @polodellerosine",
+  "indirizzo": "Polo Le Rosine, Via delle Rosine 11",
+  "link": "https://www.instagram.com/reel/DgRztolRu1M/",
+  "nuovo": "2026-11-30",
+  "organizzatore": "Danilo Bertazzi per Polo Le Rosine",
+  "su_prenotazione": true,
+  "tipo": "corso",
+  "titolo": "Theatre course: grandparents and grandchildren on stage",
+  "zona": "Centro",
+  "id": "rosine-teatro-nonni-nipoti"
+ },
+ {
   "categoria": "movimento",
   "descrizione": "A weekly Bollywood dance class: signature steps and choreography to the rhythms of Indian cinema, open to all, from total beginners to those who’ve danced before. Every Tuesday 20:00–21:00, 15 € per class; book each evening separately on Eventbrite.",
   "fonte": "eventbrite.it",
@@ -9284,6 +9775,23 @@ const WORKSHOPS = [
   "id": "signorvino-bollicine-2026-12-02"
  },
  {
+  "categoria": "scrittura",
+  "data": "2026-12-05",
+  "descrizione": "In two hours you experiment with paper, cut-outs and drawings to make a collective mini zine, and everyone takes home their own copy. Led by Olga & Felce. Entry to Stampè is for ARCI members; book via the link in @solocosebelle_aps’s bio.",
+  "fonte": "Instagram @solocosebelle_aps",
+  "indirizzo": "Stampè, Via Stampatori 5",
+  "link": "https://www.instagram.com/p/DgVQjaLCEv9/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "18:00",
+  "ora_inizio": "16:00",
+  "organizzatore": "Olga & Felce per Solo Cose Belle",
+  "prezzo": 12,
+  "tipo": "workshop",
+  "titolo": "Zine workshop: a collective mini zine",
+  "zona": "Centro",
+  "id": "solocosebelle-mini-zine-2026-12-05"
+ },
+ {
   "altre_categorie": [
    "famiglia"
   ],
@@ -9416,7 +9924,7 @@ const WORKSHOPS = [
   "categoria": "ceramica",
   "contatto": "Spazio IAIA on WhatsApp, +39 378 425 9038",
   "data": "2026-12-13",
-  "descrizione": "Shape from scratch and paint clay medallions and big magnets with your good resolutions for the new year. Book by DM to @spazioiaia or on WhatsApp at 378 425 9038.",
+  "descrizione": "You shape from scratch and paint clay medallions and large magnets with your resolutions for the new year; firing included. It can also be arranged privately for a small group on another day. Book by DM to @spazioiaia or on WhatsApp at 378 425 9038.",
   "fonte": "Instagram @spazioiaia",
   "foto": "img/eventi/spazioiaia-decora-tazza.jpg",
   "indirizzo": "Spazio IAIA, Via Verzuolo 36",
@@ -9425,6 +9933,7 @@ const WORKSHOPS = [
   "ora_fine": "19:00",
   "ora_inizio": "16:00",
   "organizzatore": "Spazio IAIA",
+  "prezzo": 33,
   "tipo": "workshop",
   "titolo": "Clay resolutions: medallions and magnets",
   "zona": "Torino",
@@ -9487,6 +9996,45 @@ const WORKSHOPS = [
   "titolo": "SPLIT Teatro: acting, musicals and singing",
   "zona": "Mirafiori",
   "id": "split-teatro-corsi"
+ },
+ {
+  "altre_categorie": [
+   "musica"
+  ],
+  "categoria": "famiglia",
+  "data": "2026-12-05",
+  "descrizione": "A workshop for children aged 6 to 10, with an adult, to add sound to fairy tales and stories: with musical instruments, sound objects and everyday materials they explore timbres and noises and invent soundtracks. Free, booking required and limited places: call or WhatsApp APS Pentatonica on 345 589 3015.",
+  "fonte": "Instagram @stam_pe5",
+  "foto": "img/eventi/stam-pe5-2026-11-27-1.jpg",
+  "indirizzo": "Stampè, Via Stampatori 5",
+  "link": "https://www.instagram.com/p/DgPwPBWDa4v/",
+  "nuovo": "2026-11-30",
+  "ora_inizio": "17:00",
+  "organizzatore": "APS Pentatonica per Stampè",
+  "prezzo": 0,
+  "tipo": "workshop",
+  "titolo": "Suonastorie: fairy tales with sound",
+  "zona": "Centro",
+  "id": "stampe-suonastorie-2026-12-05"
+ },
+ {
+  "categoria": "altro",
+  "contatto": "La Strega di Breda, +39 347 536 8033",
+  "data": "2026-12-09",
+  "descrizione": "An evening of tarot, herbs and intentions: you draw a guiding Arcanum for the new lunar cycle, make an intentions pouch with aromatic herbs, flowers and a small charm to take home, then a guided New Moon meditation. Limited places; booking on 347 536 8033, by DM to @la_strega_di_breda or with Anima Atelier on 339 767 3417.",
+  "fonte": "Instagram @la_strega_di_breda",
+  "foto": "img/eventi/la-strega-di-breda-2026-11-25-2.jpg",
+  "indirizzo": "Anima Atelier, Corso Orbassano 98/B",
+  "link": "https://www.instagram.com/p/DgLG_prxgZz/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "20:30",
+  "ora_inizio": "19:00",
+  "organizzatore": "La Strega di Breda per Anima Atelier",
+  "post": "https://www.instagram.com/p/DgLG_prxgZz/",
+  "tipo": "workshop",
+  "titolo": "New Moon Arcana: tarot and herbs",
+  "zona": "Santa Rita",
+  "id": "stregadibreda-arcani-luna-nuova-2026-12-09"
  },
  {
   "altre_categorie": [
@@ -10099,6 +10647,22 @@ const WORKSHOPS = [
   "id": "tobe-xmas-cookie-lab-2026-12-19"
  },
  {
+  "categoria": "ceramica",
+  "contatto": "@to_much_experience in DM",
+  "data": "2026-12-12",
+  "descrizione": "An afternoon shaping a personalised clay decoration with your resolutions for 2027. Herbal tea and biscuits included; limited places, venue, price and booking by DM to @to_much_experience.",
+  "fonte": "Instagram @to_much_experience",
+  "foto": "img/eventi/to-much-experience-2026-11-27-1.jpg",
+  "link": "https://www.instagram.com/p/DgPzrNUAubw/",
+  "nuovo": "2026-11-30",
+  "ora_inizio": "17:00",
+  "organizzatore": "To Much Experience",
+  "tipo": "workshop",
+  "titolo": "Clay resolutions: a decoration for 2027",
+  "zona": "Torino",
+  "id": "tomuchexperience-propositi-argilla-2026-12-12"
+ },
+ {
   "altre_categorie": [
    "musica"
   ],
@@ -10167,7 +10731,7 @@ const WORKSHOPS = [
   "categoria": "tessile",
   "contatto": "Uncinetto Ieri e Oggi, 350 014 3243",
   "data": "2026-12-05",
-  "descrizione": "A morning crocheting a Christmas-star basket to take home. No experience needed; limited places, info and booking on 350 014 3243.",
+  "descrizione": "A morning crocheting a Christmas-star basket in fabric yarn on a wooden base, with a flower-pot effect. Suitable even if you only know the basic stitches; materials included. Limited places, info and booking on 350 014 3243.",
   "fonte": "Instagram @uncinetto.ierieoggi",
   "foto": "img/eventi/uncinetto-ierieoggi-2026-11-11-0.jpg",
   "indirizzo": "Spazio Saper Fare, Via Postumia 17/E",
@@ -10176,10 +10740,29 @@ const WORKSHOPS = [
   "ora_fine": "12:00",
   "ora_inizio": "10:00",
   "organizzatore": "Uncinetto Ieri e Oggi per Spazio Saper Fare",
+  "prezzo": 20,
   "tipo": "workshop",
   "titolo": "Crochet workshop: star basket",
   "zona": "Pozzo Strada",
   "id": "uncinetto-ierieoggi-cestino-stella-2026-12-05"
+ },
+ {
+  "categoria": "scrittura",
+  "contatto": "@unosteopataperamica in DM",
+  "data": "2026-12-13",
+  "descrizione": "A morning to imagine 2027: an hour of pilates, then brunch, and finally a vision board workshop led by Giada of Voilà Events to put wishes and goals on paper. Tickets via the link in @unosteopataperamica’s bio.",
+  "fonte": "Instagram @unosteopataperamica",
+  "foto": "img/eventi/unosteopataperamica-2026-11-25-2.jpg",
+  "indirizzo": "Ultraspazio Club, Via San Francesco da Paola 17",
+  "link": "https://www.instagram.com/p/DgKTqKqgp76/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "14:00",
+  "ora_inizio": "10:00",
+  "organizzatore": "Alessia Calora e Voilà Events per Ultraspazio Club",
+  "tipo": "workshop",
+  "titolo": "Vision Board 2027: pilates and brunch",
+  "zona": "Centro",
+  "id": "unosteopata-vision-board-2026-12-13"
  },
  {
   "altre_categorie": [
@@ -10238,6 +10821,25 @@ const WORKSHOPS = [
   "titolo": "Bass and beatmaking lessons: for everyone",
   "zona": "Provincia di Torino",
   "id": "uptoyou-basso-beatmaking"
+ },
+ {
+  "categoria": "fiori",
+  "comune": "San Mauro Torinese",
+  "contatto": "upTOyou, +39 352 010 0262",
+  "data": "2026-12-05",
+  "descrizione": "With Carla Garelli you make a Christmas arrangement with fir branches, pine cones, candles and ribbons, for the table or the front door. Info and booking with upTOyou on 352 010 0262.",
+  "fonte": "Instagram @uptoyou_torino",
+  "foto": "img/eventi/uptoyou-torino-2026-11-25-3.jpg",
+  "indirizzo": "upTOyou, Via Torino 175",
+  "link": "https://www.instagram.com/p/DgKjY_hokir/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "16:00",
+  "ora_inizio": "14:00",
+  "organizzatore": "Carla Garelli per upTOyou",
+  "tipo": "workshop",
+  "titolo": "Christmas workshop: candle arrangement",
+  "zona": "Provincia di Torino",
+  "id": "uptoyou-composizione-natalizia-2026-12-05"
  },
  {
   "categoria": "tessile",
@@ -10393,6 +10995,25 @@ const WORKSHOPS = [
   "id": "uptoyou-fumetto"
  },
  {
+  "categoria": "altro",
+  "comune": "San Mauro Torinese",
+  "contatto": "upTOyou, +39 352 010 0262",
+  "data": "2026-12-09",
+  "descrizione": "A workshop making plaster Christmas decorations with Chiara Bertino: little angels, houses, stars and other shapes to decorate and hang on the tree or give away. Info and booking with upTOyou on 352 010 0262.",
+  "fonte": "Instagram @uptoyou_torino",
+  "foto": "img/eventi/uptoyou-torino-2026-11-27-2.jpg",
+  "indirizzo": "upTOyou, Via Torino 175",
+  "link": "https://www.instagram.com/p/DgPavp1BTm4/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "20:00",
+  "ora_inizio": "18:00",
+  "organizzatore": "Chiara Bertino per upTOyou",
+  "tipo": "workshop",
+  "titolo": "Festive plaster: Christmas decorations",
+  "zona": "Provincia di Torino",
+  "id": "uptoyou-gessetti-festa-2026-12-09"
+ },
+ {
   "categoria": "musica",
   "comune": "San Mauro Torinese",
   "contatto": "upTOyou, +39 352 010 0262",
@@ -10427,6 +11048,28 @@ const WORKSHOPS = [
   "titolo": "Origami workshop: from paper to object",
   "zona": "Provincia di Torino",
   "id": "uptoyou-origami"
+ },
+ {
+  "altre_categorie": [
+   "gioielli"
+  ],
+  "categoria": "scrittura",
+  "comune": "San Mauro Torinese",
+  "contatto": "upTOyou, +39 352 010 0262",
+  "data": "2026-12-05",
+  "descrizione": "A Christmas origami workshop for adults with Golnaz Esmaeeli: you fold coloured paper into jewellery to wear during the holidays or give as a present. No experience needed. Info and booking on 352 010 0262.",
+  "fonte": "Instagram @uptoyou_torino",
+  "foto": "img/eventi/uptoyou-torino-2026-11-25-4.jpg",
+  "indirizzo": "upTOyou, Via Torino 175",
+  "link": "https://www.instagram.com/p/DgKhPE5iIsT/",
+  "nuovo": "2026-11-30",
+  "ora_fine": "13:00",
+  "ora_inizio": "11:00",
+  "organizzatore": "Golnaz Esmaeeli per upTOyou",
+  "tipo": "workshop",
+  "titolo": "Christmas origami: paper jewellery",
+  "zona": "Provincia di Torino",
+  "id": "uptoyou-origami-natale-2026-12-05"
  },
  {
   "categoria": "pittura",
