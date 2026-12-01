@@ -230,6 +230,9 @@ header.top.shrunk .icon-btn{width:32px;height:32px}
 .empty button{margin-top:12px}
 
 /* organizer band */
+.merc-ban{display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px;margin:4px 0 16px;padding:12px 16px;border:2px solid #2A1440;border-radius:18px;background:var(--sun);color:#2A1440;text-decoration:none;box-shadow:3px 3px 0 #2A1440}
+.merc-ban[hidden]{display:none}
+.active-f{margin:-2px 0 10px;font-size:13.5px;line-height:1.35;color:var(--ink-soft);font-weight:600}.merc-ban .mb-t{font-weight:800;font-size:17px}.merc-ban .mb-s{font-size:14px;flex:1 1 200px}.merc-ban .mb-a{font-weight:800;font-size:20px;margin-left:auto}
 .org{margin:34px 0 10px;background:var(--cobalt);color:#fff;border-radius:28px;padding:24px 22px;position:relative;overflow:hidden}
 .org h2{margin:0 0 6px;font-size:26px;font-stretch:80%;line-height:1.05;max-width:16ch}
 .org p{margin:0 0 16px;opacity:.9;max-width:36ch}
@@ -483,6 +486,8 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
     <button class="pill" data-quick="weekends" aria-pressed="false" type="button">Solo nei weekend</button>
   </div>
 
+  <a class="merc-ban" id="mercBan" href="mercatini/" data-fino="2027-01-08" data-goatcounter-click="banner/mercatini" hidden><span class="mb-t">Mercatini artigianali</span><span class="mb-s"><!--merc-n-->46<!--/merc-n--> mercatini di dicembre con artigiani, maker e designer</span><span class="mb-a" aria-hidden="true">→</span></a>
+  <script>(function(){var b=document.getElementById("mercBan");if(b&&new Date()<=new Date(b.dataset.fino+"T23:59:59"))b.hidden=false;})();</script>
   <div class="listhead">
     <h2 id="listTitle">In programma a Torino</h2>
     <small id="listCount"></small>
@@ -589,6 +594,25 @@ function placesWhere(){
   const nomi={tc:"Torino",pto:"provincia di Torino",cc:"Cuneo",pcn:"provincia di Cuneo",at:"Asti e provincia",bi:"Biella e provincia",no:"Novara e provincia"};
   const l=["tc","pto","cc","pcn","at","bi","no"].filter(x=>state.places.includes(x)).map(x=>nomi[x]);
   return "a "+l.slice(0,-1).join(", ")+" e "+l[l.length-1];
+}
+// riga «Filtri attivi» sopra calendario e mappa: luogo, categorie, tipo, date, prezzo, ricerca
+const FTXT = {lab:"Filtri attivi:", tutto:"Tutte le attività", ovunque:"in tutto il Piemonte", ricerca:q=>`ricerca «${q}»`, tipi:{corso:"Corsi",workshop:"Workshop",attivita:"Altre attività"},
+  when:{today:"oggi",week:"questa settimana",weekend:"questo weekend",nextweek:"prossima settimana",month:"questo mese"}, dal:(a,b)=>b?`dal ${a} al ${b}`:`dal ${a}`,
+  prezzo:n=>`fino a ${n} €`, weekends:"solo nei weekend", nokids:"senza attività per famiglie", nobig:"senza grandi aziende", salvati:"Solo i tuoi salvati"};
+function activeFiltersText(){
+  const dd=s=>{ const d=parseDate(s); return d?`${d.getDate()} ${MONTHS[d.getMonth()]}`:""; }, p=[];
+  if(state.cats.length) p.push(state.cats.map(id=>catOf(id).label).join(", "));
+  if(state.tipo) p.push(FTXT.tipi[state.tipo]);
+  if(state.when==="pick" && state.pick.length) p.push(state.pick.slice().sort().map(dd).join(", "));
+  else if(state.when==="range" && state.from) p.push(FTXT.dal(dd(state.from), dd(state.to)));
+  else if(FTXT.when[state.when]) p.push(FTXT.when[state.when]);
+  if(state.weekends) p.push(FTXT.weekends);
+  if(state.maxPrice) p.push(FTXT.prezzo(state.maxPrice));
+  if(state.noKids) p.push(FTXT.nokids);
+  if(state.noBig) p.push(FTXT.nobig);
+  if(state.q) p.push(FTXT.ricerca(state.q));
+  const where = placesWhere() || FTXT.ovunque;
+  return p.length ? `${FTXT.lab} ${where} · ${p.join(" · ")}` : `${FTXT.tutto} ${where}`;
 }
 // all'apertura la zona è Torino (città e provincia); la scelta non viene ricordata tra una visita e l'altra
 // le pagine di zona (torino/, cuneo/…) sono copie di questa pagina con window.CC_ZONE: partono già filtrate su quella zona
@@ -1111,6 +1135,8 @@ const LEGAL = {
 <p>Nomi, marchi, loghi e immagini degli eventi e degli organizzatori (comprese le foto profilo nelle pagine «Cerca per organizzatore») appartengono ai rispettivi titolari e sono mostrati solo per presentare gli eventi, con il rimando alla fonte. Se sei l’organizzatore o il titolare di un’immagine e vuoi correggere una scheda o farla togliere, scrivi a <a href="mailto:${MAIL}">${MAIL}</a>: interveniamo il prima possibile.</p>
 <h4>Mappa</h4>
 <p>I dati della mappa sono © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap e i suoi collaboratori</a>, con licenza ODbL. Le posizioni degli eventi sono calcolate dagli indirizzi e possono essere imprecise (i pallini tratteggiati sono indicativi): per il luogo esatto vale la scheda dell’evento.</p>
+<h4>Mercatini artigianali</h4>
+<p>Nella pagina «Mercatini artigianali» (<a href="mercatini/">craftyclub.it/mercatini/</a>) raccogliamo i mercatini di dicembre con artigiani e maker, organizzati da altri. Date, orari e luoghi vengono dalle pagine pubbliche degli organizzatori e dei siti di eventi: prima di andare controlla sempre con loro. Ogni scheda porta alla pagina dell’organizzatore; non vendiamo nulla e non raccogliamo dati di chi visita la pagina oltre alle statistiche anonime descritte in «Privacy e cookie».</p>
 <h4>Uso del sito</h4>
 <p>Il sito è gratuito. Testi, selezione degli eventi, logo e grafica di The Crafty Club non possono essere copiati o riutilizzati per scopi commerciali senza il nostro permesso. Condividere i link alle schede è benvenuto.</p>
 <h4>Motori di ricerca e intelligenza artificiale</h4>
@@ -1119,7 +1145,7 @@ const LEGAL = {
 <p>Il sito ha anche una versione in inglese (<a href="en/">craftyclub.it/en/</a>), con tutte le pagine e le schede tradotte da noi. In caso di dubbio vale la versione italiana.</p>
 <h4>Legge applicabile</h4>
 <p>Queste note sono regolate dalla legge italiana.</p>
-<p class="agg">Ultimo aggiornamento: 30 novembre 2026 (aggiunta la mappa).</p>`}
+<p class="agg">Ultimo aggiornamento: 1 dicembre 2026 (aggiunta la pagina dei mercatini artigianali).</p>`}
 };
 // aperta dal menu: freccia «‹ Menu» in alto e, chiudendo, si torna al menu
 function openLegal(k, fromMenu){
@@ -1308,6 +1334,7 @@ function openCalendar(month){
     el("div",{class:"cal-head"},
       el("h3",{id:"sheetTitle"}, `${MONTHS_LONG[m.getMonth()][0].toUpperCase()+MONTHS_LONG[m.getMonth()].slice(1)} ${m.getFullYear()}`),
       el("div",{class:"cal-nav"}, calHeart(), arrow(-1,"Mese precedente",+m<=+minM), arrow(1,"Mese successivo",+m>=+maxM))),
+    el("p",{class:"active-f"}, calSaved ? FTXT.salvati : activeFiltersText()),
     grid,
     el("p",{class:"cal-hint"}, calSaved ? (monthCount ? "Solo i tuoi salvati: tocca un giorno per vederli" : (state.saved.size ? "Nessun tuo salvato con data questo mese" : "Non hai ancora salvato niente: tocca il cuore su un workshop")) : (monthCount ? `Tocca un giorno per vedere i workshop ${where}` : `Nessun workshop con data questo mese ${where}`).trim() + (document.getElementById("resetAll").hidden ? "" : " (con i filtri attivi)"))
   ]);
@@ -1338,7 +1365,7 @@ async function openMap(keepView){
   if(!keepView){ mapView=null; track("apri/mappa"); }
   dayCtx=null;
   const box=el("div",{class:"mapbox"}), hint=el("p",{class:"map-legend"},MAPTXT.carico);
-  openSheet([el("h3",{id:"sheetTitle"},MAPTXT.titolo), box, hint]);
+  openSheet([el("h3",{id:"sheetTitle"},MAPTXT.titolo), el("p",{class:"active-f"}, activeFiltersText()), box, hint]);
   try{ await loadLeaflet(); }catch(e){ hint.textContent=MAPTXT.errore; return; }
   if(!box.isConnected) return;
   const L=window.L, C=window.CC_COORD||{}, groups=new Map();
@@ -1498,6 +1525,7 @@ function openMenu(){
       item("saved","I tuoi salvati",()=>{ closeSheet(true); state.tab="saved"; render(); scrollToList(); },{sub: nSaved ? (nSaved===1?"1 attività salvata":nSaved+" attività salvate") : "Tocca il cuore su un workshop per salvarlo"}),
       item("cal","Calendario",()=>{ closeSheet(true); openCalendar(); }),
       item("map","Mappa",()=>{ closeSheet(true); openMap(); },{sub:"Dove sono i workshop"}),
+      (new Date()<=new Date((document.getElementById("mercBan")||{dataset:{}}).dataset.fino+"T23:59:59")) ? item("cal","Mercatini artigianali",()=>{ track("menu/mercatini"); location.href="mercatini/"; },{sub:"I mercatini di dicembre con artigiani"}) : null,
       item("about","Cerca per organizzatore",()=>{ track("menu/organizzatori"); location.href="organizzatori/"; },{sub:"Laboratori, atelier e artigiani"}),
       el("div",{class:"menu-sep"}),
       item("about","Chi siamo",()=>openChiSiamo(true)),
