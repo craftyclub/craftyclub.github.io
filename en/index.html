@@ -1221,6 +1221,7 @@ function openFromHash(){
   if(lk==="scrivici"){ openScrivici(false); return; }
   if(lk==="contatti"){ openContatti(false); return; }
   if(lk==="mappa"){ history.replaceState(null,"",location.pathname+location.search); viewAll=true; openMap(); return; }
+  if(lk==="calendario"){ history.replaceState(null,"",location.pathname+location.search); viewAll=true; openCalendar(); return; }
   const m=location.hash.match(/^#evento=([^&]+)(?:&torna=([a-z0-9\-\/]+))?$/); if(!m) return;
   returnTo = m[2] && /^[a-z0-9-]+(\/[a-z0-9-]+){0,2}\/$/.test(m[2]) ? m[2] : null;
   const id=decodeURIComponent(m[1]), w=state.all.find(x=>x.id===id);
