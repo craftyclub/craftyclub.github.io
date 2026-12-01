@@ -489,7 +489,7 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
     <button class="pill" data-quick="weekends" aria-pressed="false" type="button">Solo nei weekend</button>
   </div>
 
-  <a class="merc-ban" id="mercBan" href="mercatini/" data-fino="2027-01-08" data-goatcounter-click="banner/mercatini" hidden><span class="mb-t">Mercatini artigianali</span><span class="mb-s"><!--merc-n-->46<!--/merc-n--> mercatini di dicembre con artigiani, maker e designer</span><span class="mb-a" aria-hidden="true">→</span></a>
+  <a class="merc-ban" id="mercBan" href="mercatini/" data-fino="2027-01-08" data-goatcounter-click="banner/mercatini" hidden><span class="mb-t">Mercatini artigianali</span><span class="mb-s"><!--merc-n-->46<!--/merc-n--> mercatini con artigiani, maker e designer</span><span class="mb-a" aria-hidden="true">→</span></a>
   <script>(function(){var b=document.getElementById("mercBan");if(b&&new Date()<=new Date(b.dataset.fino+"T23:59:59"))b.hidden=false;})();</script>
   <div class="listhead">
     <h2 id="listTitle">In programma a Torino</h2>
@@ -599,7 +599,7 @@ function placesWhere(){
   return "a "+l.slice(0,-1).join(", ")+" e "+l[l.length-1];
 }
 // riga «Filtri attivi» sopra calendario e mappa: luogo, categorie, tipo, date, prezzo, ricerca
-const FTXT = {lab:"Filtri attivi:", tutto:"Tutte le attività", ovunque:"in tutto il Piemonte", ricerca:q=>`ricerca «${q}»`, tipi:{corso:"Corsi",workshop:"Workshop",attivita:"Altre attività"},
+const FTXT = {lab:"Filtri attivi:", tutto:"Tutte le attività", tuttoPie:"Tutte le attività in tutto il Piemonte, senza filtri", ovunque:"in tutto il Piemonte", ricerca:q=>`ricerca «${q}»`, tipi:{corso:"Corsi",workshop:"Workshop",attivita:"Altre attività"},
   when:{today:"oggi",week:"questa settimana",weekend:"questo weekend",nextweek:"prossima settimana",month:"questo mese"}, dal:(a,b)=>b?`dal ${a} al ${b}`:`dal ${a}`,
   prezzo:n=>`fino a ${n} €`, weekends:"solo nei weekend", nokids:"senza attività per famiglie", nobig:"senza grandi aziende", salvati:"Solo i tuoi salvati"};
 function activeFiltersText(){
@@ -615,7 +615,7 @@ function activeFiltersText(){
   if(state.noBig) p.push(FTXT.nobig);
   if(state.q) p.push(FTXT.ricerca(state.q));
   const where = placesWhere() || FTXT.ovunque;
-  return p.length ? `${FTXT.lab} ${where} · ${p.join(" · ")}` : `${FTXT.tutto} ${where}`;
+  return `${FTXT.lab} ${[where, ...p].join(" · ")}`;
 }
 // all'apertura la zona è Torino (città e provincia); la scelta non viene ricordata tra una visita e l'altra
 // le pagine di zona (torino/, cuneo/…) sono copie di questa pagina con window.CC_ZONE: partono già filtrate su quella zona
@@ -1139,7 +1139,7 @@ const LEGAL = {
 <h4>Mappa</h4>
 <p>I dati della mappa sono © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap e i suoi collaboratori</a>, con licenza ODbL. Le posizioni degli eventi sono calcolate dagli indirizzi e possono essere imprecise (i pallini tratteggiati sono indicativi): per il luogo esatto vale la scheda dell’evento.</p>
 <h4>Mercatini artigianali</h4>
-<p>Nella pagina «Mercatini artigianali» (<a href="mercatini/">craftyclub.it/mercatini/</a>) raccogliamo i mercatini di dicembre con artigiani e maker, organizzati da altri. Date, orari e luoghi vengono dalle pagine pubbliche degli organizzatori e dei siti di eventi: prima di andare controlla sempre con loro. Ogni scheda porta alla pagina dell’organizzatore; non vendiamo nulla e non raccogliamo dati di chi visita la pagina oltre alle statistiche anonime descritte in «Privacy e cookie».</p>
+<p>Nella pagina «Mercatini artigianali» (<a href="mercatini/">craftyclub.it/mercatini/</a>) raccogliamo i mercatini con artigiani e maker, organizzati da altri. Date, orari e luoghi vengono dalle pagine pubbliche degli organizzatori e dei siti di eventi: prima di andare controlla sempre con loro. Ogni scheda porta alla pagina dell’organizzatore; non vendiamo nulla e non raccogliamo dati di chi visita la pagina oltre alle statistiche anonime descritte in «Privacy e cookie».</p>
 <h4>Uso del sito</h4>
 <p>Il sito è gratuito. Testi, selezione degli eventi, logo e grafica di The Crafty Club non possono essere copiati o riutilizzati per scopi commerciali senza il nostro permesso. Condividere i link alle schede è benvenuto.</p>
 <h4>Motori di ricerca e intelligenza artificiale</h4>
@@ -1224,7 +1224,7 @@ function openFromHash(){
   if(lk==="chi-siamo"){ openChiSiamo(false); return; }
   if(lk==="scrivici"){ openScrivici(false); return; }
   if(lk==="contatti"){ openContatti(false); return; }
-  if(lk==="mappa"){ history.replaceState(null,"",location.pathname+location.search); openMap(); return; }
+  if(lk==="mappa"){ history.replaceState(null,"",location.pathname+location.search); viewAll=true; openMap(); return; }
   const m=location.hash.match(/^#evento=([^&]+)(?:&torna=([a-z0-9\-\/]+))?$/); if(!m) return;
   returnTo = m[2] && /^[a-z0-9-]+(\/[a-z0-9-]+){0,2}\/$/.test(m[2]) ? m[2] : null;
   const id=decodeURIComponent(m[1]), w=state.all.find(x=>x.id===id);
@@ -1290,10 +1290,19 @@ const monthStart = d => new Date(d.getFullYear(), d.getMonth(), 1);
 let calMonth = null;
 // il calendario mostra gli stessi eventi della lista, con tutti i filtri attivi (date comprese)
 let calSaved=false;
+// mappa e calendario aperti dal menu (o da un link diretto): tutto il Piemonte, senza filtri; dalla home: gli stessi filtri della lista
+let viewAll = false;
+function unfiltered(){
+  const keep = {q:state.q, cats:[...state.cats], tipo:state.tipo, when:state.when, maxPrice:state.maxPrice, noBig:state.noBig, noKids:state.noKids, from:state.from, to:state.to, pick:[...state.pick], weekends:state.weekends, places:[...state.places], tab:state.tab};
+  Object.assign(state, {q:"", cats:[], tipo:"", when:"all", maxPrice:0, noBig:false, noKids:false, from:"", to:"", pick:[], weekends:false, places:["tc","pto","cc","pcn","at","bi","no"], tab:"explore"});
+  const r = filtered(); Object.assign(state, keep); return r;
+}
+function viewList(){ return viewAll ? unfiltered() : filtered(); }
+function viewFiltersText(){ return viewAll ? FTXT.tuttoPie : activeFiltersText(); }
 function workshopsByDay(){
   const m = new Map();
   // cuore acceso nel calendario: solo i salvati, ovunque e senza filtri
-  const base = calSaved ? state.all.filter(w=>state.saved.has(w.id) && isUpcoming(w)) : filtered();
+  const base = calSaved ? state.all.filter(w=>state.saved.has(w.id) && isUpcoming(w)) : viewList();
   base.forEach(w=>{ if(w.data && parseDate(w.data)) (m.get(w.data)||m.set(w.data,[]).get(w.data)).push(w); });
   m.forEach(l=>l.sort((a,b)=>(a.ora_inizio||"").localeCompare(b.ora_inizio||"")));
   return m;
@@ -1337,9 +1346,9 @@ function openCalendar(month){
     el("div",{class:"cal-head"},
       el("h3",{id:"sheetTitle"}, `${MONTHS_LONG[m.getMonth()][0].toUpperCase()+MONTHS_LONG[m.getMonth()].slice(1)} ${m.getFullYear()}`),
       el("div",{class:"cal-nav"}, calHeart(), arrow(-1,"Mese precedente",+m<=+minM), arrow(1,"Mese successivo",+m>=+maxM))),
-    el("p",{class:"active-f"}, calSaved ? FTXT.salvati : activeFiltersText()),
+    el("p",{class:"active-f"}, calSaved ? FTXT.salvati : viewFiltersText()),
     grid,
-    el("p",{class:"cal-hint"}, calSaved ? (monthCount ? "Solo i tuoi salvati: tocca un giorno per vederli" : (state.saved.size ? "Nessun tuo salvato con data questo mese" : "Non hai ancora salvato niente: tocca il cuore su un workshop")) : (monthCount ? `Tocca un giorno per vedere i workshop ${where}` : `Nessun workshop con data questo mese ${where}`).trim() + (document.getElementById("resetAll").hidden ? "" : " (con i filtri attivi)"))
+    el("p",{class:"cal-hint"}, calSaved ? (monthCount ? "Solo i tuoi salvati: tocca un giorno per vederli" : (state.saved.size ? "Nessun tuo salvato con data questo mese" : "Non hai ancora salvato niente: tocca il cuore su un workshop")) : (monthCount ? `Tocca un giorno per vedere i workshop ${where}` : `Nessun workshop con data questo mese ${where}`).trim() + (viewAll || document.getElementById("resetAll").hidden ? "" : " (con i filtri attivi)"))
   ]);
 }
 function openDay(d, list){
@@ -1368,12 +1377,12 @@ async function openMap(keepView){
   if(!keepView){ mapView=null; track("apri/mappa"); }
   dayCtx=null;
   const box=el("div",{class:"mapbox"}), hint=el("p",{class:"map-legend"},MAPTXT.carico);
-  openSheet([el("h3",{id:"sheetTitle"},MAPTXT.titolo), el("p",{class:"active-f"}, activeFiltersText()), box, hint]);
+  openSheet([el("h3",{id:"sheetTitle"},MAPTXT.titolo), el("p",{class:"active-f"}, viewFiltersText()), box, hint]);
   try{ await loadLeaflet(); }catch(e){ hint.textContent=MAPTXT.errore; return; }
   if(!box.isConnected) return;
   const L=window.L, C=window.CC_COORD||{}, groups=new Map();
   let senza=0, n=0;
-  filtered().forEach(w=>{ const c=C[w.id]; if(!c){ senza++; return; } n++; const k=c[0].toFixed(4)+","+c[1].toFixed(4); (groups.get(k)||groups.set(k,{c,ws:[]}).get(k)).ws.push(w); });
+  viewList().forEach(w=>{ const c=C[w.id]; if(!c){ senza++; return; } n++; const k=c[0].toFixed(4)+","+c[1].toFixed(4); (groups.get(k)||groups.set(k,{c,ws:[]}).get(k)).ws.push(w); });
   const map=L.map(box,{zoomControl:true});
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
   const pts=[];
@@ -1391,7 +1400,7 @@ async function openMap(keepView){
   else if(pts.length) map.fitBounds(citta.length>4 ? citta : pts,{padding:[28,28],maxZoom:14});
   else map.setView([45.07,7.68],11);
   setTimeout(()=>map.invalidateSize(),320);
-  const filtri = document.getElementById("resetAll").hidden ? "" : MAPTXT.filtri;
+  const filtri = viewAll || document.getElementById("resetAll").hidden ? "" : MAPTXT.filtri;
   hint.textContent = n ? `${MAPTXT.sulla(n)}${senza?" · "+MAPTXT.senza(senza):""}${filtri}. ${MAPTXT.tocca}` : MAPTXT.nessuna+(senza?" ("+MAPTXT.senza(senza)+")":"")+".";
 }
 // un posto della mappa: le attività che ci sono, come la lista di un giorno del calendario
@@ -1526,9 +1535,9 @@ function openMenu(){
       item("account","Account",()=>{ accNote.hidden=!accNote.hidden; track("menu/account"); },{presto:true, sub:"Cliente o organizzatore"}),
       accNote,
       item("saved","I tuoi salvati",()=>{ closeSheet(true); state.tab="saved"; render(); scrollToList(); },{sub: nSaved ? (nSaved===1?"1 attività salvata":nSaved+" attività salvate") : "Tocca il cuore su un workshop per salvarlo"}),
-      item("cal","Calendario",()=>{ closeSheet(true); openCalendar(); }),
-      item("map","Mappa",()=>{ closeSheet(true); openMap(); },{sub:"Dove sono i workshop"}),
-      (new Date()<=new Date((document.getElementById("mercBan")||{dataset:{}}).dataset.fino+"T23:59:59")) ? item("cal","Mercatini artigianali",()=>{ track("menu/mercatini"); location.href="mercatini/"; },{sub:"I mercatini di dicembre con artigiani"}) : null,
+      item("cal","Calendario",()=>{ closeSheet(true); viewAll=true; openCalendar(); }),
+      item("map","Mappa",()=>{ closeSheet(true); viewAll=true; openMap(); },{sub:"Dove sono i workshop"}),
+      item("cal","Mercatini artigianali",()=>{ track("menu/mercatini"); location.href="mercatini/"; },{sub:"Mercatini con artigiani e maker"}),
       item("about","Cerca per organizzatore",()=>{ track("menu/organizzatori"); location.href="organizzatori/"; },{sub:"Laboratori, atelier e artigiani"}),
       el("div",{class:"menu-sep"}),
       item("about","Chi siamo",()=>openChiSiamo(true)),
@@ -1619,8 +1628,8 @@ function syncToTop(){ const on=window.scrollY>600; if(on===toTopOn) return; toTo
 window.addEventListener("scroll",syncToTop,{passive:true});
 toTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 document.getElementById("logoHome").addEventListener("click",e=>{ if(ZONE) return; e.preventDefault(); if(sheet.classList.contains("open")) closeSheet(true); state.tab="explore"; resetFilters(); window.scrollTo({top:0,behavior:"smooth"}); });
-document.getElementById("calBtn").addEventListener("click",()=>{ track("apri/calendario"); openCalendar(); });
-document.getElementById("mapBtn").addEventListener("click",()=>openMap());
+document.getElementById("calBtn").addEventListener("click",()=>{ track("apri/calendario"); viewAll=false; openCalendar(); });
+document.getElementById("mapBtn").addEventListener("click",()=>{ viewAll=false; openMap(); });
 document.getElementById("menuBtn").addEventListener("click",openMenu);
 
 render();
@@ -12233,7 +12242,10 @@ const WORKSHOPS = [
   "id": "zac-degustazione-la-source-2026-12-04"
  }
 ];
-state.all = WORKSHOPS; state.loaded = true; filtersFromHash(); render(); openFromHash();
+state.all = WORKSHOPS; state.loaded = true;
+// i salvati che non sono più in programma (passati o tolti dal sito) si tolgono, così il numero nel menu è giusto
+{ const ok=new Set(WORKSHOPS.filter(isUpcoming).map(w=>w.id)), n=state.saved.size; state.saved.forEach(id=>{ if(!ok.has(id)) state.saved.delete(id); }); if(state.saved.size!==n) persistSaved(); }
+filtersFromHash(); render(); openFromHash();
 window.addEventListener("hashchange",openFromHash);
 </script>
 </body>
