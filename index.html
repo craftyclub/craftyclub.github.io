@@ -518,7 +518,7 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
     <nav class="seo-links" aria-label="Workshop per zona e categoria">
       <div><h3>Per zona</h3><ul><li><a href="torino/">Torino</a></li><li><a href="provincia-di-torino/">Provincia di Torino</a></li><li><a href="cuneo/">Cuneo</a></li><li><a href="provincia-di-cuneo/">Provincia di Cuneo</a></li></ul></div>
       <div><h3>Per categoria</h3><ul><li><a href="ceramica/">Ceramica</a></li><li><a href="pittura/">Pittura</a></li><li><a href="scrittura/">Carta e scrittura</a></li><li><a href="stampa/">Stampa</a></li><li><a href="tessile/">Tessile</a></li><li><a href="gioielli/">Gioielli</a></li><li><a href="piante/">Piante</a></li><li><a href="cucina/">Cucina</a></li><li><a href="degustazioni/">Degustazioni</a></li><li><a href="musica-e-teatro/">Musica e teatro</a></li><li><a href="movimento/">Movimento</a></li><li><a href="giochi/">Giochi</a></li><li><a href="per-famiglie/">Per famiglie</a></li><li><a href="altro/">Altro</a></li></ul></div>
-      <div><h3>Per organizzatore</h3><ul><li><a href="organizzatori/">Laboratori, atelier e artigiani</a></li></ul></div>
+      <div><h3>Per organizzatore</h3><ul><li><a href="organizzatori/">Laboratori, atelier e maker</a></li></ul></div>
     </nav>
     <div class="sf-bottom">© 2026 The Crafty Club · Torino, tutti i workshop in un posto solo.</div>
   </footer>
@@ -1164,7 +1164,7 @@ function openChiSiamo(fromMenu){
 <h4>Perché lo facciamo</h4>
 <ul>
 <li>Per chi vuole imparare qualcosa di nuovo, conoscere persone o regalarsi un pomeriggio diverso.</li>
-<li>Per i piccoli artigiani, i laboratori e le associazioni del territorio, che fanno cose bellissime ma non sempre riescono a farsi trovare.</li>
+<li>Per i piccoli creativi, i laboratori e le associazioni del territorio, che fanno cose bellissime ma non sempre riescono a farsi trovare.</li>
 <li>Perché crediamo che una città piena di cose da imparare e da provare sia una città più viva.</li>
 </ul>`;
   if(fromMenu) pendingBack=openMenu;
@@ -1536,7 +1536,7 @@ function openMenu(){
       item("cal","Calendario",()=>{ closeSheet(true); viewAll=true; openCalendar(); }),
       item("map","Mappa",()=>{ closeSheet(true); viewAll=true; openMap(); },{sub:"Dove sono i workshop"}),
       item("cal","Mercatini creativi",()=>{ track("menu/mercatini"); location.href="mercatini/"; },{sub:"Maker, designer e illustratori"}),
-      item("about","Cerca per organizzatore",()=>{ track("menu/organizzatori"); location.href="organizzatori/"; },{sub:"Laboratori, atelier e artigiani"}),
+      item("about","Cerca per organizzatore",()=>{ track("menu/organizzatori"); location.href="organizzatori/"; },{sub:"Laboratori, atelier e maker"}),
       el("div",{class:"menu-sep"}),
       item("about","Chi siamo",()=>openChiSiamo(true)),
       item("write","Scrivici",()=>openScrivici(true)),
