@@ -487,7 +487,7 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
     <button class="pill" data-quick="weekends" aria-pressed="false" type="button">Weekends only</button>
   </div>
 
-  <a class="merc-ban" id="mercBan" href="en/mercatini/" data-fino="2027-01-08" data-goatcounter-click="banner/mercatini" hidden><span class="mb-t">Artisan markets</span><span class="mb-s"><!--merc-n-->65<!--/merc-n--> markets with artisans, makers and designers</span><span class="mb-a" aria-hidden="true">→</span></a>
+  <a class="merc-ban" id="mercBan" href="en/mercatini/" data-fino="2027-01-08" data-goatcounter-click="banner/mercatini" hidden><span class="mb-t">Creative markets</span><span class="mb-s"><!--merc-n-->65<!--/merc-n--> markets with makers, designers and illustrators</span><span class="mb-a" aria-hidden="true">→</span></a>
   <script>(function(){var b=document.getElementById("mercBan");if(b&&new Date()<=new Date(b.dataset.fino+"T23:59:59"))b.hidden=false;})();</script>
   <div class="listhead">
     <h2 id="listTitle">What’s on in Turin</h2>
@@ -1136,15 +1136,15 @@ const LEGAL = {
 <p>Names, brands, logos and images of events and organizers (including the profile pictures on the «Browse by organizer» pages) belong to their respective owners and are shown only to present the events, with a link to the source. If you are the organizer or the owner of an image and want to correct a listing or have it removed, write to <a href="mailto:${MAIL}">${MAIL}</a>: we will act as soon as possible.</p>
 <h4>Map</h4>
 <p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, licensed under the ODbL. The events’ positions are worked out from their addresses and may be imprecise (dashed dots are approximate): for the exact place, the event listing prevails.</p>
-<h4>Artisan markets</h4>
-<p>On the «Artisan markets» page (<a href="en/mercatini/">craftyclub.it/en/mercatini/</a>) we list markets with artisans and makers, organised by others. Dates, times and places come from the organisers’ public pages and event websites: always check with them before you go. Each entry links to the organiser’s page; we don’t sell anything and we don’t collect any data from visitors to the page beyond the anonymous statistics described in «Privacy and cookies».</p>
+<h4>Creative markets</h4>
+<p>On the «Creative markets» page (<a href="en/mercatini/">craftyclub.it/en/mercatini/</a>) we list markets with makers, designers and illustrators, organised by others. Dates, times and places come from the organisers’ public pages and event websites: always check with them before you go. Each entry links to the organiser’s page; we don’t sell anything and we don’t collect any data from visitors to the page beyond the anonymous statistics described in «Privacy and cookies».</p>
 <h4>Use of the site</h4>
 <p>The site is free. The Crafty Club’s texts, selection of events, logo and design may not be copied or reused for commercial purposes without our permission. Sharing links to the listings is welcome.</p>
 <h4>Search engines and artificial intelligence</h4>
 <p>The site’s pages are public: search engines and AI assistants (such as Google, ChatGPT, Claude or Perplexity) may read, index and quote them. The rules for their crawlers are in the <a href="robots.txt">robots.txt</a> file, and a description of the site written for them is in <a href="llms.txt">llms.txt</a>.</p>
 <h4>Applicable law</h4>
 <p>These notes are governed by Italian law.</p>
-<p class="agg">Last updated: 1 December 2026 (artisan markets page added).</p>`}
+<p class="agg">Last updated: 3 December 2026 (the markets page is now called «Creative markets»).</p>`}
 };
 // aperta dal menu: freccia «‹ Menu» in alto e, chiudendo, si torna al menu
 function openLegal(k, fromMenu){
@@ -1534,7 +1534,7 @@ function openMenu(){
       item("saved","Your saved events",()=>{ closeSheet(true); state.tab="saved"; render(); scrollToList(); },{sub: nSaved ? (nSaved===1?"1 saved event":nSaved+" saved events") : "Tap the heart on a workshop to save it"}),
       item("cal","Calendar",()=>{ closeSheet(true); viewAll=true; openCalendar(); }),
       item("map","Map",()=>{ closeSheet(true); viewAll=true; openMap(); },{sub:"Where the workshops are"}),
-      item("cal","Artisan markets",()=>{ track("menu/mercatini"); location.href="en/mercatini/"; },{sub:"Markets with artisans and makers"}),
+      item("cal","Creative markets",()=>{ track("menu/mercatini"); location.href="en/mercatini/"; },{sub:"Makers, designers and illustrators"}),
       item("about","Browse by organizer",()=>{ track("menu/organizzatori"); location.href="en/organizzatori/"; },{sub:"Studios, ateliers and makers"}),
       el("div",{class:"menu-sep"}),
       item("about","About us",()=>openChiSiamo(true)),

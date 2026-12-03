@@ -489,7 +489,7 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
     <button class="pill" data-quick="weekends" aria-pressed="false" type="button">Solo nei weekend</button>
   </div>
 
-  <a class="merc-ban" id="mercBan" href="mercatini/" data-fino="2027-01-08" data-goatcounter-click="banner/mercatini" hidden><span class="mb-t">Mercatini artigianali</span><span class="mb-s"><!--merc-n-->65<!--/merc-n--> mercatini con artigiani, maker e designer</span><span class="mb-a" aria-hidden="true">→</span></a>
+  <a class="merc-ban" id="mercBan" href="mercatini/" data-fino="2027-01-08" data-goatcounter-click="banner/mercatini" hidden><span class="mb-t">Mercatini creativi</span><span class="mb-s"><!--merc-n-->65<!--/merc-n--> mercatini di maker, designer e illustratori</span><span class="mb-a" aria-hidden="true">→</span></a>
   <script>(function(){var b=document.getElementById("mercBan");if(b&&new Date()<=new Date(b.dataset.fino+"T23:59:59"))b.hidden=false;})();</script>
   <div class="listhead">
     <h2 id="listTitle">In programma a Torino</h2>
@@ -1138,8 +1138,8 @@ const LEGAL = {
 <p>Nomi, marchi, loghi e immagini degli eventi e degli organizzatori (comprese le foto profilo nelle pagine «Cerca per organizzatore») appartengono ai rispettivi titolari e sono mostrati solo per presentare gli eventi, con il rimando alla fonte. Se sei l’organizzatore o il titolare di un’immagine e vuoi correggere una scheda o farla togliere, scrivi a <a href="mailto:${MAIL}">${MAIL}</a>: interveniamo il prima possibile.</p>
 <h4>Mappa</h4>
 <p>I dati della mappa sono © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap e i suoi collaboratori</a>, con licenza ODbL. Le posizioni degli eventi sono calcolate dagli indirizzi e possono essere imprecise (i pallini tratteggiati sono indicativi): per il luogo esatto vale la scheda dell’evento.</p>
-<h4>Mercatini artigianali</h4>
-<p>Nella pagina «Mercatini artigianali» (<a href="mercatini/">craftyclub.it/mercatini/</a>) raccogliamo i mercatini con artigiani e maker, organizzati da altri. Date, orari e luoghi vengono dalle pagine pubbliche degli organizzatori e dei siti di eventi: prima di andare controlla sempre con loro. Ogni scheda porta alla pagina dell’organizzatore; non vendiamo nulla e non raccogliamo dati di chi visita la pagina oltre alle statistiche anonime descritte in «Privacy e cookie».</p>
+<h4>Mercatini creativi</h4>
+<p>Nella pagina «Mercatini creativi» (<a href="mercatini/">craftyclub.it/mercatini/</a>) raccogliamo i mercatini di maker, designer e illustratori, organizzati da altri. Date, orari e luoghi vengono dalle pagine pubbliche degli organizzatori e dei siti di eventi: prima di andare controlla sempre con loro. Ogni scheda porta alla pagina dell’organizzatore; non vendiamo nulla e non raccogliamo dati di chi visita la pagina oltre alle statistiche anonime descritte in «Privacy e cookie».</p>
 <h4>Uso del sito</h4>
 <p>Il sito è gratuito. Testi, selezione degli eventi, logo e grafica di The Crafty Club non possono essere copiati o riutilizzati per scopi commerciali senza il nostro permesso. Condividere i link alle schede è benvenuto.</p>
 <h4>Motori di ricerca e intelligenza artificiale</h4>
@@ -1148,7 +1148,7 @@ const LEGAL = {
 <p>Il sito ha anche una versione in inglese (<a href="en/">craftyclub.it/en/</a>), con tutte le pagine e le schede tradotte da noi. In caso di dubbio vale la versione italiana.</p>
 <h4>Legge applicabile</h4>
 <p>Queste note sono regolate dalla legge italiana.</p>
-<p class="agg">Ultimo aggiornamento: 1 dicembre 2026 (aggiunta la pagina dei mercatini artigianali).</p>`}
+<p class="agg">Ultimo aggiornamento: 3 dicembre 2026 (la pagina dei mercatini ora si chiama «Mercatini creativi»).</p>`}
 };
 // aperta dal menu: freccia «‹ Menu» in alto e, chiudendo, si torna al menu
 function openLegal(k, fromMenu){
@@ -1538,7 +1538,7 @@ function openMenu(){
       item("saved","I tuoi salvati",()=>{ closeSheet(true); state.tab="saved"; render(); scrollToList(); },{sub: nSaved ? (nSaved===1?"1 attività salvata":nSaved+" attività salvate") : "Tocca il cuore su un workshop per salvarlo"}),
       item("cal","Calendario",()=>{ closeSheet(true); viewAll=true; openCalendar(); }),
       item("map","Mappa",()=>{ closeSheet(true); viewAll=true; openMap(); },{sub:"Dove sono i workshop"}),
-      item("cal","Mercatini artigianali",()=>{ track("menu/mercatini"); location.href="mercatini/"; },{sub:"Mercatini con artigiani e maker"}),
+      item("cal","Mercatini creativi",()=>{ track("menu/mercatini"); location.href="mercatini/"; },{sub:"Maker, designer e illustratori"}),
       item("about","Cerca per organizzatore",()=>{ track("menu/organizzatori"); location.href="organizzatori/"; },{sub:"Laboratori, atelier e artigiani"}),
       el("div",{class:"menu-sep"}),
       item("about","Chi siamo",()=>openChiSiamo(true)),
