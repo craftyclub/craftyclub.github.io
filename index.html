@@ -206,6 +206,7 @@ header.top.shrunk .icon-btn{width:32px;height:32px}
 .cards{grid-auto-rows:1fr}
 .body h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .body .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#listTitle .tlink{color:inherit;text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:4px}
 .catlink{display:inline-block;margin:-2px 0 12px;font-weight:700;font-size:14px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:2px;text-underline-offset:3px}
 .card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .15s;display:flex;background:var(--surface);border-radius:20px;overflow:hidden;border:0;cursor:pointer;text-align:left;padding:0;width:100%}
 .ticket{flex:none;width:116px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#2A1440;position:relative;padding:12px 0}
@@ -492,7 +493,7 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
     <button class="pill" data-quick="weekends" aria-pressed="false" type="button">Solo nei weekend</button>
   </div>
 
-  <a class="merc-ban" id="mercBan" href="mercatini/" data-fino="2027-02-21" data-goatcounter-click="banner/mercatini" hidden><span class="mb-t">Mercatini creativi</span><span class="mb-s"><!--merc-n-->30<!--/merc-n--> mercatini di maker, designer e illustratori</span><span class="mb-a" aria-hidden="true">→</span></a>
+  <a class="merc-ban" id="mercBan" href="mercatini/" data-fino="2027-02-21" data-goatcounter-click="banner/mercatini" hidden><span class="mb-t">Mercatini creativi</span><span class="mb-s"><!--merc-n-->30<!--/merc-n--> mercatini di creativi, designer e illustratori</span><span class="mb-a" aria-hidden="true">→</span></a>
   <script>(function(){var b=document.getElementById("mercBan");if(b&&new Date()<=new Date(b.dataset.fino+"T23:59:59"))b.hidden=false;})();</script>
   <div class="listhead">
     <h2 id="listTitle">In programma a Torino</h2>
@@ -525,7 +526,7 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
     <nav class="seo-links" aria-label="Workshop per zona e categoria">
       <div><h3>Per zona</h3><ul><li><a href="torino/">Torino</a></li><li><a href="provincia-di-torino/">Provincia di Torino</a></li><li><a href="cuneo/">Cuneo</a></li><li><a href="provincia-di-cuneo/">Provincia di Cuneo</a></li></ul></div>
       <div><h3>Per categoria</h3><ul><li><a href="ceramica/">Ceramica</a></li><li><a href="pittura/">Pittura</a></li><li><a href="stampa/">Carta e stampa</a></li><li><a href="esoterico/">Esoterico</a></li><li><a href="piante/">Piante</a></li><li><a href="gioielli/">Gioielli</a></li><li><a href="tessile/">Tessile</a></li><li><a href="cucina/">Cucina</a></li><li><a href="degustazioni/">Degustazioni</a></li><li><a href="musica-e-teatro/">Musica e teatro</a></li><li><a href="movimento/">Movimento</a></li><li><a href="scrittura/">Scrittura</a></li><li><a href="fotografia/">Fotografia</a></li><li><a href="per-famiglie/">Per famiglie</a></li><li><a href="altro/">Altro</a></li></ul></div>
-      <div><h3>Per organizzatore</h3><ul><li><a href="organizzatori/">Laboratori, atelier e maker</a></li></ul></div>
+      <div><h3>Per organizzatore</h3><ul><li><a href="organizzatori/">Laboratori, atelier e creativi</a></li></ul></div>
     </nav>
     <div class="sf-bottom">© 2026 The Crafty Club · Torino, tutti i workshop in un posto solo.</div>
   </footer>
@@ -724,11 +725,17 @@ const ICONS = {
     ['<rect x="372" y="186" width="52" height="30" rx="10" fill="%c"/>',"#FFD23F","#F5BE1C"]
   ],
   esoterico:[
-    ['<rect x="128" y="52" width="256" height="408" rx="34" transform="rotate(-8 256 256)" fill="%c"/>',"#8E52B5","#7A3E9D"],
-    ['<rect x="156" y="84" width="200" height="344" rx="20" transform="rotate(-8 256 256)" fill="%c"/>',"#F6EEFC","#E2D3EE"],
-    ['<path d="M256 150l20 44 48 6-36 33 10 47-42-24-42 24 10-47-36-33 48-6z" transform="rotate(-8 256 256)" fill="%c"/>',"#FFC83D","#E0A800"],
-    ['<circle cx="262" cy="352" r="30" fill="%c"/>',"#FFC83D","#E0A800"],
-    ['<circle cx="276" cy="342" r="26" fill="%c"/>',"#F6EEFC","#E2D3EE"]
+    ['<rect x="138" y="38" width="236" height="436" rx="26" transform="rotate(-6 256 256)" fill="%c"/>',"#7A3E9D","#6A3489"],
+    ['<rect x="150" y="50" width="212" height="412" rx="16" transform="rotate(-6 256 256)" fill="%c"/>',"#FBF6FF","#E6DAF0"],
+    ['<rect x="164" y="84" width="32" height="352" rx="5" transform="rotate(-6 256 256)" fill="%c"/>',"#2A1440","#2A1440"],
+    ['<rect x="316" y="84" width="32" height="352" rx="5" transform="rotate(-6 256 256)" fill="%c"/>',"#D9C8EE","#B9A2D6"],
+    ['<path d="M256 136c-30 0-44 24-44 54v58h88v-58c0-30-14-54-44-54z" transform="rotate(-6 256 256)" fill="%c"/>',"#3A2152","#3A2152"],
+    ['<path d="M256 200c-28 0-42 18-48 52l-20 170h136l-20-170c-6-34-20-52-48-52z" transform="rotate(-6 256 256)" fill="%c"/>',"#4E95D6","#4A8FC9"],
+    ['<path d="M248 236h16v26h22v16h-22v54h-16v-54h-22v-16h22z" transform="rotate(-6 256 256)" fill="%c"/>',"#FFFFFF","#F4F9FE"],
+    ['<circle cx="256" cy="178" r="24" transform="rotate(-6 256 256)" fill="%c"/>',"#F4CFA8","#E8BC92"],
+    ['<path d="M224 128c8 18 56 18 64 0-6 30-58 30-64 0z" transform="rotate(-6 256 256)" fill="%c"/>',"#F5B400","#E0A800"],
+    ['<circle cx="256" cy="126" r="13" transform="rotate(-6 256 256)" fill="%c"/>',"#FFFFFF","#F1EAF7"],
+    ['<path d="M206 408c24 26 76 26 100 0-14 34-86 34-100 0z" transform="rotate(-6 256 256)" fill="%c"/>',"#F5B400","#E0A800"]
   ],
   giochi:[
     ['<rect x="76" y="76" width="360" height="360" rx="76" fill="%c"/>',"#4DA3FF","#2F80C9"],
@@ -960,11 +967,14 @@ function render(){
   renderHeader(); renderCats();
   const box=document.getElementById("cards"); box.innerHTML="";
   const title=document.getElementById("listTitle"), count=document.getElementById("listCount");
-  const where=placesWhere();
+  const where=placesWhere()||"in Piemonte";
+  const catHref=id=>(document.documentElement.lang==="en"?"en/":"")+({fiori:"piante",musica:"musica-e-teatro",famiglia:"per-famiglie"}[id]||id)+"/";
   title.textContent = state.tab==="saved" ? "I tuoi salvati" : ((state.cats.length===1 ? catOf(state.cats[0]).label : state.cats.length ? state.cats.map(id=>catOf(id).label).join(", ") : state.tipo ? ({corso:"Corsi",workshop:"Workshop",attivita:"Altre attività"}[state.tipo]) : "In programma")+" "+where).trim();
+  // più categorie scelte: ogni nome nel titolo porta alla sua pagina di categoria
+  if(state.tab!=="saved" && state.cats.length>1){ title.textContent=""; state.cats.forEach((id,i)=>{ if(i) title.append(", "); title.append(el("a",{class:"tlink",href:catHref(id)},catOf(id).label)); }); title.append(" "+where); }
   // con una sola categoria scelta: link alla sua pagina (laboratori, guida), così dalla home si arriva alle pagine di categoria
   { const cl=document.getElementById("catLink"), one=state.tab!=="saved"&&state.cats.length===1?state.cats[0]:null, en=document.documentElement.lang==="en";
-    cl.hidden=!one; if(one){ cl.href=(en?"en/":"")+({fiori:"piante",musica:"musica-e-teatro",famiglia:"per-famiglie"}[one]||one)+"/"; cl.textContent=(en?"All about ":"Tutto su ")+catOf(one).label.toLowerCase()+(en?": studios, guide and listings →":": laboratori, guida e attività →"); } }
+    cl.hidden=!one; if(one){ cl.href=catHref(one); cl.textContent=(en?"All about ":"Tutto su ")+catOf(one).label.toLowerCase()+(en?": studios, guide and listings →":": laboratori, guida e attività →"); } }
   const active = (state.maxPrice?1:0)+(state.when!=="all"?1:0)+(state.weekends?1:0)+(state.noBig?1:0);
   const fc=document.getElementById("fcount"); fc.hidden=!active; fc.textContent=active;
   document.getElementById("resetAll").hidden = !(active || state.cats.length || state.q || state.tipo || state.noKids || !samePlaces(state.places,DEFAULT_PLACES));
@@ -1162,7 +1172,7 @@ const LEGAL = {
 <h4>Mappa</h4>
 <p>I dati della mappa sono © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap e i suoi collaboratori</a>, con licenza ODbL. Le posizioni degli eventi sono calcolate dagli indirizzi e possono essere imprecise (i pallini tratteggiati sono indicativi): per il luogo esatto vale la scheda dell’evento.</p>
 <h4>Mercatini creativi</h4>
-<p>Nella pagina «Mercatini creativi» (<a href="mercatini/">craftyclub.it/mercatini/</a>) raccogliamo i mercatini di maker, designer e illustratori, organizzati da altri. Date, orari e luoghi vengono dalle pagine pubbliche degli organizzatori e dei siti di eventi: prima di andare controlla sempre con loro. Ogni scheda porta alla pagina dell’organizzatore; non vendiamo nulla e non raccogliamo dati di chi visita la pagina oltre alle statistiche anonime descritte in «Privacy e cookie».</p>
+<p>Nella pagina «Mercatini creativi» (<a href="mercatini/">craftyclub.it/mercatini/</a>) raccogliamo i mercatini di creativi, designer e illustratori, organizzati da altri. Date, orari e luoghi vengono dalle pagine pubbliche degli organizzatori e dei siti di eventi: prima di andare controlla sempre con loro. Ogni scheda porta alla pagina dell’organizzatore; non vendiamo nulla e non raccogliamo dati di chi visita la pagina oltre alle statistiche anonime descritte in «Privacy e cookie».</p>
 <h4>Uso del sito</h4>
 <p>Il sito è gratuito. Testi, selezione degli eventi, logo e grafica di The Crafty Club non possono essere copiati o riutilizzati per scopi commerciali senza il nostro permesso. Condividere i link alle schede è benvenuto.</p>
 <h4>Motori di ricerca e intelligenza artificiale</h4>
@@ -1368,7 +1378,7 @@ function openCalendar(month){
   grid.addEventListener("touchend",e=>{ if(x0==null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx)>50) shift(dx<0?1:-1); });
   const arrow = (dir,lbl,dis) => el("button",{type:"button","aria-label":lbl,disabled:dis,onclick:()=>shift(dir)},
     el("span",{"aria-hidden":"true",style:"font-size:18px;line-height:1"}, dir<0?"‹":"›"));
-  const where = placesWhere();
+  const where = placesWhere()||"in Piemonte";
   openSheet([
     el("div",{class:"cal-head"},
       el("h3",{id:"sheetTitle"}, `${MONTHS_LONG[m.getMonth()][0].toUpperCase()+MONTHS_LONG[m.getMonth()].slice(1)} ${m.getFullYear()}`),
@@ -1564,8 +1574,8 @@ function openMenu(){
       item("saved","I tuoi salvati",()=>{ closeSheet(true); state.tab="saved"; render(); scrollToList(); },{sub: nSaved ? (nSaved===1?"1 attività salvata":nSaved+" attività salvate") : "Tocca il cuore su un workshop per salvarlo"}),
       item("cal","Calendario",()=>{ closeSheet(true); viewAll=true; openCalendar(); }),
       item("map","Mappa",()=>{ closeSheet(true); viewAll=true; openMap(); },{sub:"Dove sono i workshop"}),
-      item("cal","Mercatini creativi",()=>{ track("menu/mercatini"); location.href="mercatini/"; },{sub:"Maker, designer e illustratori"}),
-      item("about","Cerca per organizzatore",()=>{ track("menu/organizzatori"); location.href="organizzatori/"; },{sub:"Laboratori, atelier e maker"}),
+      item("cal","Mercatini creativi",()=>{ track("menu/mercatini"); location.href="mercatini/"; },{sub:"Creativi, designer e illustratori"}),
+      item("about","Cerca per organizzatore",()=>{ track("menu/organizzatori"); location.href="organizzatori/"; },{sub:"Laboratori, atelier e creativi"}),
       el("div",{class:"menu-sep"}),
       item("about","Chi siamo",()=>openChiSiamo(true)),
       item("write","Scrivici",()=>openScrivici(true)),
