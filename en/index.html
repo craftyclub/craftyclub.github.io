@@ -929,7 +929,7 @@ function card(w){
   const when=[w.ora_inizio, zonaLabel(w)].filter(Boolean).join(" · ");
   // link vero alla pagina dell'evento (Google lo segue, si può aprire in una nuova scheda); il tocco normale apre il pannello
   const box = el("a",{class:"card",href:(document.documentElement.lang==="en"?"en/":"")+"eventi/"+w.id+"/",style:`--cb:${c.b}`,onclick:e=>{ if(e.ctrlKey||e.metaKey||e.shiftKey||e.button) return; e.preventDefault(); openDetail(w); },onpointerdown:()=>preloadBig(w),onmouseenter:()=>preloadBig(w),onkeydown:e=>{if(e.key===" "){e.preventDefault();openDetail(w);}}},
-    el("div",{class:"ticket"+(foto?" photo":""),style:foto?"":`--cc:${c.c}`}, foto?el("img",{class:"tkimg",src:foto,alt:"",loading:"lazy",decoding:"async"}):null,
+    el("div",{class:"ticket"+(foto?" photo":""),style:foto?"":`--cc:${c.c}`}, foto?el("img",{class:"tkimg",src:foto,alt:w.titolo||"",loading:"lazy",decoding:"async"}):null,
       d ? (([lab,x])=>[el("span",{class:"wd"},lab), el("span",{class:"d"},String(x.getDate())), el("span",{class:"m"},MONTHS[x.getMonth()])])(ticketDate(w,d)) : noDate(w)),
     el("div",{class:"body"},
       el("h3",{}, el("span",{class:"bar-t",title:c.label,"aria-hidden":"true"}), w.titolo||"Workshop"),
@@ -1266,6 +1266,10 @@ function openFromHash(){
   if(lk==="chi-siamo"){ location.replace((document.documentElement.lang==="en"?"en/":"")+"chi-siamo/"); return; }
   if(lk==="scrivici"){ openScrivici(false); return; }
   if(lk==="contatti"){ openContatti(false); return; }
+  // voci del menu delle altre pagine (categorie, organizzatori, eventi…): stesso menu della home
+  if(lk==="salvati"){ history.replaceState(null,"",location.pathname+location.search); state.tab="saved"; render(); setTimeout(scrollToList,80); return; }
+  if(lk==="community"){ history.replaceState(null,"",location.pathname+location.search); openCommunity(false); return; }
+  if(lk==="app"){ history.replaceState(null,"",location.pathname+location.search); startInstall(false); return; }
   if(lk==="mappa"){ history.replaceState(null,"",location.pathname+location.search); viewAll=true; openMap(); return; }
   if(lk==="calendario"){ history.replaceState(null,"",location.pathname+location.search); viewAll=true; openCalendar(); return; }
   const m=location.hash.match(/^#evento=([^&]+)(?:&torna=([a-z0-9\-\/]+))?$/); if(!m) return;
