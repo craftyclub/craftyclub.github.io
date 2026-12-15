@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pagina non trovata · The Crafty Club</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon.png?v=2">
+<meta name="theme-color" content="#F6F1FF">
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:400 800;font-stretch:75% 100%;font-display:swap;src:url(/fonts/bricolage-latin.woff2) format("woff2")}
+:root{--bg:#F6F1FF;--surface:#FFFFFF;--ink:#2A1440;--ink-soft:#6B5A80;--line:#E4DAF5;--pink:#FF5FA2;--sun:#FFCF3D}
+@media (prefers-color-scheme:dark){:root{--bg:#1A0F27;--surface:#26173A;--ink:#F7EEFF;--ink-soft:#B8A6CF;--line:#3B2754}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:24px 20px 48px}
+.logo img{height:52px;width:auto}
+h1{font-size:clamp(30px,8vw,48px);line-height:1;margin:36px 0 14px;font-weight:800;font-stretch:80%;letter-spacing:-.03em}
+p{color:var(--ink-soft);font-size:17px;margin:0 0 22px}
+.go{display:inline-block;padding:12px 20px;border:2px solid var(--ink);border-radius:14px;background:var(--sun);color:#2A1440;font-weight:800;text-decoration:none;box-shadow:4px 4px 0 var(--ink)}
+h2{font-size:18px;margin:34px 0 10px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{padding:7px 13px;border:2px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="logo" href="/"><picture><source srcset="/img/logo-dark.png?v=2" media="(prefers-color-scheme: dark)"><img src="/img/logo.png?v=2" alt="The Crafty Club" width="540" height="180"></picture></a>
+<h1 id="t">Questa pagina non c’è</h1>
+<p id="p">Forse l’evento è già passato o l’indirizzo è cambiato. Tutti i workshop, i corsi e le attività in programma sono nella home.</p>
+<a class="go" id="g" href="/">Vedi tutte le attività</a>
+<h2 id="h">Per categoria</h2>
+<div class="links">
+<a href="/ceramica/">Ceramica</a><a href="/pittura/">Pittura</a><a href="/stampa/">Carta e stampa</a><a href="/esoterico/">Esoterico</a><a href="/piante/">Piante</a><a href="/gioielli/">Gioielli</a><a href="/tessile/">Tessile</a><a href="/cucina/">Cucina</a><a href="/degustazioni/">Degustazioni</a><a href="/musica-e-teatro/">Musica e teatro</a><a href="/movimento/">Movimento</a><a href="/scrittura/">Scrittura</a><a href="/fotografia/">Fotografia</a><a href="/per-famiglie/">Per famiglie</a><a href="/altro/">Altro</a><a href="/mercatini/">Mercatini creativi</a><a href="/organizzatori/">Cerca per organizzatore</a>
+</div>
+</div>
+<script>
+// pagine inglesi (/en/…): testi in inglese e link alla versione inglese
+if(/^\/en\//.test(location.pathname)){document.documentElement.lang="en";document.title="Page not found · The Crafty Club";
+document.getElementById("t").textContent="This page doesn’t exist";
+document.getElementById("p").textContent="The event may be over or the address may have changed. All the upcoming workshops, courses and activities are on the home page.";
+var g=document.getElementById("g");g.textContent="See all activities";g.href="/en/";document.getElementById("h").textContent="By category";
+var T={"Ceramica":"Ceramics","Pittura":"Painting","Carta e stampa":"Paper and printing","Esoterico":"Esoteric","Piante":"Plants","Gioielli":"Jewellery","Tessile":"Textiles","Cucina":"Cooking","Degustazioni":"Tastings","Musica e teatro":"Music and theatre","Movimento":"Dance and movement","Scrittura":"Writing","Fotografia":"Photography","Per famiglie":"For families","Altro":"Other","Mercatini creativi":"Creative markets","Cerca per organizzatore":"Browse by organizer"};
+document.querySelectorAll(".links a").forEach(function(a){a.href="/en"+a.getAttribute("href");a.textContent=T[a.textContent]||a.textContent;});}
+</script>
+</body>
+</html>
