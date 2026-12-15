@@ -1483,9 +1483,9 @@ document.querySelectorAll("[data-when]").forEach(b=>b.addEventListener("click",(
   const open=()=>{ hr=menu.parentElement.getBoundingClientRect(), br=btn.getBoundingClientRect(); menu.style.left=(br.left-hr.left)+"px"; menu.style.top=(br.bottom-hr.top+10)+"px"; menu.hidden=false; btn.setAttribute("aria-expanded","true"); (opts.find(o=>o.getAttribute("aria-selected")==="true")||opts[0]).focus(); };
   btn.addEventListener("click",e=>{ e.stopPropagation(); menu.hidden ? open() : close(); });
   opts.forEach(o=>o.addEventListener("click",e=>{ e.stopPropagation(); const a=o.dataset.area; close(true); if(samePlaces(state.places,AREA_PLACES[a])) return; state.places=[...AREA_PLACES[a]]; state.tab="explore"; persistPlaces(); track("area/"+a); render();
-    // nelle pagine di zona (cuneo/…) l'indirizzo segue la zona scelta: si condivide quello che si vede
-    if(ZONE){ const en=document.documentElement.lang==="en", home=en?"en/":"./"; const f={}; FKEYS.forEach(k=>f[k]=state[k]);
-      try{ history.replaceState(null,"", a==="to" ? home : home+"#filtri="+encodeURIComponent(JSON.stringify(f))); }catch(_){} } }));
+    // l'indirizzo segue la zona scelta: Cuneo → /cuneo/, Torino e Piemonte → la home (che parte da Torino e provincia)
+    if(!EMBED){ const en=document.documentElement.lang==="en", url=(en?"en/":"./")+(a==="cn"?"cuneo/":"");
+      try{ history.replaceState(null,"",url); }catch(_){} } }));
   menu.addEventListener("keydown",e=>{ const i=opts.indexOf(document.activeElement);
     if(e.key==="ArrowDown"){ e.preventDefault(); opts[(i+1)%opts.length].focus(); }
     else if(e.key==="ArrowUp"){ e.preventDefault(); opts[(i-1+opts.length)%opts.length].focus(); }
