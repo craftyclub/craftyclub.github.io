@@ -214,7 +214,7 @@ a.card{color:inherit;text-decoration:none}
 .cards{grid-auto-rows:1fr}
 .body h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .body .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#listTitle .tlink{color:inherit;text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:4px}
+#listTitle .tlink,#sheetTitle .tlink{color:inherit;text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:4px}
 .catlink[hidden]{display:none}
 .catlink{display:inline-block;margin:-2px 0 12px;font-weight:700;font-size:14px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:2px;text-underline-offset:3px}
 .card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .15s;display:flex;background:var(--surface);border-radius:20px;overflow:hidden;border:0;cursor:pointer;text-align:left;padding:0;width:100%}
@@ -1218,7 +1218,7 @@ function openChiSiamo(fromMenu){
 <li>Perché crediamo che una città piena di cose da imparare e da provare sia una città più viva.</li>
 </ul>`;
   if(fromMenu) pendingBack=openMenu;
-  openSheet([fromMenu ? el("button",{class:"back",type:"button",onclick:()=>closeSheet()},"‹ Menu") : null, el("h3",{id:"sheetTitle"},"Chi siamo"), box,
+  openSheet([fromMenu ? el("button",{class:"back",type:"button",onclick:()=>closeSheet()},"‹ Menu") : null, el("h3",{id:"sheetTitle"},el("a",{class:"tlink",href:(document.documentElement.lang==="en"?"en/":"")+"chi-siamo/"},"Chi siamo"," →")), box,
     el("p",{class:"meta",style:"margin:4px 0 8px"},"Organizzi workshop o vuoi segnalarci qualcosa?"),
     el("button",{class:"btn",type:"button",style:"width:100%",onclick:()=>{ closeSheet(true); openScrivici(false); }},"Scrivici")]);
 }
@@ -1609,7 +1609,7 @@ function openMenu(){
       item("gift","Idee e occasioni",()=>{ track("menu/idee"); location.href="idee/"; },{sub:"Regali, Natale, uncinetto, cucito"}),
       item("about","Cerca per organizzatore",()=>{ track("menu/organizzatori"); location.href="organizzatori/"; },{sub:"Laboratori, atelier e creativi"}),
       el("div",{class:"menu-sep"}),
-      item("about","Chi siamo",()=>{ track("menu/chi-siamo"); location.href=(document.documentElement.lang==="en"?"en/":"")+"chi-siamo/"; }),
+      item("about","Chi siamo",()=>{ track("menu/chi-siamo"); openChiSiamo(true); }),
       item("write","Scrivici",()=>openScrivici(true)),
       item("mail","Contatti",()=>openContatti(true)),
       item("tg","Community",()=>openCommunity(true),{sub:"Canale e gruppo Telegram"}),
@@ -9535,6 +9535,44 @@ const WORKSHOPS = [
   "id": "solocosebelle-origami-rabbia-2026-12-19"
  },
  {
+  "categoria": "famiglia",
+  "comune": "Collegno",
+  "data": "2027-01-04",
+  "descrizione": "Si decora la calza da appendere per l’arrivo della Befana. Due ore di laboratorio e un’ora di gioco tra gonfiabili e piscina di palline, per bambini dai 5 anni. Fa parte delle mattine creative di Soqquadro durante le vacanze (23, 28, 29, 30 dicembre e 4 gennaio). Si parte con almeno 10 iscritti; iscrizioni in DM o a soqquadro.arte@gmail.com.",
+  "fonte": "Instagram @soqquadro_arte",
+  "foto": "img/eventi/soqquadro-arte-2026-12-10-1.jpg",
+  "indirizzo": "Mela Spasso, Via Generale Perotti 6/A",
+  "link": "https://www.instagram.com/p/Dgw98QACsPL/",
+  "nuovo": "2026-12-11",
+  "ora_fine": "12:30",
+  "ora_inizio": "09:30",
+  "organizzatore": "Soqquadro",
+  "prezzo": 15,
+  "tipo": "workshop",
+  "titolo": "Mattine creative: calza della Befana",
+  "zona": "Provincia di Torino",
+  "id": "soqquadro-calza-befana-2027-01-04"
+ },
+ {
+  "categoria": "famiglia",
+  "comune": "Collegno",
+  "data": "2026-12-30",
+  "descrizione": "Si decorano cerchietti da indossare per la festa di Capodanno. Due ore di laboratorio e un’ora di gioco tra gonfiabili e piscina di palline, per bambini dai 5 anni. Fa parte delle mattine creative di Soqquadro durante le vacanze (23, 28, 29, 30 dicembre e 4 gennaio). Si parte con almeno 10 iscritti; iscrizioni in DM o a soqquadro.arte@gmail.com.",
+  "fonte": "Instagram @soqquadro_arte",
+  "foto": "img/eventi/soqquadro-arte-2026-12-10-1.jpg",
+  "indirizzo": "Mela Spasso, Via Generale Perotti 6/A",
+  "link": "https://www.instagram.com/p/Dgw98QACsPL/",
+  "nuovo": "2026-12-11",
+  "ora_fine": "12:30",
+  "ora_inizio": "09:30",
+  "organizzatore": "Soqquadro",
+  "prezzo": 15,
+  "tipo": "workshop",
+  "titolo": "Mattine creative: cerchietti di Capodanno",
+  "zona": "Provincia di Torino",
+  "id": "soqquadro-cerchietti-capodanno-2026-12-30"
+ },
+ {
   "altre_categorie": [
    "famiglia"
   ],
@@ -9577,8 +9615,7 @@ const WORKSHOPS = [
   "categoria": "famiglia",
   "comune": "Collegno",
   "data": "2026-12-23",
-  "data_fine": "2027-01-04",
-  "descrizione": "Cinque mattine creative durante le vacanze, ciascuna con un tema: regali per il Secret Santa (23 dicembre), ritratto collage (28), squishy (29), cerchietti di Capodanno (30) e calza della Befana (4 gennaio). Due ore di laboratorio e un’ora di gioco tra gonfiabili e piscina di palline, per bambini dai 5 anni. Si parte con almeno 10 iscritti; iscrizioni in DM o a soqquadro.arte@gmail.com.",
+  "descrizione": "Si preparano piccoli regali da scambiare con il Secret Santa. Due ore di laboratorio e un’ora di gioco tra gonfiabili e piscina di palline, per bambini dai 5 anni. Fa parte delle mattine creative di Soqquadro durante le vacanze (23, 28, 29, 30 dicembre e 4 gennaio). Si parte con almeno 10 iscritti; iscrizioni in DM o a soqquadro.arte@gmail.com.",
   "fonte": "Instagram @soqquadro_arte",
   "foto": "img/eventi/soqquadro-arte-2026-12-10-1.jpg",
   "indirizzo": "Mela Spasso, Via Generale Perotti 6/A",
@@ -9586,13 +9623,53 @@ const WORKSHOPS = [
   "nuovo": "2026-12-11",
   "ora_fine": "12:30",
   "ora_inizio": "09:30",
-  "organizzatore": "Soqquadro con Mela Spasso",
+  "organizzatore": "Soqquadro",
   "prezzo": 15,
-  "prezzo_per": "a laboratorio",
   "tipo": "workshop",
-  "titolo": "Laboratori invernali: mattine creative",
+  "titolo": "Mattine creative: regali per il Secret Santa",
   "zona": "Provincia di Torino",
   "id": "soqquadro-laboratori-invernali-2026-12-23"
+ },
+ {
+  "altre_categorie": [
+   "stampa"
+  ],
+  "categoria": "famiglia",
+  "comune": "Collegno",
+  "data": "2026-12-28",
+  "descrizione": "Si crea un ritratto in collage con carte e ritagli. Due ore di laboratorio e un’ora di gioco tra gonfiabili e piscina di palline, per bambini dai 5 anni. Fa parte delle mattine creative di Soqquadro durante le vacanze (23, 28, 29, 30 dicembre e 4 gennaio). Si parte con almeno 10 iscritti; iscrizioni in DM o a soqquadro.arte@gmail.com.",
+  "fonte": "Instagram @soqquadro_arte",
+  "foto": "img/eventi/soqquadro-arte-2026-12-10-1.jpg",
+  "indirizzo": "Mela Spasso, Via Generale Perotti 6/A",
+  "link": "https://www.instagram.com/p/Dgw98QACsPL/",
+  "nuovo": "2026-12-11",
+  "ora_fine": "12:30",
+  "ora_inizio": "09:30",
+  "organizzatore": "Soqquadro",
+  "prezzo": 15,
+  "tipo": "workshop",
+  "titolo": "Mattine creative: ritratto in collage",
+  "zona": "Provincia di Torino",
+  "id": "soqquadro-ritratto-collage-2026-12-28"
+ },
+ {
+  "categoria": "famiglia",
+  "comune": "Collegno",
+  "data": "2026-12-29",
+  "descrizione": "Si costruiscono squishy morbidi da schiacciare e portare a casa. Due ore di laboratorio e un’ora di gioco tra gonfiabili e piscina di palline, per bambini dai 5 anni. Fa parte delle mattine creative di Soqquadro durante le vacanze (23, 28, 29, 30 dicembre e 4 gennaio). Si parte con almeno 10 iscritti; iscrizioni in DM o a soqquadro.arte@gmail.com.",
+  "fonte": "Instagram @soqquadro_arte",
+  "foto": "img/eventi/soqquadro-arte-2026-12-10-1.jpg",
+  "indirizzo": "Mela Spasso, Via Generale Perotti 6/A",
+  "link": "https://www.instagram.com/p/Dgw98QACsPL/",
+  "nuovo": "2026-12-11",
+  "ora_fine": "12:30",
+  "ora_inizio": "09:30",
+  "organizzatore": "Soqquadro",
+  "prezzo": 15,
+  "tipo": "workshop",
+  "titolo": "Mattine creative: squishy fai da te",
+  "zona": "Provincia di Torino",
+  "id": "soqquadro-squishy-2026-12-29"
  },
  {
   "categoria": "tessile",
