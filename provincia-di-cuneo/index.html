@@ -247,7 +247,9 @@ a.card{color:inherit;text-decoration:none}
 
 /* organizer band */
 .merc-ban{display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px;margin:4px 0 16px;padding:12px 16px;border:2px solid #2A1440;border-radius:18px;background:var(--sun);color:#2A1440;text-decoration:none;box-shadow:3px 3px 0 #2A1440}
-.merc-ban[hidden]{display:none}.merc-ban.nat-ban{background:#FFC9DA}
+.merc-ban[hidden]{display:none}
+.bans{display:flex;gap:10px;margin:4px 0 16px}.bans .merc-ban{flex:1 1 0;min-width:0;margin:0}
+@media (max-width:600px){.bans .merc-ban{padding:10px 12px;flex-wrap:nowrap}.bans .merc-ban .mb-s{display:none}.bans .merc-ban .mb-t{font-size:15px;line-height:1.2}.bans .merc-ban .mb-a{font-size:18px}}.merc-ban.nat-ban{background:#FFC9DA}
 .active-f{margin:-2px 0 10px;font-size:13.5px;line-height:1.35;color:var(--ink-soft);font-weight:600}.merc-ban .mb-t{font-weight:800;font-size:17px}.merc-ban .mb-s{font-size:14px;flex:1 1 200px}.merc-ban .mb-a{font-weight:800;font-size:20px;margin-left:auto}
 .org{margin:34px 0 10px;background:var(--cobalt);color:#fff;border-radius:28px;padding:24px 22px;position:relative;overflow:hidden}
 .org h2{margin:0 0 6px;font-size:26px;font-stretch:80%;line-height:1.05;max-width:16ch}
@@ -426,7 +428,7 @@ footer a{color:inherit;font-weight:600}
   .pill{padding:6px 12px;font-size:13px}
   .listhead{margin:10px 0 8px}
   .listhead h2{font-size:19px}
-  .listhead small{font-size:13px}
+  .listhead small{font-size:13px}.listhead{gap:12px}.listhead small{white-space:nowrap;flex:none}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .card{border-radius:16px}
   .ticket{width:92px;padding:8px 0}
@@ -508,8 +510,10 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
     <button class="pill" data-quick="weekends" aria-pressed="false" type="button">Solo nei weekend</button>
   </div>
 
+  <div class="bans">
   <a class="merc-ban nat-ban" id="natBan" href="natale/" data-da="2026-11-01" data-fino="2026-12-24" data-goatcounter-click="banner/natale" hidden><span class="mb-t">Workshop di Natale</span><span class="mb-s"><!--nat-n-->55<!--/nat-n--> laboratori a tema: decorazioni, ghirlande, biscotti e regali</span><span class="mb-a" aria-hidden="true">→</span></a>
   <a class="merc-ban" id="mercBan" href="mercatini/" data-fino="2027-02-21" data-goatcounter-click="banner/mercatini" hidden><span class="mb-t">Mercatini creativi</span><span class="mb-s"><!--merc-n-->30<!--/merc-n--> mercatini di creativi, designer e illustratori</span><span class="mb-a" aria-hidden="true">→</span></a>
+  </div>
   <script>(function(){var b=document.getElementById("mercBan");if(b&&new Date()<=new Date(b.dataset.fino+"T23:59:59"))b.hidden=false;var n=document.getElementById("natBan"),t=new Date();if(n&&t>=new Date(n.dataset.da+"T00:00:00")&&t<=new Date(n.dataset.fino+"T23:59:59"))n.hidden=false;})();</script>
   <div class="listhead">
     <h2 id="listTitle">In programma a Torino</h2>
@@ -528,9 +532,9 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
     <div class="sf-top">
       <div class="sf-about">
         <picture><source srcset="img/logo-dark.png?v=2" media="(prefers-color-scheme: dark)"><img class="sf-logo" src="img/logo.png?v=2" alt="The Crafty Club" width="540" height="180" loading="lazy"></picture>
-        <h2>Workshop, corsi e attività a Torino e Cuneo</h2>
-        <p>The Crafty Club raccoglie in un unico posto i workshop, i corsi e le attività in programma in Piemonte. Trovi corsi di ceramica e tornio, cooking class, corsi di cucito, maglia e ricamo, pittura e acquerello, degustazioni di vino, danza, musica e tante attività per bambini e famiglie.</p>
-        <p>Per ogni evento trovi data, orario, luogo, prezzo, organizzatore e il link per iscriverti. Il sito è gratuito e sempre aggiornato.</p>
+        <h2>Workshop e corsi in provincia di Cuneo</h2>
+        <p>Qui ci sono le attività nelle Langhe e nel Roero, ad Alba, Bra, Mondovì, Saluzzo, Fossano, Savigliano e nelle valli: degustazioni in cantina, cooking class, laboratori creativi, escursioni ed eventi per famiglie.</p>
+        <p>Su ogni scheda c’è il comune, l’indirizzo e il link per iscriversi direttamente dall’organizzatore.</p>
         <p class="sf-note">Le informazioni sugli eventi vengono dagli organizzatori: prima di andare controlla sempre con loro. Nomi, marchi e immagini appartengono ai rispettivi titolari.</p>
       </div>
       <div class="sf-side">
