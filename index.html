@@ -334,6 +334,8 @@ footer a{color:inherit;font-weight:600}
 .menu-item .sub{display:block;font-size:12px;font-weight:500;color:var(--ink-soft);margin-top:2px}
 .menu-note{margin:2px 10px 6px 44px;font-size:13px;line-height:1.4;color:var(--ink-soft)}
 .menu-note[hidden]{display:none}
+.menu-sub{display:flex;flex-direction:column;margin:0 0 6px 44px}.menu-sub[hidden]{display:none}
+.menu-sub a{padding:8px 10px;border-radius:12px;color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}.menu-sub a:hover,.menu-sub a:focus-visible{background:var(--bg)}
 .menu-sep{height:1px;background:var(--line);margin:6px 4px}
 /* «Installa l'app» */
 .install{display:flex;align-items:center;gap:12px;max-width:440px;margin:16px auto 0;padding:10px 12px;border:2px solid var(--ink);border-radius:18px;background:var(--surface);text-align:left;box-shadow:3px 3px 0 var(--ink)}
@@ -1583,6 +1585,9 @@ function openMenu(){
   const item=(icon,label,onclick,extra)=>{ const b=el("button",{class:"menu-item",type:"button",onclick}); b.innerHTML=menuSvg(icon); b.append(el("span",{},label, extra && extra.sub ? el("span",{class:"sub"},extra.sub) : null)); if(extra && extra.presto) b.append(el("span",{class:"presto"},"Presto disponibile")); return b; };
   const accNote=el("p",{class:"menu-note",hidden:true},"Gli account arriveranno presto: potrai iscriverti come cliente, per salvare i workshop su tutti i dispositivi e ricevere le novità, oppure come organizzatore, per pubblicare e gestire i tuoi workshop e corsi.");
   const nSaved=state.saved.size;
+  // «Idee e occasioni»: le pagine a tema (Natale solo da novembre all’Epifania)
+  const _t=new Date(), natOn=_t.getMonth()>=10||(_t.getMonth()===0&&_t.getDate()<=6);
+  const ideas=el("div",{class:"menu-sub",hidden:true}, ...[["regali/","Idee regalo"], natOn?["natale/","Natale"]:null, ["uncinetto/","Uncinetto"], ["cucito/","Cucito"]].filter(Boolean).map(([h,l])=>el("a",{href:h,onclick:()=>track("menu/"+h.replace("/",""))},l)));
   openSheet([
     el("div",{class:"menu-top"}, el("h3",{id:"sheetTitle"},"Menu"), (()=>{ const ls=document.getElementById("tplLang").content.firstElementChild.cloneNode(true); ls.setAttribute("aria-label","Lingua"); ls.querySelectorAll("a[href]").forEach(a=>a.addEventListener("click",langLink)); return ls; })()),
     el("div",{class:"menu-list"},
@@ -1593,7 +1598,8 @@ function openMenu(){
       item("cal","Calendario",()=>{ closeSheet(true); viewAll=true; openCalendar(); }),
       item("map","Mappa",()=>{ closeSheet(true); viewAll=true; openMap(); },{sub:"Dove sono i workshop"}),
       item("cal","Mercatini creativi",()=>{ track("menu/mercatini"); location.href="mercatini/"; },{sub:"Creativi, designer e illustratori"}),
-      item("gift","Idee regalo",()=>{ track("menu/regali"); location.href="regali/"; },{sub:"Workshop da regalare"}),
+      item("gift","Idee e occasioni",()=>{ ideas.hidden=!ideas.hidden; track("menu/idee"); },{sub:"Pagine a tema"}),
+      ideas,
       item("about","Cerca per organizzatore",()=>{ track("menu/organizzatori"); location.href="organizzatori/"; },{sub:"Laboratori, atelier e creativi"}),
       el("div",{class:"menu-sep"}),
       item("about","Chi siamo",()=>{ track("menu/chi-siamo"); location.href=(document.documentElement.lang==="en"?"en/":"")+"chi-siamo/"; }),
