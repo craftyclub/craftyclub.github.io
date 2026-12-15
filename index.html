@@ -858,7 +858,7 @@ function filtered(){
     if(state.maxPrice && !(Number(w.prezzo)<=state.maxPrice)) return false;
     if(q && !matchQ(w,q)) return false;
     return true;
-  }).sort((a,b)=>{ const k=w=>{ const d=effDate(w); return (d ? ymd(d) : "9999")+(w.ora_inizio||""); }; return k(a).localeCompare(k(b)); });
+  }).sort((a,b)=>{ const k=w=>{ const d=effDate(w), r=regionOf(w); return (d ? ymd(d) : "9999")+(r==="tc"||r==="pto"?"0":"1")+(w.ora_inizio||""); }; return k(a).localeCompare(k(b)); });
 }
 
 function el(tag, attrs={}, ...kids){ const n=document.createElement(tag); for(const [k,v] of Object.entries(attrs)){ if(k==="class") n.className=v; else if(k.startsWith("on")) n.addEventListener(k.slice(2),v); else if(v!==false && v!=null) n.setAttribute(k,v===true?"":v); } for(const k of kids.flat()){ if(k==null) continue; n.append(k.nodeType?k:document.createTextNode(k)); } return n; }
@@ -1165,7 +1165,7 @@ const LEGAL = {
 <li><strong>Caratteri e immagini.</strong> Caratteri tipografici, immagini e lo script delle statistiche sono ospitati sul sito stesso: aprendo le pagine non ti colleghi a Google o ad altri servizi esterni (solo il conteggio anonimo viene inviato a GoatCounter, se apri la mappa le sue immagini arrivano da OpenStreetMap e, se usi il modulo «Scrivici», il tuo messaggio va a Web3Forms).</li>
 <li><strong>Mappa.</strong> La mappa dei workshop si carica solo quando la apri (pulsante accanto al calendario o voce «Mappa» del menu). Le immagini della mappa arrivano dai server di <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a> (OpenStreetMap Foundation, Regno Unito, Paese con decisione di adeguatezza UE), che come ogni server ricevono l’indirizzo IP e i dati tecnici della connessione per inviarle; non usa cookie. Il programma che disegna la mappa (Leaflet) è ospitato sul sito. Le posizioni degli eventi le calcoliamo noi a partire dagli indirizzi pubblici, con il servizio Nominatim di OpenStreetMap: il tuo browser non lo contatta. <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">Informativa di OpenStreetMap</a>.</li>
 <li><strong>Pagine degli organizzatori.</strong> Nella sezione «Cerca per organizzatore» mostriamo, per chi propone eventi sul sito, il nome, una breve descrizione scritta da noi, la foto profilo o il logo e i link pubblici (Instagram, sito). Sono informazioni già pubbliche, prese dai loro profili e siti, e le usiamo solo per presentare le loro attività (legittimo interesse a informare su eventi aperti al pubblico). Se sei un organizzatore e vuoi correggere o togliere la tua pagina, la foto o la descrizione, scrivi a <a href="mailto:${MAIL}">${MAIL}</a>: lo facciamo il prima possibile.</li>
-<li><strong>Pagine a tema.</strong> Le pagine «Workshop da regalare», «Natale», «Uncinetto» e «Cucito» raccolgono, con una scelta automatica fatta sui titoli e sulle descrizioni, le schede già presenti sul sito: non contengono informazioni diverse né dati di chi visita. L’etichetta «Idea regalo» indica solo che l’evento si può regalare o che vi si crea qualcosa da regalare, secondo quanto scritto dall’organizzatore. Le foto delle raccolte nella pagina «Idee e occasioni» sono foto generiche con licenza CC0 (pubblico dominio, da StockSnap), non foto degli eventi.</li>
+<li><strong>Pagine a tema.</strong> Le pagine «Workshop da regalare», «Natale», «Uncinetto» e «Cucito» raccolgono, con una scelta automatica fatta sui titoli e sulle descrizioni, le schede già presenti sul sito: non contengono informazioni diverse né dati di chi visita. L’etichetta «Idea regalo» indica solo che l’evento si può regalare o che vi si crea qualcosa da regalare, secondo quanto scritto dall’organizzatore. Le foto delle raccolte nella pagina «Idee e occasioni» sono foto generiche con licenza CC0 (pubblico dominio, da StockSnap e Wikimedia Commons), non foto degli eventi.</li>
 <li><strong>Pagine degli eventi.</strong> Ogni attività in programma ha anche una sua pagina (craftyclub.it/eventi/…) con le stesse informazioni della scheda: data, luogo, prezzo, organizzatore, la descrizione scritta da noi e l’immagine dell’evento. Quando l’evento è passato la pagina non viene più mostrata ai motori di ricerca e porta alla sua categoria. Chi organizza può chiederci in ogni momento di correggerla o toglierla.</li>
 <li><strong>Se ci scrivi.</strong> Se ci contatti per mail, su Instagram, su TikTok, su Telegram o con il modulo «Scrivici» usiamo i tuoi dati (nome, mail, messaggio) solo per risponderti e li conserviamo per il tempo necessario. Il modulo è gestito da <a href="https://web3forms.com" target="_blank" rel="noopener">Web3Forms</a> (Web3Creative, India), che inoltra il messaggio alla nostra mail usando server negli USA e può conservarne una copia per un periodo limitato. Instagram e TikTok trattano i dati secondo le proprie informative.</li>
 <li><strong>Telegram.</strong> Il canale e il gruppo Telegram di The Crafty Club sono gestiti su Telegram (Telegram FZ-LLC, Emirati Arabi Uniti): dal sito ci sono solo dei link, nessun contenuto di Telegram viene caricato nelle pagine. Se ti iscrivi o scrivi nel gruppo, nome, username e messaggi sono visibili agli altri iscritti e sono trattati da Telegram secondo la <a href="https://telegram.org/privacy" target="_blank" rel="noopener">sua informativa</a>; noi li usiamo solo per gestire il canale e il gruppo.</li>
@@ -10982,15 +10982,21 @@ state.all = WORKSHOPS; state.loaded = true;
 // i salvati che non sono più in programma (passati o tolti dal sito) si tolgono, così il numero nel menu è giusto
 { const ok=new Set(WORKSHOPS.filter(isUpcoming).map(w=>w.id)), n=state.saved.size; state.saved.forEach(id=>{ if(!ok.has(id)) state.saved.delete(id); }); if(state.saved.size!==n) persistSaved(); }
 // categorie nel link (?cat=ceramica,tessile): chi condivide manda quello che vede; per Google resta la stessa pagina (canonical senza parametri)
-// i filtri principali stanno nell'indirizzo (?cat=ceramica&tipo=workshop&q=tornio): chi condivide il link mostra quello che vede.
+// i filtri principali stanno nell'indirizzo (?cat=ceramica&tipo=workshop&q=tornio&quando=weekend&prezzo=30&weekend=1&famiglie=no): chi condivide il link mostra quello che vede.
 // Il canonical resta quello della pagina, quindi per Google non cambia nulla.
 function catsFromQuery(){ const p=new URLSearchParams(location.search);
   const c=(p.get("cat")||"").split(",").filter(c=>CATS.some(x=>x.id===c)); if(c.length) state.cats=c;
   const t=p.get("tipo"); if(["workshop","corso","attivita"].includes(t)) state.tipo=t;
-  const q=p.get("q"); if(q){ state.q=q.slice(0,80); const i=document.getElementById("q"); if(i) i.value=state.q; } }
+  const q=p.get("q"); if(q){ state.q=q.slice(0,80); const i=document.getElementById("q"); if(i) i.value=state.q; }
+  const w=p.get("quando"); if(["today","week","weekend","nextweek","month"].includes(w)) state.when=w;
+  const m=+p.get("prezzo"); if(m>0 && m<=500) state.maxPrice=m;
+  if(p.get("weekend")==="1") state.weekends=true;
+  if(p.get("famiglie")==="no") state.noKids=true; }
 function syncCatUrl(){ if(EMBED||!window.__catReady) return; const p=new URLSearchParams(location.search);
   const set=(k,v)=>{ if(v) p.set(k,v); else p.delete(k); };
   set("cat",state.cats.join(",")); set("tipo",state.tipo||""); set("q",(state.q||"").trim());
+  set("quando",["today","week","weekend","nextweek","month"].includes(state.when)?state.when:""); set("prezzo",state.maxPrice?String(state.maxPrice):"");
+  set("weekend",state.weekends?"1":""); set("famiglie",state.noKids?"no":"");
   const nq=p.toString().replace(/%2C/g,","), cur=location.search.replace(/^\?/,"");
   if(nq!==cur){ try{ history.replaceState(null,"",location.pathname+(nq?"?"+nq:"")+location.hash); }catch(_){} } }
 catsFromQuery(); window.__catReady=true; filtersFromHash(); render(); openFromHash();
