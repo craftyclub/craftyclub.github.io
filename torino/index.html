@@ -472,7 +472,7 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
 
 <main class="wrap">
   <section class="hero">
-    <h1><span>Cosa facciamo questo</span><span>mese <span id="areaPrep">a</span> <span class="nw"><span class="area-wrap"><button type="button" class="area-pick" id="areaBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="areaMenu" aria-label="Scegli la zona"><span id="areaLabel">Torino</span></button></span>?</span></span></h1>
+    <h1><span>Cosa facciamo questo</span> <span>mese <span id="areaPrep">a</span> <span class="nw"><span class="area-wrap"><button type="button" class="area-pick" id="areaBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="areaMenu" aria-label="Scegli la zona"><span id="areaLabel">Torino</span></button></span>?</span></span></h1>
     <div class="area-menu" id="areaMenu" role="listbox" aria-label="Zona" hidden><button type="button" role="option" data-area="to"><b>Torino</b><small>Città e provincia</small></button><button type="button" role="option" data-area="cn"><b>Cuneo</b><small>Città e provincia</small></button><button type="button" role="option" data-area="pie"><b>Piemonte</b><small>Tutte le zone</small></button></div>
     <div class="searchrow">
       <label class="search">
@@ -1482,7 +1482,10 @@ document.querySelectorAll("[data-when]").forEach(b=>b.addEventListener("click",(
   const close=(focus)=>{ if(menu.hidden) return; menu.hidden=true; btn.setAttribute("aria-expanded","false"); if(focus) btn.focus(); };
   const open=()=>{ hr=menu.parentElement.getBoundingClientRect(), br=btn.getBoundingClientRect(); menu.style.left=(br.left-hr.left)+"px"; menu.style.top=(br.bottom-hr.top+10)+"px"; menu.hidden=false; btn.setAttribute("aria-expanded","true"); (opts.find(o=>o.getAttribute("aria-selected")==="true")||opts[0]).focus(); };
   btn.addEventListener("click",e=>{ e.stopPropagation(); menu.hidden ? open() : close(); });
-  opts.forEach(o=>o.addEventListener("click",e=>{ e.stopPropagation(); const a=o.dataset.area; close(true); if(samePlaces(state.places,AREA_PLACES[a])) return; state.places=[...AREA_PLACES[a]]; state.tab="explore"; persistPlaces(); track("area/"+a); render(); }));
+  opts.forEach(o=>o.addEventListener("click",e=>{ e.stopPropagation(); const a=o.dataset.area; close(true); if(samePlaces(state.places,AREA_PLACES[a])) return; state.places=[...AREA_PLACES[a]]; state.tab="explore"; persistPlaces(); track("area/"+a); render();
+    // nelle pagine di zona (cuneo/…) l'indirizzo segue la zona scelta: si condivide quello che si vede
+    if(ZONE){ const en=document.documentElement.lang==="en", home=en?"en/":"./"; const f={}; FKEYS.forEach(k=>f[k]=state[k]);
+      try{ history.replaceState(null,"", a==="to" ? home : home+"#filtri="+encodeURIComponent(JSON.stringify(f))); }catch(_){} } }));
   menu.addEventListener("keydown",e=>{ const i=opts.indexOf(document.activeElement);
     if(e.key==="ArrowDown"){ e.preventDefault(); opts[(i+1)%opts.length].focus(); }
     else if(e.key==="ArrowUp"){ e.preventDefault(); opts[(i-1+opts.length)%opts.length].focus(); }
@@ -2140,6 +2143,7 @@ const WORKSHOPS = [
 {
 "categoria": "ceramica",
 "data": "2027-01-11",
+"data_fine": "2027-03-18",
 "descrizione": "Il primo ciclo del 2027: otto incontri di due ore per imparare il tornio o il modellato a mano (pizzico, lastre, colombini), con smalti e due cotture; cotture escluse dal prezzo. Turni il lunedì dall’11 gennaio, il martedì dal 12, il mercoledì dal 13 o dal 27 e il giovedì dal 28, di mattina, pomeriggio o sera. Ci si iscrive telefonando all’insegnante del turno: Luca Mainardi 340 303 1127, Maria Teresa Frizzarin 334 395 3497, Paola Ceriotti 328 864 1640, Lilli Morgando 335 659 1832.",
 "fonte": "aquariusceramica.blogspot.com",
 "foto": "img/eventi/aquarius-ceramica-primo-ciclo-2027-01-11.jpg",
@@ -4109,6 +4113,7 @@ const WORKSHOPS = [
 "categoria": "famiglia",
 "contatto": "Atelier Crea-Arti su WhatsApp, +39 351 401 4496",
 "data": "2027-01-19",
+"data_fine": "2027-02-23",
 "descrizione": "Un percorso d’arte per bambini dai 7 ai 12 anni: tecniche, disegno e colore, i grandi capolavori, materiali nuovi e l’arte come modo per esprimere le emozioni. Sei lezioni con materiali inclusi, rinnovabili; si può arrivare nella prima mezz’ora. Info e iscrizioni su WhatsApp al 351 401 4496.",
 "fonte": "Instagram @atelier_creaarti",
 "foto": "img/eventi/atelier-creaarti-2026-10-27-1.jpg",
@@ -4490,6 +4495,7 @@ const WORKSHOPS = [
 {
 "categoria": "cucina",
 "data": "2027-01-09",
+"data_fine": "2027-01-30",
 "descrizione": "Un corso di base per imparare a cucinare, preparando e assaggiando ricette in ogni lezione. Si prenota e si paga su eataly.it.",
 "fonte": "eataly.it",
 "foto": "img/eventi/eataly-2002151633432.jpg",
@@ -6979,6 +6985,7 @@ const WORKSHOPS = [
 "comune": "Borgaro Torinese",
 "contatto": "Nikin House, +39 324 045 2244",
 "data": "2027-01-08",
+"data_fine": "2027-03-12",
 "descrizione": "Dieci lezioni del venerdì per bambini dai 7 ai 10 anni, per imparare a disegnare personaggi dei fumetti passo dopo passo, anche partendo da zero. Solo 10 posti; per bloccare il posto si versa un acconto di 50 €, scalato dal totale, e le assenze si possono recuperare. Info e prenotazioni in DM a @nikin_house o al 324 045 2244.",
 "fonte": "Instagram @nikin_house",
 "foto": "img/eventi/nikin-bambini-colori.jpg",
