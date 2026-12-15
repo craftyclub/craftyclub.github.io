@@ -527,7 +527,7 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
     </div>
     <nav class="seo-links" aria-label="Workshops by area and category">
       <div><h3>By area</h3><ul><li><a href="en/torino/">Turin</a></li><li><a href="en/provincia-di-torino/">Province of Turin</a></li><li><a href="en/cuneo/">Cuneo</a></li><li><a href="en/provincia-di-cuneo/">Province of Cuneo</a></li></ul></div>
-      <div><h3>By category</h3><ul><li><a href="en/ceramica/">Ceramics</a></li><li><a href="en/pittura/">Painting</a></li><li><a href="en/scrittura/">Paper and writing</a></li><li><a href="en/stampa/">Printing</a></li><li><a href="en/fotografia/">Photography</a></li><li><a href="en/tessile/">Textiles</a></li><li><a href="en/gioielli/">Jewellery</a></li><li><a href="en/piante/">Plants</a></li><li><a href="en/cucina/">Cooking</a></li><li><a href="en/degustazioni/">Tastings</a></li><li><a href="en/musica-e-teatro/">Music and theatre</a></li><li><a href="en/movimento/">Dance and movement</a></li><li><a href="en/giochi/">Games</a></li><li><a href="en/per-famiglie/">For families</a></li><li><a href="en/altro/">Other</a></li></ul></div>
+      <div><h3>By category</h3><ul><li><a href="en/ceramica/">Ceramics</a></li><li><a href="en/pittura/">Painting</a></li><li><a href="en/scrittura/">Paper and writing</a></li><li><a href="en/stampa/">Printing</a></li><li><a href="en/fotografia/">Photography</a></li><li><a href="en/tessile/">Textiles</a></li><li><a href="en/gioielli/">Jewellery</a></li><li><a href="en/piante/">Plants</a></li><li><a href="en/cucina/">Cooking</a></li><li><a href="en/degustazioni/">Tastings</a></li><li><a href="en/musica-e-teatro/">Music and theatre</a></li><li><a href="en/movimento/">Dance and movement</a></li><li><a href="en/giochi/">Games</a></li><li><a href="en/esoterico/">Esoteric</a></li><li><a href="en/per-famiglie/">For families</a></li><li><a href="en/altro/">Other</a></li></ul></div>
       <div><h3>By organizer</h3><ul><li><a href="en/organizzatori/">Studios, ateliers and makers</a></li></ul></div>
     </nav>
     <div class="sf-bottom">© 2026 The Crafty Club · Turin, all the workshops in one place.</div>
@@ -570,6 +570,7 @@ const CATS = [
   {id:"musica", label:"Music and theatre", em:"🎵", c:"#E6E2FF", b:"#5B4BE0"},
   {id:"movimento", label:"Dance and movement", em:"💃", c:"#EAF5D3", b:"#6E9E16"},
   {id:"giochi", label:"Games", em:"🎲", c:"#DCEEFF", b:"#2F80C9"},
+  {id:"esoterico", label:"Esoteric", em:"🔮", c:"#EFE2F6", b:"#7A3E9D"},
   {id:"famiglia", label:"For families", em:"🧸", c:"#F4E6DA", b:"#B07445"},
   {id:"altro", label:"Other", em:"✨", c:"#ECE6FF", b:"#7B5CE0"}
 ];
@@ -725,6 +726,13 @@ const ICONS = {
     ['<circle cx="256" cy="292" r="66" fill="%c"/>',"#2F3E4F","#243241"],
     ['<circle cx="230" cy="266" r="18" fill="%c"/>',"#FFFFFF","#E3EEFA"],
     ['<rect x="372" y="186" width="52" height="30" rx="10" fill="%c"/>',"#FFD23F","#F5BE1C"]
+  ],
+  esoterico:[
+    ['<rect x="128" y="52" width="256" height="408" rx="34" transform="rotate(-8 256 256)" fill="%c"/>',"#8E52B5","#7A3E9D"],
+    ['<rect x="156" y="84" width="200" height="344" rx="20" transform="rotate(-8 256 256)" fill="%c"/>',"#F6EEFC","#E2D3EE"],
+    ['<path d="M256 150l20 44 48 6-36 33 10 47-42-24-42 24 10-47-36-33 48-6z" transform="rotate(-8 256 256)" fill="%c"/>',"#FFC83D","#E0A800"],
+    ['<circle cx="262" cy="352" r="30" fill="%c"/>',"#FFC83D","#E0A800"],
+    ['<circle cx="276" cy="342" r="26" fill="%c"/>',"#F6EEFC","#E2D3EE"]
   ],
   giochi:[
     ['<rect x="76" y="76" width="360" height="360" rx="76" fill="%c"/>',"#4DA3FF","#2F80C9"],
@@ -2040,7 +2048,7 @@ const WORKSHOPS = [
   "id": "antro-falo-di-conforto-2027-01-21"
  },
  {
-  "categoria": "altro",
+  "categoria": "esoterico",
   "data": "2026-12-17",
   "descrizione": "A session on the I Ching, the ancient Chinese Book of Changes: an introduction to magical thinking, meditation, consulting the oracle and an artistic response to what comes up. No preparation or materials needed. Up to 15 people, sign up for each session; more dates on 11 March and 17 June 2027. Free with an Antro membership card; sign up via the link in @antro_torino’s bio.",
   "fonte": "Calendario eventi di Antro",
@@ -4947,6 +4955,9 @@ const WORKSHOPS = [
   "id": "eccetera-negroni-experience"
  },
  {
+  "altre_categorie": [
+   "esoterico"
+  ],
   "categoria": "scrittura",
   "data": "2027-01-03",
   "descrizione": "With art therapist Monica Simeoni you put together a visual board for 2027, a personal map of images, words and colours to take home; everyone also draws a Major Arcana card as a prompt for the year. No art or tarot skills needed. Aperitivo included; it runs with at least 5 people, booking on the Eccetera website.",
@@ -7307,7 +7318,7 @@ const WORKSHOPS = [
   "id": "novel-academy-corsi-arte"
  },
  {
-  "categoria": "altro",
+  "categoria": "esoterico",
   "data": "2026-12-17",
   "descrizione": "The monthly aperitivo and tarot evening, Christmas edition: you draw a card and read it together to close the year and look ahead to the next. The price includes aperitivo and reading. Limited places, book at naomimariahviolette@gmail.com or by DM to @naomimariahviolette.",
   "fonte": "Instagram @nurah.cafe",
@@ -9351,7 +9362,7 @@ const WORKSHOPS = [
   "id": "scrapsa-mappabar"
  },
  {
-  "categoria": "altro",
+  "categoria": "esoterico",
   "data": "2027-01-31",
   "data_fine": "2027-03-21",
   "descrizione": "A full day with Francesco Guarino to learn to read the Marseille Tarot with the Scuola TdM method, no prior knowledge needed. After level 1 you can continue with level 2 (28 February) and level 3 (21 March), one meeting a month. The price is the early-booking one, then it rises to €220: you pay €50 to reserve your place and the rest on the day; limited places, sign up on the Scuola TdM website.",
@@ -9557,7 +9568,7 @@ const WORKSHOPS = [
   "id": "sorelle-collana-tessuto"
  },
  {
-  "categoria": "altro",
+  "categoria": "esoterico",
   "data": "2027-01-24",
   "data_fine": "2027-12-19",
   "descrizione": "Eight meetings following the cycles of the year, with tarot, small rituals and creative activities, to reconnect with the rhythm of the seasons. The 2027 dates are 24 January, 7 February, 21 March, 7 May, 18 June, 26 September, 22 October and 19 December (Sundays 3–4:30pm, Fridays 6:30–8pm). Each meeting includes a personal reading and the materials to make a small object; book by DM to @la_strega_di_breda.",
@@ -9710,7 +9721,7 @@ const WORKSHOPS = [
   "id": "split-teatro-corsi"
  },
  {
-  "categoria": "altro",
+  "categoria": "esoterico",
   "contatto": "@la_strega_di_breda by DM",
   "data": "2026-12-21",
   "descrizione": "A gathering for Yule, the winter solstice festival, with a small ritual and a tarot spread designed for the occasion. Times, prices and bookings by DM.",
@@ -10282,7 +10293,7 @@ const WORKSHOPS = [
   "id": "surfintown-surfskate-parco-dora"
  },
  {
-  "categoria": "altro",
+  "categoria": "esoterico",
   "contatto": "@tarot_with.love by DM",
   "data": "2026-12-16",
   "descrizione": "An evening with Diana of Tarot with Love to get ready for the Supermoon on 24 December, the last full moon of the year: everyone picks their card, creates their own sigil and prepares the ritual, and takes home a ritual candle. The fee includes the candle, biscuits and herbal teas. Only 8 places, book by DM to @tarot_with.love.",

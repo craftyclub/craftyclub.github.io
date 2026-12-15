@@ -527,7 +527,7 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
     </div>
     <nav class="seo-links" aria-label="Workshop per zona e categoria">
       <div><h3>Per zona</h3><ul><li><a href="torino/">Torino</a></li><li><a href="provincia-di-torino/">Provincia di Torino</a></li><li><a href="cuneo/">Cuneo</a></li><li><a href="provincia-di-cuneo/">Provincia di Cuneo</a></li></ul></div>
-      <div><h3>Per categoria</h3><ul><li><a href="ceramica/">Ceramica</a></li><li><a href="pittura/">Pittura</a></li><li><a href="scrittura/">Carta e scrittura</a></li><li><a href="stampa/">Stampa</a></li><li><a href="fotografia/">Fotografia</a></li><li><a href="tessile/">Tessile</a></li><li><a href="gioielli/">Gioielli</a></li><li><a href="piante/">Piante</a></li><li><a href="cucina/">Cucina</a></li><li><a href="degustazioni/">Degustazioni</a></li><li><a href="musica-e-teatro/">Musica e teatro</a></li><li><a href="movimento/">Movimento</a></li><li><a href="giochi/">Giochi</a></li><li><a href="per-famiglie/">Per famiglie</a></li><li><a href="altro/">Altro</a></li></ul></div>
+      <div><h3>Per categoria</h3><ul><li><a href="ceramica/">Ceramica</a></li><li><a href="pittura/">Pittura</a></li><li><a href="scrittura/">Carta e scrittura</a></li><li><a href="stampa/">Stampa</a></li><li><a href="fotografia/">Fotografia</a></li><li><a href="tessile/">Tessile</a></li><li><a href="gioielli/">Gioielli</a></li><li><a href="piante/">Piante</a></li><li><a href="cucina/">Cucina</a></li><li><a href="degustazioni/">Degustazioni</a></li><li><a href="musica-e-teatro/">Musica e teatro</a></li><li><a href="movimento/">Movimento</a></li><li><a href="giochi/">Giochi</a></li><li><a href="esoterico/">Esoterico</a></li><li><a href="per-famiglie/">Per famiglie</a></li><li><a href="altro/">Altro</a></li></ul></div>
       <div><h3>Per organizzatore</h3><ul><li><a href="organizzatori/">Laboratori, atelier e maker</a></li></ul></div>
     </nav>
     <div class="sf-bottom">© 2026 The Crafty Club · Torino, tutti i workshop in un posto solo.</div>
@@ -570,6 +570,7 @@ const CATS = [
   {id:"musica", label:"Musica e teatro", em:"🎵", c:"#E6E2FF", b:"#5B4BE0"},
   {id:"movimento", label:"Movimento", em:"💃", c:"#EAF5D3", b:"#6E9E16"},
   {id:"giochi", label:"Giochi", em:"🎲", c:"#DCEEFF", b:"#2F80C9"},
+  {id:"esoterico", label:"Esoterico", em:"🔮", c:"#EFE2F6", b:"#7A3E9D"},
   {id:"famiglia", label:"Per famiglie", em:"🧸", c:"#F4E6DA", b:"#B07445"},
   {id:"altro", label:"Altro", em:"✨", c:"#ECE6FF", b:"#7B5CE0"}
 ];
@@ -725,6 +726,13 @@ const ICONS = {
     ['<circle cx="256" cy="292" r="66" fill="%c"/>',"#2F3E4F","#243241"],
     ['<circle cx="230" cy="266" r="18" fill="%c"/>',"#FFFFFF","#E3EEFA"],
     ['<rect x="372" y="186" width="52" height="30" rx="10" fill="%c"/>',"#FFD23F","#F5BE1C"]
+  ],
+  esoterico:[
+    ['<rect x="128" y="52" width="256" height="408" rx="34" transform="rotate(-8 256 256)" fill="%c"/>',"#8E52B5","#7A3E9D"],
+    ['<rect x="156" y="84" width="200" height="344" rx="20" transform="rotate(-8 256 256)" fill="%c"/>',"#F6EEFC","#E2D3EE"],
+    ['<path d="M256 150l20 44 48 6-36 33 10 47-42-24-42 24 10-47-36-33 48-6z" transform="rotate(-8 256 256)" fill="%c"/>',"#FFC83D","#E0A800"],
+    ['<circle cx="262" cy="352" r="30" fill="%c"/>',"#FFC83D","#E0A800"],
+    ['<circle cx="276" cy="342" r="26" fill="%c"/>',"#F6EEFC","#E2D3EE"]
   ],
   giochi:[
     ['<rect x="76" y="76" width="360" height="360" rx="76" fill="%c"/>',"#4DA3FF","#2F80C9"],
@@ -2042,7 +2050,7 @@ const WORKSHOPS = [
   "id": "antro-falo-di-conforto-2027-01-21"
  },
  {
-  "categoria": "altro",
+  "categoria": "esoterico",
   "data": "2026-12-17",
   "descrizione": "Un incontro sull’I Ching, l’antico libro cinese dei mutamenti: introduzione al pensiero magico, meditazione, consultazione dell’oracolo e una restituzione artistica di ciò che emerge. Non servono preparazione né materiali. Massimo 15 persone, ci si iscrive a ogni incontro; altre date l’11 marzo e il 17 giugno 2027. Gratis con la tessera di Antro, iscrizione dal link in bio di @antro_torino.",
   "fonte": "Calendario eventi di Antro",
@@ -4949,6 +4957,9 @@ const WORKSHOPS = [
   "id": "eccetera-negroni-experience"
  },
  {
+  "altre_categorie": [
+   "esoterico"
+  ],
   "categoria": "scrittura",
   "data": "2027-01-03",
   "descrizione": "Con l’arteterapeuta Monica Simeoni si compone una visual board per il 2027, una mappa personale di immagini, parole e colori da portare a casa; a ognuno viene estratto anche un Arcano Maggiore come spunto per l’anno. Non servono competenze artistiche né di tarocchi. Aperitivo incluso; si fa con almeno 5 iscritti, prenotazione sul sito di Eccetera.",
@@ -7309,7 +7320,7 @@ const WORKSHOPS = [
   "id": "novel-academy-corsi-arte"
  },
  {
-  "categoria": "altro",
+  "categoria": "esoterico",
   "data": "2026-12-17",
   "descrizione": "L’appuntamento mensile con aperitivo e tarocchi, in versione natalizia: si pesca una carta e la si legge insieme per chiudere l’anno e guardare al prossimo. Il prezzo comprende aperitivo e lettura. Posti limitati, prenotazioni a naomimariahviolette@gmail.com o in DM a @naomimariahviolette.",
   "fonte": "Instagram @nurah.cafe",
@@ -9353,7 +9364,7 @@ const WORKSHOPS = [
   "id": "scrapsa-mappabar"
  },
  {
-  "categoria": "altro",
+  "categoria": "esoterico",
   "data": "2027-01-31",
   "data_fine": "2027-03-21",
   "descrizione": "Una giornata intera con Francesco Guarino per imparare a leggere i Tarocchi di Marsiglia con il metodo della Scuola TdM, senza conoscenze di partenza. Chi fa il primo livello può proseguire con il secondo (28 febbraio) e il terzo (21 marzo), un incontro al mese. Il prezzo è quello con prenotazione anticipata, poi sale a 220 €: si versano 50 € per riservare il posto e il resto in sede; posti limitati, iscrizione sul sito della Scuola TdM.",
@@ -9559,7 +9570,7 @@ const WORKSHOPS = [
   "id": "sorelle-collana-tessuto"
  },
  {
-  "categoria": "altro",
+  "categoria": "esoterico",
   "data": "2027-01-24",
   "data_fine": "2027-12-19",
   "descrizione": "Otto incontri lungo i cicli dell’anno tra tarocchi, piccoli rituali e attività creative, per ritrovare il ritmo delle stagioni. Le date del 2027 sono 24 gennaio, 7 febbraio, 21 marzo, 7 maggio, 18 giugno, 26 settembre, 22 ottobre e 19 dicembre (la domenica 15:00–16:30, il venerdì 18:30–20:00). Ogni incontro comprende una lettura personale e il materiale per creare un piccolo oggetto; prenotazioni in DM a @la_strega_di_breda.",
@@ -9712,7 +9723,7 @@ const WORKSHOPS = [
   "id": "split-teatro-corsi"
  },
  {
-  "categoria": "altro",
+  "categoria": "esoterico",
   "contatto": "@la_strega_di_breda in DM",
   "data": "2026-12-21",
   "descrizione": "Un incontro dedicato a Yule, la festa del solstizio d’inverno, con un piccolo rituale e una stesa di tarocchi pensata per l’occasione. Orari, costi e prenotazioni in DM.",
@@ -10284,7 +10295,7 @@ const WORKSHOPS = [
   "id": "surfintown-surfskate-parco-dora"
  },
  {
-  "categoria": "altro",
+  "categoria": "esoterico",
   "contatto": "@tarot_with.love in DM",
   "data": "2026-12-16",
   "descrizione": "Una serata con Diana di Tarot with Love per prepararsi alla Superluna del 24 dicembre, l’ultima luna piena dell’anno: ognuno sceglie la sua carta, crea il proprio sigillo e prepara il rito, e porta a casa una candela rituale. Il contributo comprende candela, biscotti e tisane. Solo 8 posti, prenotazione in DM a @tarot_with.love.",
