@@ -67,6 +67,7 @@ ul.ev a.card{gap:0;min-height:0;border-radius:20px}
 .ticket.photo{background-size:cover;background-position:center;color:#fff}
 .ticket.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(42,20,64,.28),rgba(42,20,64,.58))}
 .ticket.photo>*{position:relative;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.ticket.photo>.tkimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.ticket.photo::before{z-index:1}.ticket.photo>*:not(.tkimg){z-index:2}
 @media (prefers-color-scheme:dark){.ticket:not(.photo){background:color-mix(in srgb,var(--cb) 70%,#21142f);color:#fff}}
 .card .body{padding:11px 12px 10px 13px;flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .card h3{margin:0;font-size:15.5px;line-height:1.2;font-weight:700}
@@ -116,14 +117,14 @@ ul.ev{grid-auto-rows:1fr}ul.ev li{display:flex}ul.ev li>a.card{flex:1}
 /* tema natalizio */
 :root{--xr:#B3262E;--xg:#1F7A4D;--xbg:#FFF7EE}
 @media (prefers-color-scheme:dark){:root{--xr:#E2575F;--xg:#5FC08F;--xbg:#1A0F27}}
-body{background-color:var(--xbg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23B3262E' stroke-opacity='.10' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M30 18v24M18 30h24M21.5 21.5l17 17M38.5 21.5l-17 17'/%3E%3Cpath d='M90 78v20M80 88h20M83 81l14 14M97 81l-14 14'/%3E%3C/g%3E%3Ccircle cx='95' cy='25' r='2.5' fill='%231F7A4D' fill-opacity='.18'/%3E%3Ccircle cx='22' cy='92' r='2' fill='%23B3262E' fill-opacity='.18'/%3E%3C/svg%3E")}
+body{background:var(--xbg)}
 h1{color:var(--xr)}h1::after{content:"";display:block;width:120px;height:6px;margin-top:10px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--xr) 0 14px,var(--xg) 14px 28px)}
 ul.ev{grid-auto-rows:1fr}ul.ev li,ul.ev a{height:100%}ul.ev li>a{flex:1;min-width:0}
 ul.ev a{border:2px solid transparent;transition:border-color .15s}ul.ev a:hover{border-color:var(--xr)}
 .pic{background:var(--xr)}.pic .dt{color:#fff}
 .cat{color:var(--xg)!important}.ti{border-left-color:var(--xr)!important}
 .go{flex:none;align-self:center;margin-left:auto;padding:0 16px 0 6px;font-size:24px;font-weight:800;color:var(--xr)}
-.areas button[aria-pressed=true]{background:var(--xg);border-color:var(--xg);color:#fff}
+.areas button,#calBtn{border-color:var(--line)!important;font-weight:600!important}.areas button[aria-pressed=true],#calBtn.on{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--bg)!important}
 .areas{align-items:center}.areas .cta.ws{margin:0 0 0 auto;padding:8px 14px;font-size:14px}
 @media (max-width:700px){.areas .cta.ws{display:none}#mmap{height:260px}ul.ev{grid-auto-rows:auto}ul.ev a{min-height:0}.pic{width:80px}.go{padding:0 12px 0 2px;font-size:20px}.intro .x{display:none}.intro{font-size:16px}.areas button{padding:7px 12px;font-size:13px}.calpop{left:auto;right:0}h1::after{width:90px}}
 .when button{font-size:13px;padding:6px 12px}.areas .citta[hidden]{display:none}.areas .citta{border-style:dashed}.areas .citta[aria-pressed=true]{border-style:solid}
@@ -162,7 +163,7 @@ ul.ev a{border:2px solid transparent;transition:border-color .15s}ul.ev a:hover{
 </main>
 <footer>The Crafty Club · Turin<br><a href="../chi-siamo/">About us</a> · <a href="https://www.instagram.com/crafty.club.it/">Instagram</a> · <a href="../#privacy">Privacy and cookies</a> · <a href="../#note-legali">Legal notes</a></footer>
 </div>
-<script>(function(){var t=new Date();t.setHours(0,0,0,0);var n=0;document.querySelectorAll('li[data-end]').forEach(function(li){if(new Date(li.dataset.end+'T00:00:00')<t)li.remove();});var c=document.getElementById('n');if(c)c.textContent=document.querySelectorAll('ul.ev li').length;})();</script><script>document.addEventListener('click',function(e){var a=e.target.closest('a[data-sheet]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();var u=a.dataset.h||a.getAttribute('href'),i=u.indexOf('#'),f=document.createElement('iframe');f.src=u.slice(0,i)+'?embed=1&v=202612151318'+u.slice(i);f.title='Dettaglio';f.setAttribute('allowtransparency','true');f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99;background:transparent';document.body.appendChild(f);document.documentElement.style.overflow='hidden';});function pre(e){var a=e.target.closest&&e.target.closest('a[data-sheet]');if(!a||a.dataset.pre)return;a.dataset.pre=1;var im=a.querySelector('img');if(im){var g=new Image();g.src=im.getAttribute('src').replace('img/eventi/','img/eventi/grandi/');}}document.addEventListener('pointerdown',pre);document.addEventListener('mouseover',pre);window.addEventListener('message',function(e){if(e.origin!==location.origin||e.data!=='cc-close')return;document.querySelectorAll('iframe').forEach(function(f){f.remove();});document.documentElement.style.overflow='';});</script>
+<script>(function(){var t=new Date();t.setHours(0,0,0,0);var n=0;document.querySelectorAll('li[data-end]').forEach(function(li){if(new Date(li.dataset.end+'T00:00:00')<t)li.remove();});var c=document.getElementById('n');if(c)c.textContent=document.querySelectorAll('ul.ev li').length;})();</script><script>document.addEventListener('click',function(e){var a=e.target.closest('a[data-sheet]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();var u=a.dataset.h||a.getAttribute('href'),i=u.indexOf('#'),f=document.createElement('iframe');f.src=u.slice(0,i)+'?embed=1&v=202612151325'+u.slice(i);f.title='Dettaglio';f.setAttribute('allowtransparency','true');f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99;background:transparent';document.body.appendChild(f);document.documentElement.style.overflow='hidden';});function pre(e){var a=e.target.closest&&e.target.closest('a[data-sheet]');if(!a||a.dataset.pre)return;a.dataset.pre=1;var im=a.querySelector('img');if(im){var g=new Image();g.src=im.getAttribute('src').replace('img/eventi/','img/eventi/grandi/');}}document.addEventListener('pointerdown',pre);document.addEventListener('mouseover',pre);window.addEventListener('message',function(e){if(e.origin!==location.origin||e.data!=='cc-close')return;document.querySelectorAll('iframe').forEach(function(f){f.remove();});document.documentElement.style.overflow='';});</script>
 <script src="../../js/leaflet/leaflet.js"></script>
 <script>(function(){var MORE="More info \u2197",area="to",map,layer,lis=[].slice.call(document.querySelectorAll("ul.ev li"));
 function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
