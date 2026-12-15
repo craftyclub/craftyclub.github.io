@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Workshop, corsi e laboratori creativi a Torino · The Crafty Club</title>
+<title>Workshop e corsi creativi a Torino, Cuneo e in Piemonte</title>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=2">
 <meta name="description" content="Workshop, corsi e attività a Torino, Cuneo e dintorni: ceramica, cucina, ricamo, stampa, musica e molto altro, tutti in un posto solo e sempre aggiornati.">
 <link rel="canonical" href="https://craftyclub.it/">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://craftyclub.it/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Crafty Club">
-<meta property="og:title" content="Workshop, corsi e laboratori creativi a Torino · The Crafty Club">
+<meta property="og:title" content="Workshop e corsi creativi a Torino, Cuneo e in Piemonte">
 <meta property="og:description" content="Workshop, corsi e attività a Torino, Cuneo e dintorni: ceramica, cucina, ricamo, stampa, musica e molto altro, tutti in un posto solo e sempre aggiornati.">
 <meta property="og:url" content="https://craftyclub.it/">
 <meta property="og:image" content="https://craftyclub.it/img/crafty-club-logo.png">
@@ -246,7 +246,7 @@ a.card{color:inherit;text-decoration:none}
 
 /* organizer band */
 .merc-ban{display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px;margin:4px 0 16px;padding:12px 16px;border:2px solid #2A1440;border-radius:18px;background:var(--sun);color:#2A1440;text-decoration:none;box-shadow:3px 3px 0 #2A1440}
-.merc-ban[hidden]{display:none}
+.merc-ban[hidden]{display:none}.merc-ban.nat-ban{background:#FFC9DA}
 .active-f{margin:-2px 0 10px;font-size:13.5px;line-height:1.35;color:var(--ink-soft);font-weight:600}.merc-ban .mb-t{font-weight:800;font-size:17px}.merc-ban .mb-s{font-size:14px;flex:1 1 200px}.merc-ban .mb-a{font-weight:800;font-size:20px;margin-left:auto}
 .org{margin:34px 0 10px;background:var(--cobalt);color:#fff;border-radius:28px;padding:24px 22px;position:relative;overflow:hidden}
 .org h2{margin:0 0 6px;font-size:26px;font-stretch:80%;line-height:1.05;max-width:16ch}
@@ -503,8 +503,9 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
     <button class="pill" data-quick="weekends" aria-pressed="false" type="button">Solo nei weekend</button>
   </div>
 
+  <a class="merc-ban nat-ban" id="natBan" href="natale/" data-da="2026-11-01" data-fino="2026-12-24" data-goatcounter-click="banner/natale" hidden><span class="mb-t">Workshop di Natale</span><span class="mb-s"><!--nat-n-->55<!--/nat-n--> laboratori a tema: decorazioni, ghirlande, biscotti e regali</span><span class="mb-a" aria-hidden="true">→</span></a>
   <a class="merc-ban" id="mercBan" href="mercatini/" data-fino="2027-02-21" data-goatcounter-click="banner/mercatini" hidden><span class="mb-t">Mercatini creativi</span><span class="mb-s"><!--merc-n-->30<!--/merc-n--> mercatini di creativi, designer e illustratori</span><span class="mb-a" aria-hidden="true">→</span></a>
-  <script>(function(){var b=document.getElementById("mercBan");if(b&&new Date()<=new Date(b.dataset.fino+"T23:59:59"))b.hidden=false;})();</script>
+  <script>(function(){var b=document.getElementById("mercBan");if(b&&new Date()<=new Date(b.dataset.fino+"T23:59:59"))b.hidden=false;var n=document.getElementById("natBan"),t=new Date();if(n&&t>=new Date(n.dataset.da+"T00:00:00")&&t<=new Date(n.dataset.fino+"T23:59:59"))n.hidden=false;})();</script>
   <div class="listhead">
     <h2 id="listTitle">In programma a Torino</h2>
     <small id="listCount"></small>
@@ -536,6 +537,7 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
     <nav class="seo-links" aria-label="Workshop per zona e categoria">
       <div><h3>Per zona</h3><ul><li><a href="torino/">Torino</a></li><li><a href="provincia-di-torino/">Provincia di Torino</a></li><li><a href="cuneo/">Cuneo</a></li><li><a href="provincia-di-cuneo/">Provincia di Cuneo</a></li></ul></div>
       <div><h3>Per categoria</h3><ul><li><a href="ceramica/">Ceramica</a></li><li><a href="pittura/">Pittura</a></li><li><a href="stampa/">Carta e stampa</a></li><li><a href="esoterico/">Esoterico</a></li><li><a href="piante/">Piante</a></li><li><a href="gioielli/">Gioielli</a></li><li><a href="tessile/">Tessile</a></li><li><a href="cucina/">Cucina</a></li><li><a href="degustazioni/">Degustazioni</a></li><li><a href="musica-e-teatro/">Musica e teatro</a></li><li><a href="movimento/">Movimento</a></li><li><a href="scrittura/">Scrittura</a></li><li><a href="fotografia/">Fotografia</a></li><li><a href="per-famiglie/">Per famiglie</a></li><li><a href="altro/">Altro</a></li></ul></div>
+      <div><h3>Idee e tecniche</h3><ul><li><a href="regali/">Workshop da regalare</a></li><li><a href="natale/">Natale</a></li><li><a href="uncinetto/">Uncinetto</a></li><li><a href="cucito/">Cucito</a></li></ul></div>
       <div><h3>Per organizzatore</h3><ul><li><a href="organizzatori/">Laboratori, atelier e creativi</a></li></ul></div>
     </nav>
     <div class="sf-bottom">© 2026 The Crafty Club · Torino, tutti i workshop in un posto solo.</div>
@@ -735,7 +737,7 @@ const ICONS = {
     ['<rect x="372" y="186" width="52" height="30" rx="10" fill="%c"/>',"#FFD23F","#F5BE1C"]
   ],
   esoterico:[
-    ['<rect x="128" y="52" width="256" height="408" rx="34" transform="rotate(-8 256 256)" fill="%c"/>',"#8E52B5","#7A3E9D"],
+    ['<rect x="128" y="52" width="256" height="408" rx="34" transform="rotate(-8 256 256)" fill="%c"/>',"#2A2230","#17121C"],
     ['<rect x="142" y="66" width="228" height="380" rx="24" transform="rotate(-8 256 256)" fill="%c"/>',"#F6EEFC","#E2D3EE"],
     ['<circle cx="248" cy="204" r="88" transform="rotate(-8 256 256)" fill="%c"/>',"#FFC83D","#E0A800"],
     ['<circle cx="290" cy="180" r="72" transform="rotate(-8 256 256)" fill="%c"/>',"#F6EEFC","#E2D3EE"],
@@ -969,7 +971,7 @@ function renderHeader(){
 }
 
 function render(){
-  renderHeader(); renderCats();
+  renderHeader(); renderCats(); if(typeof syncCatUrl==="function") syncCatUrl();
   const box=document.getElementById("cards"); box.innerHTML="";
   const title=document.getElementById("listTitle"), count=document.getElementById("listCount");
   const where=placesWhere()||"in Piemonte";
@@ -1157,6 +1159,7 @@ const LEGAL = {
 <li><strong>Caratteri e immagini.</strong> Caratteri tipografici, immagini e lo script delle statistiche sono ospitati sul sito stesso: aprendo le pagine non ti colleghi a Google o ad altri servizi esterni (solo il conteggio anonimo viene inviato a GoatCounter, se apri la mappa le sue immagini arrivano da OpenStreetMap e, se usi il modulo «Scrivici», il tuo messaggio va a Web3Forms).</li>
 <li><strong>Mappa.</strong> La mappa dei workshop si carica solo quando la apri (pulsante accanto al calendario o voce «Mappa» del menu). Le immagini della mappa arrivano dai server di <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a> (OpenStreetMap Foundation, Regno Unito, Paese con decisione di adeguatezza UE), che come ogni server ricevono l’indirizzo IP e i dati tecnici della connessione per inviarle; non usa cookie. Il programma che disegna la mappa (Leaflet) è ospitato sul sito. Le posizioni degli eventi le calcoliamo noi a partire dagli indirizzi pubblici, con il servizio Nominatim di OpenStreetMap: il tuo browser non lo contatta. <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">Informativa di OpenStreetMap</a>.</li>
 <li><strong>Pagine degli organizzatori.</strong> Nella sezione «Cerca per organizzatore» mostriamo, per chi propone eventi sul sito, il nome, una breve descrizione scritta da noi, la foto profilo o il logo e i link pubblici (Instagram, sito). Sono informazioni già pubbliche, prese dai loro profili e siti, e le usiamo solo per presentare le loro attività (legittimo interesse a informare su eventi aperti al pubblico). Se sei un organizzatore e vuoi correggere o togliere la tua pagina, la foto o la descrizione, scrivi a <a href="mailto:${MAIL}">${MAIL}</a>: lo facciamo il prima possibile.</li>
+<li><strong>Pagine a tema.</strong> Le pagine «Workshop da regalare», «Natale», «Uncinetto» e «Cucito» raccolgono, con una scelta automatica fatta sui titoli e sulle descrizioni, le schede già presenti sul sito: non contengono informazioni diverse né dati di chi visita. L’etichetta «Idea regalo» indica solo che l’evento si può regalare o che vi si crea qualcosa da regalare, secondo quanto scritto dall’organizzatore.</li>
 <li><strong>Pagine degli eventi.</strong> Ogni attività in programma ha anche una sua pagina (craftyclub.it/eventi/…) con le stesse informazioni della scheda: data, luogo, prezzo, organizzatore, la descrizione scritta da noi e l’immagine dell’evento. Quando l’evento è passato la pagina non viene più mostrata ai motori di ricerca e porta alla sua categoria. Chi organizza può chiederci in ogni momento di correggerla o toglierla.</li>
 <li><strong>Se ci scrivi.</strong> Se ci contatti per mail, su Instagram, su TikTok, su Telegram o con il modulo «Scrivici» usiamo i tuoi dati (nome, mail, messaggio) solo per risponderti e li conserviamo per il tempo necessario. Il modulo è gestito da <a href="https://web3forms.com" target="_blank" rel="noopener">Web3Forms</a> (Web3Creative, India), che inoltra il messaggio alla nostra mail usando server negli USA e può conservarne una copia per un periodo limitato. Instagram e TikTok trattano i dati secondo le proprie informative.</li>
 <li><strong>Telegram.</strong> Il canale e il gruppo Telegram di The Crafty Club sono gestiti su Telegram (Telegram FZ-LLC, Emirati Arabi Uniti): dal sito ci sono solo dei link, nessun contenuto di Telegram viene caricato nelle pagine. Se ti iscrivi o scrivi nel gruppo, nome, username e messaggi sono visibili agli altri iscritti e sono trattati da Telegram secondo la <a href="https://telegram.org/privacy" target="_blank" rel="noopener">sua informativa</a>; noi li usiamo solo per gestire il canale e il gruppo.</li>
@@ -1167,7 +1170,7 @@ const LEGAL = {
 <p>Le schede rimandano ai siti degli organizzatori, a piattaforme di prenotazione e a Instagram. Quando li apri valgono le loro regole su privacy e cookie, che non dipendono da noi.</p>
 <h4>I tuoi diritti</h4>
 <p>Puoi chiedere in ogni momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne l’uso od opporti al loro trattamento, scrivendo a <a href="mailto:${MAIL}">${MAIL}</a>. Puoi anche presentare reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
-<p class="agg">Ultimo aggiornamento: 15 dicembre 2026 (aggiunte le pagine dei singoli eventi).</p>`},
+<p class="agg">Ultimo aggiornamento: 15 dicembre 2026 (aggiunte le pagine dei singoli eventi e le pagine a tema).</p>`},
   "note-legali": {titolo:"Note legali", testo:`
 <h4>Che cos’è The Crafty Club</h4>
 <p>The Crafty Club è una raccolta gratuita di workshop, corsi e laboratori organizzati da altri a Torino, Cuneo e dintorni. Non organizziamo gli eventi, non vendiamo biglietti e non raccogliamo prenotazioni o pagamenti: per iscriversi si usa il link o il contatto dell’organizzatore.</p>
@@ -1485,7 +1488,7 @@ document.querySelectorAll("[data-when]").forEach(b=>b.addEventListener("click",(
   btn.addEventListener("click",e=>{ e.stopPropagation(); menu.hidden ? open() : close(); });
   opts.forEach(o=>o.addEventListener("click",e=>{ e.stopPropagation(); const a=o.dataset.area; close(true); if(samePlaces(state.places,AREA_PLACES[a])) return; state.places=[...AREA_PLACES[a]]; state.tab="explore"; persistPlaces(); track("area/"+a); render();
     // l'indirizzo segue la zona scelta: Cuneo → /cuneo/, Torino e Piemonte → la home (che parte da Torino e provincia)
-    if(!EMBED){ const en=document.documentElement.lang==="en", url=(en?"en/":"./")+(a==="cn"?"cuneo/":"");
+    if(!EMBED){ const en=document.documentElement.lang==="en", url=(en?"en/":"./")+(a==="cn"?"cuneo/":"")+catQuery();
       try{ history.replaceState(null,"",url); }catch(_){} } }));
   menu.addEventListener("keydown",e=>{ const i=opts.indexOf(document.activeElement);
     if(e.key==="ArrowDown"){ e.preventDefault(); opts[(i+1)%opts.length].focus(); }
@@ -1569,6 +1572,8 @@ const MENU_ICONS = {
   tg:'<path d="M21 4.5L3 11.5l5.5 2 2 6 3-4 4.5 3.5z"/><path d="M8.5 13.5l12.5-9"/>',
   shield:'<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/>',
   phone:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+  gift:'<rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M12 8.5v12"/><path d="M12 8.5S10.5 4 8 4.5 6.5 8.5 12 8.5zM12 8.5s1.5-4.5 4-4 1.5 4-4 4z"/>',
+  star:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M10 4.5l2 1.5 2-1.5M10 19.5l2-1.5 2 1.5"/>',
   doc:'<path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'
 };
 const menuSvg = k => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MENU_ICONS[k]}</svg>`;
@@ -1588,6 +1593,8 @@ function openMenu(){
       item("cal","Calendario",()=>{ closeSheet(true); viewAll=true; openCalendar(); }),
       item("map","Mappa",()=>{ closeSheet(true); viewAll=true; openMap(); },{sub:"Dove sono i workshop"}),
       item("cal","Mercatini creativi",()=>{ track("menu/mercatini"); location.href="mercatini/"; },{sub:"Creativi, designer e illustratori"}),
+      item("gift","Workshop da regalare",()=>{ track("menu/regali"); location.href="regali/"; },{sub:"Idee regalo da vivere"}),
+      (()=>{ const t=new Date(),m=t.getMonth(); return (m>=10||(m===0&&t.getDate()<=6)) ? item("star","Natale",()=>{ track("menu/natale"); location.href="natale/"; },{sub:"Workshop e laboratori a tema"}) : null; })(),
       item("about","Cerca per organizzatore",()=>{ track("menu/organizzatori"); location.href="organizzatori/"; },{sub:"Laboratori, atelier e creativi"}),
       el("div",{class:"menu-sep"}),
       item("about","Chi siamo",()=>{ track("menu/chi-siamo"); location.href=(document.documentElement.lang==="en"?"en/":"")+"chi-siamo/"; }),
@@ -10884,7 +10891,11 @@ const WORKSHOPS = [
 state.all = WORKSHOPS; state.loaded = true;
 // i salvati che non sono più in programma (passati o tolti dal sito) si tolgono, così il numero nel menu è giusto
 { const ok=new Set(WORKSHOPS.filter(isUpcoming).map(w=>w.id)), n=state.saved.size; state.saved.forEach(id=>{ if(!ok.has(id)) state.saved.delete(id); }); if(state.saved.size!==n) persistSaved(); }
-filtersFromHash(); render(); openFromHash();
+// categorie nel link (?cat=ceramica,tessile): chi condivide manda quello che vede; per Google resta la stessa pagina (canonical senza parametri)
+function catsFromQuery(){ const m=location.search.match(/[?&]cat=([a-z,]+)/); if(!m) return; const ok=m[1].split(",").filter(c=>CATS.some(x=>x.id===c)); if(ok.length) state.cats=ok; }
+function catQuery(){ return state.cats.length ? "?cat="+state.cats.join(",") : ""; }
+function syncCatUrl(){ if(EMBED||!window.__catReady) return; const q=location.search.replace(/[?&]cat=[a-z,]*/,"").replace(/^&/,"?"), nq=(q&&q!=="?"?q+(state.cats.length?"&cat="+state.cats.join(","):""):catQuery()); if(nq!==location.search){ try{ history.replaceState(null,"",location.pathname+nq+location.hash); }catch(_){} } }
+catsFromQuery(); window.__catReady=true; filtersFromHash(); render(); openFromHash();
 window.addEventListener("hashchange",openFromHash);
 </script>
 </body>
