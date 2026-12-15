@@ -513,7 +513,7 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
   </div>
   <script>(function(){var b=document.getElementById("mercBan");if(b&&new Date()<=new Date(b.dataset.fino+"T23:59:59"))b.hidden=false;})();</script>
   <div class="listhead">
-    <h2 id="listTitle">In programma a Torino</h2>
+    <h2 id="listTitle">In programma in Piemonte</h2>
     <small id="listCount"></small>
   </div>
   <a class="catlink" id="catLink" href="ceramica/" hidden></a>
@@ -644,7 +644,8 @@ function activeFiltersText(){
 // all'apertura la zona è Torino (città e provincia); la scelta non viene ricordata tra una visita e l'altra
 // le pagine di zona (torino/, cuneo/…) sono copie di questa pagina con window.CC_ZONE: partono già filtrate su quella zona
 const ZONE = window.CC_ZONE || null;
-const DEFAULT_PLACES = ZONE ? [...ZONE.places] : ["tc","pto"];
+// la home parte da tutto il Piemonte (scelta di Michela, 15/12/2026); le pagine di zona dalla loro zona
+const DEFAULT_PLACES = ZONE ? [...ZONE.places] : ["tc","pto","cc","pcn","at","bi","no"];
 function loadPlaces(){ try{ localStorage.removeItem("cc-places"); localStorage.removeItem("cc-region"); }catch(e){} return [...DEFAULT_PLACES]; }
 const samePlaces = (a,b) => [...a].sort().join()===[...b].sort().join();
 // zona del titolo ricavata dai luoghi scelti: solo Torino e/o provincia = Torino, solo Cuneo e/o provincia = Cuneo, altrimenti Piemonte
