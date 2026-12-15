@@ -336,8 +336,6 @@ footer a{color:inherit;font-weight:600}
 .menu-item .sub{display:block;font-size:12px;font-weight:500;color:var(--ink-soft);margin-top:2px}
 .menu-note{margin:2px 10px 6px 44px;font-size:13px;line-height:1.4;color:var(--ink-soft)}
 .menu-note[hidden]{display:none}
-.menu-sub{display:flex;flex-direction:column;margin:0 0 6px 44px}.menu-sub[hidden]{display:none}
-.menu-sub a{padding:8px 10px;border-radius:12px;color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}.menu-sub a:hover,.menu-sub a:focus-visible{background:var(--bg)}
 .menu-sep{height:1px;background:var(--line);margin:6px 4px}
 /* «Installa l'app» */
 .install{display:flex;align-items:center;gap:12px;max-width:440px;margin:16px auto 0;padding:10px 12px;border:2px solid var(--ink);border-radius:18px;background:var(--surface);text-align:left;box-shadow:3px 3px 0 var(--ink)}
@@ -545,7 +543,7 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
     <nav class="seo-links" aria-label="Workshop per zona e categoria">
       <div><h3>Per zona</h3><ul><li><a href="torino/">Torino</a></li><li><a href="provincia-di-torino/">Provincia di Torino</a></li><li><a href="cuneo/">Cuneo</a></li><li><a href="provincia-di-cuneo/">Provincia di Cuneo</a></li></ul></div>
       <div><h3>Per categoria</h3><ul><li><a href="ceramica/">Ceramica</a></li><li><a href="pittura/">Pittura</a></li><li><a href="stampa/">Carta e stampa</a></li><li><a href="esoterico/">Esoterico</a></li><li><a href="piante/">Piante</a></li><li><a href="gioielli/">Gioielli</a></li><li><a href="tessile/">Tessile</a></li><li><a href="cucina/">Cucina</a></li><li><a href="degustazioni/">Degustazioni</a></li><li><a href="musica-e-teatro/">Musica e teatro</a></li><li><a href="movimento/">Movimento</a></li><li><a href="scrittura/">Scrittura</a></li><li><a href="fotografia/">Fotografia</a></li><li><a href="per-famiglie/">Per famiglie</a></li><li><a href="altro/">Altro</a></li></ul></div>
-      <div><h3>Idee e tecniche</h3><ul><li><a href="regali/">Workshop da regalare</a></li><li><a href="natale/">Natale</a></li><li><a href="uncinetto/">Uncinetto</a></li><li><a href="cucito/">Cucito</a></li></ul></div>
+      <div><h3>Idee e tecniche</h3><ul><li><a href="idee/">Tutte le idee</a></li><li><a href="regali/">Workshop da regalare</a></li><li><a href="natale/">Natale</a></li><li><a href="uncinetto/">Uncinetto</a></li><li><a href="cucito/">Cucito</a></li></ul></div>
       <div><h3>Per organizzatore</h3><ul><li><a href="organizzatori/">Laboratori, atelier e creativi</a></li></ul></div>
     </nav>
     <div class="sf-bottom">© 2026 The Crafty Club · Torino, tutti i workshop in un posto solo.</div>
@@ -1591,9 +1589,6 @@ function openMenu(){
   const item=(icon,label,onclick,extra)=>{ const b=el("button",{class:"menu-item",type:"button",onclick}); b.innerHTML=menuSvg(icon); b.append(el("span",{},label, extra && extra.sub ? el("span",{class:"sub"},extra.sub) : null)); if(extra && extra.presto) b.append(el("span",{class:"presto"},"Presto disponibile")); return b; };
   const accNote=el("p",{class:"menu-note",hidden:true},"Gli account arriveranno presto: potrai iscriverti come cliente, per salvare i workshop su tutti i dispositivi e ricevere le novità, oppure come organizzatore, per pubblicare e gestire i tuoi workshop e corsi.");
   const nSaved=state.saved.size;
-  // «Idee e occasioni»: le pagine a tema (Natale solo da novembre all’Epifania)
-  const _t=new Date(), natOn=_t.getMonth()>=10||(_t.getMonth()===0&&_t.getDate()<=6);
-  const ideas=el("div",{class:"menu-sub",hidden:true}, ...[["regali/","Idee regalo"], natOn?["natale/","Natale"]:null, ["uncinetto/","Uncinetto"], ["cucito/","Cucito"]].filter(Boolean).map(([h,l])=>el("a",{href:h,onclick:()=>track("menu/"+h.replace("/",""))},l)));
   openSheet([
     el("div",{class:"menu-top"}, el("h3",{id:"sheetTitle"},"Menu"), (()=>{ const ls=document.getElementById("tplLang").content.firstElementChild.cloneNode(true); ls.setAttribute("aria-label","Lingua"); ls.querySelectorAll("a[href]").forEach(a=>a.addEventListener("click",langLink)); return ls; })()),
     el("div",{class:"menu-list"},
@@ -1604,8 +1599,7 @@ function openMenu(){
       item("cal","Calendario",()=>{ closeSheet(true); viewAll=true; openCalendar(); }),
       item("map","Mappa",()=>{ closeSheet(true); viewAll=true; openMap(); },{sub:"Dove sono i workshop"}),
       item("cal","Mercatini creativi",()=>{ track("menu/mercatini"); location.href="mercatini/"; },{sub:"Creativi, designer e illustratori"}),
-      item("gift","Idee e occasioni",()=>{ ideas.hidden=!ideas.hidden; track("menu/idee"); },{sub:"Pagine a tema"}),
-      ideas,
+      item("gift","Idee e occasioni",()=>{ track("menu/idee"); location.href="idee/"; },{sub:"Regali, Natale, uncinetto, cucito"}),
       item("about","Cerca per organizzatore",()=>{ track("menu/organizzatori"); location.href="organizzatori/"; },{sub:"Laboratori, atelier e creativi"}),
       el("div",{class:"menu-sep"}),
       item("about","Chi siamo",()=>{ track("menu/chi-siamo"); location.href=(document.documentElement.lang==="en"?"en/":"")+"chi-siamo/"; }),
