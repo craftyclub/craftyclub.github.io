@@ -979,11 +979,13 @@ function render(){
   renderHeader(); renderCats(); if(typeof syncCatUrl==="function") syncCatUrl();
   const box=document.getElementById("cards"); box.innerHTML="";
   const title=document.getElementById("listTitle"), count=document.getElementById("listCount");
-  const where=placesWhere()||"in Piedmont";
+  // chi cerca vede i risultati di tutto il Piemonte (vedi filtered): il titolo lo dice, invece della zona scelta
+  const searching = state.tab!=="saved" && !!norm(state.q) && !norm(state.q).includes("schifo") && !otherCity(state.q);
+  const where = searching ? "across Piedmont" : (placesWhere()||"in Piedmont");
   const catHref=id=>(document.documentElement.lang==="en"?"en/":"")+({fiori:"piante",musica:"musica-e-teatro",famiglia:"per-famiglie"}[id]||id)+"/";
-  title.textContent = state.tab==="saved" ? "Your saved events" : ((state.cats.length===1 ? catOf(state.cats[0]).label : state.cats.length ? state.cats.map(id=>catOf(id).label).join(", ") : state.tipo ? ({corso:"Courses",workshop:"Workshops",attivita:"Other activities"}[state.tipo]) : "What’s on")+" "+where).trim();
+  title.textContent = state.tab==="saved" ? "Your saved events" : ((state.cats.length===1 ? catOf(state.cats[0]).label : state.cats.length ? state.cats.map(id=>catOf(id).label).join(", ") : state.tipo ? ({corso:"Courses",workshop:"Workshops",attivita:"Other activities"}[state.tipo]) : searching ? "" : "What’s on")+(searching?(state.cats.length||state.tipo?": ":"")+"«"+state.q.trim()+"»":"")+" "+where).trim();
   // più categorie scelte: ogni nome nel titolo porta alla sua pagina di categoria
-  if(state.tab!=="saved" && state.cats.length>1){ title.textContent=""; state.cats.forEach((id,i)=>{ if(i) title.append(", "); title.append(el("a",{class:"tlink",href:catHref(id)},catOf(id).label)); }); title.append(" "+where); }
+  if(state.tab!=="saved" && state.cats.length>1){ title.textContent=""; state.cats.forEach((id,i)=>{ if(i) title.append(", "); title.append(el("a",{class:"tlink",href:catHref(id)},catOf(id).label)); }); title.append((searching?": «"+state.q.trim()+"»":"")+" "+where); }
   // con una sola categoria scelta: link alla sua pagina (laboratori, guida), così dalla home si arriva alle pagine di categoria
   { const cl=document.getElementById("catLink"), one=state.tab!=="saved"&&state.cats.length===1?state.cats[0]:null, en=document.documentElement.lang==="en";
     cl.hidden=!one; if(one){ cl.href=catHref(one); cl.textContent=(en?"All about ":"Tutto su ")+catOf(one).label.toLowerCase()+(en?": studios, guide and listings →":": laboratori, guida e attività →"); } }
@@ -1484,17 +1486,23 @@ document.getElementById("resetAll").addEventListener("click",resetFilters);
 document.querySelectorAll("[data-tipo]").forEach(b=>b.addEventListener("click",()=>{ state.tipo = state.tipo===b.dataset.tipo ? "" : b.dataset.tipo; if(state.tipo) track("tipo/"+state.tipo); render(); }));
 document.querySelectorAll("[data-when]").forEach(b=>b.addEventListener("click",()=>{state.when = state.when===b.dataset.when?"all":b.dataset.when; if(state.when!=="all") track("filtro/"+state.when); render();}));
 // zona nel titolo: Torino (città e provincia), Cuneo (città e provincia) o Piemonte (tutto)
+// la pagina segue la zona scelta: Cuneo → /cuneo/, solo Torino città → /torino/, Torino e provincia o Piemonte → la home.
+// Si apre davvero la pagina (con i filtri nel link #filtri=…): cambiare solo l'indirizzo rompeva foto e icone (indirizzi relativi).
+function goZonePage(){
+  if(EMBED || location.protocol==="file:") return;
+  const en=document.documentElement.lang==="en", cur=location.pathname.replace(/^\/(en\/)?/,""), area=areaOf();
+  const want = area==="cn" ? "cuneo/" : (area==="to" && samePlaces(state.places,["tc"])) ? "torino/" : "";
+  if(want===cur || (cur==="provincia-di-torino/" && area==="to" && want==="") || (cur==="provincia-di-cuneo/" && area==="cn")) return;
+  const f={}; FKEYS.forEach(k=>f[k]=state[k]);
+  location.href=location.origin+"/"+(en?"en/":"")+want+"#filtri="+encodeURIComponent(JSON.stringify(f));
+}
 (function(){
   const btn=document.getElementById("areaBtn"), menu=document.getElementById("areaMenu"), opts=[...menu.querySelectorAll("[data-area]")];
   const close=(focus)=>{ if(menu.hidden) return; menu.hidden=true; btn.setAttribute("aria-expanded","false"); if(focus) btn.focus(); };
   const open=()=>{ hr=menu.parentElement.getBoundingClientRect(), br=btn.getBoundingClientRect(); menu.style.left=(br.left-hr.left)+"px"; menu.style.top=(br.bottom-hr.top+10)+"px"; menu.hidden=false; btn.setAttribute("aria-expanded","true"); (opts.find(o=>o.getAttribute("aria-selected")==="true")||opts[0]).focus(); };
   btn.addEventListener("click",e=>{ e.stopPropagation(); menu.hidden ? open() : close(); });
   opts.forEach(o=>o.addEventListener("click",e=>{ e.stopPropagation(); const a=o.dataset.area; close(true); if(samePlaces(state.places,AREA_PLACES[a])) return; state.places=[...AREA_PLACES[a]]; state.tab="explore"; persistPlaces(); track("area/"+a); render();
-    // la pagina segue la zona scelta: Cuneo → /cuneo/, Torino e Piemonte dalla pagina di Cuneo → la home. Si apre davvero la
-    // pagina (con i filtri nel link #filtri=…): cambiare solo l'indirizzo rompeva foto e icone, che hanno indirizzi relativi.
-    if(!EMBED && location.protocol!=="file:"){ const en=document.documentElement.lang==="en", onCn=/\/cuneo\/$/.test(location.pathname);
-      if((a==="cn")!==onCn){ const f={}; FKEYS.forEach(k=>f[k]=state[k]);
-        location.href=location.origin+"/"+(en?"en/":"")+(a==="cn"?"cuneo/":"")+"#filtri="+encodeURIComponent(JSON.stringify(f)); } } }));
+    goZonePage(); }));
   menu.addEventListener("keydown",e=>{ const i=opts.indexOf(document.activeElement);
     if(e.key==="ArrowDown"){ e.preventDefault(); opts[(i+1)%opts.length].focus(); }
     else if(e.key==="ArrowUp"){ e.preventDefault(); opts[(i-1+opts.length)%opts.length].focus(); }
@@ -1504,7 +1512,7 @@ document.querySelectorAll("[data-when]").forEach(b=>b.addEventListener("click",(
   window.addEventListener("scroll",()=>close(false),{passive:true});
 })();
 // «Solo Torino» / «Solo Cuneo»: solo la città; toccandolo di nuovo si torna a città e provincia
-document.querySelector('[data-quick="torino"]').addEventListener("click",()=>{ const area=areaOf(), city={to:"tc",cn:"cc"}[area]; if(!city) return; const on=state.places.length===1 && state.places[0]===city; state.places = on ? [...AREA_PLACES[area]] : [city]; state.tab="explore"; persistPlaces(); if(!on) track("filtro/solo-"+(area==="cn"?"cuneo":"torino")); render(); });
+document.querySelector('[data-quick="torino"]').addEventListener("click",()=>{ const area=areaOf(), city={to:"tc",cn:"cc"}[area]; if(!city) return; const on=state.places.length===1 && state.places[0]===city; state.places = on ? [...AREA_PLACES[area]] : [city]; state.tab="explore"; persistPlaces(); if(!on) track("filtro/solo-"+(area==="cn"?"cuneo":"torino")); render(); goZonePage(); });
 document.querySelector('[data-quick="cheap"]').addEventListener("click",()=>{state.maxPrice = state.maxPrice===30?0:30; if(state.maxPrice) track("filtro/sotto-30"); render();});
 document.querySelector('[data-quick="nokids"]').addEventListener("click",()=>{state.noKids = !state.noKids; if(state.noKids) track("filtro/escludi-famiglie"); render();});
 document.querySelector('[data-quick="weekends"]').addEventListener("click",()=>{state.weekends = !state.weekends; if(state.weekends) track("filtro/solo-weekend"); render();});
@@ -10896,9 +10904,17 @@ state.all = WORKSHOPS; state.loaded = true;
 // i salvati che non sono più in programma (passati o tolti dal sito) si tolgono, così il numero nel menu è giusto
 { const ok=new Set(WORKSHOPS.filter(isUpcoming).map(w=>w.id)), n=state.saved.size; state.saved.forEach(id=>{ if(!ok.has(id)) state.saved.delete(id); }); if(state.saved.size!==n) persistSaved(); }
 // categorie nel link (?cat=ceramica,tessile): chi condivide manda quello che vede; per Google resta la stessa pagina (canonical senza parametri)
-function catsFromQuery(){ const m=location.search.match(/[?&]cat=([a-z,]+)/); if(!m) return; const ok=m[1].split(",").filter(c=>CATS.some(x=>x.id===c)); if(ok.length) state.cats=ok; }
-function catQuery(){ return state.cats.length ? "?cat="+state.cats.join(",") : ""; }
-function syncCatUrl(){ if(EMBED||!window.__catReady) return; const q=location.search.replace(/[?&]cat=[a-z,]*/,"").replace(/^&/,"?"), nq=(q&&q!=="?"?q+(state.cats.length?"&cat="+state.cats.join(","):""):catQuery()); if(nq!==location.search){ try{ history.replaceState(null,"",location.pathname+nq+location.hash); }catch(_){} } }
+// i filtri principali stanno nell'indirizzo (?cat=ceramica&tipo=workshop&q=tornio): chi condivide il link mostra quello che vede.
+// Il canonical resta quello della pagina, quindi per Google non cambia nulla.
+function catsFromQuery(){ const p=new URLSearchParams(location.search);
+  const c=(p.get("cat")||"").split(",").filter(c=>CATS.some(x=>x.id===c)); if(c.length) state.cats=c;
+  const t=p.get("tipo"); if(["workshop","corso","attivita"].includes(t)) state.tipo=t;
+  const q=p.get("q"); if(q){ state.q=q.slice(0,80); const i=document.getElementById("q"); if(i) i.value=state.q; } }
+function syncCatUrl(){ if(EMBED||!window.__catReady) return; const p=new URLSearchParams(location.search);
+  const set=(k,v)=>{ if(v) p.set(k,v); else p.delete(k); };
+  set("cat",state.cats.join(",")); set("tipo",state.tipo||""); set("q",(state.q||"").trim());
+  const nq=p.toString().replace(/%2C/g,","), cur=location.search.replace(/^\?/,"");
+  if(nq!==cur){ try{ history.replaceState(null,"",location.pathname+(nq?"?"+nq:"")+location.hash); }catch(_){} } }
 catsFromQuery(); window.__catReady=true; filtersFromHash(); render(); openFromHash();
 window.addEventListener("hashchange",openFromHash);
 </script>
