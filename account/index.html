@@ -158,6 +158,16 @@ function accesso(){
     el("p",{class:"soft",style:"margin:16px 0 0"},"Usiamo la mail solo per l’accesso e per scriverti del tuo account. ",el("a",{href:"../#privacy",style:"color:inherit"},"Privacy e cookie")));
   mostra(el("p",{},"Organizzi workshop, corsi o attività che sono su The Crafty Club? Qui vedi quante persone aprono le tue schede, quando ti citiamo su Instagram e come va il tuo profilo."),f);
 }
+// dal link nella mail: si entra solo toccando il pulsante, così i controlli automatici della posta non consumano il link
+function conferma(hash){
+  const b=el("button",{class:"btn",type:"button",onclick:async()=>{
+    msg(""); b.disabled=true;
+    try{ const j=await http("/auth/v1/verify",{method:"POST",body:{type:"email",token_hash:hash}}); salva({link:true,at:j.access_token,rt:j.refresh_token,exp:Date.now()/1000+j.expires_in}); }
+    catch(e){ if(e.status===403||e.status===400||e.status===404||e.status===422){ accesso(); msg("Il link non è più valido o è già stato usato: chiedine uno nuovo."); } else { b.disabled=false; errore(e); } return; }
+    avvia();
+  }},"Entra");
+  mostra(el("div",{class:"card"},el("h2",{},"Ci siamo quasi"),el("p",{},"Tocca il pulsante per entrare: poi scegli la password."),b));
+}
 // dopo il link la password si sceglie sempre (anche per sostituirne una dimenticata); annulla = si arriva da «Cambia password»
 function scegliPassword(annulla){
   const io=chiSono(), pw=el("input",{id:"pw1",type:"password",required:true,minlength:"8",maxlength:"72",autocomplete:"new-password"});
@@ -281,9 +291,10 @@ async function elimina(){
 
 (async()=>{
   const h=new URLSearchParams(location.hash.slice(1));
-  if(h.get("access_token")||h.get("error")) history.replaceState(null,"",location.pathname); // il link di accesso non resta nell’indirizzo
+  if(h.get("access_token")||h.get("error")||h.get("token_hash")) history.replaceState(null,"",location.pathname); // il link di accesso non resta nell’indirizzo
   if(h.get("access_token")&&h.get("refresh_token")) salva({link:true,at:h.get("access_token"),rt:h.get("refresh_token"),exp:Date.now()/1000+Number(h.get("expires_in")||3600)});
   else try{ ses=JSON.parse(localStorage.getItem(STORE)); }catch(e){}
+  if(h.get("token_hash")){ conferma(h.get("token_hash")); return; }
   if(window.CC_DEMO&&window.CC_DEMO.ses) ses=window.CC_DEMO.ses;
   if(!ses||!ses.at){ accesso(); if(h.get("error")) msg("Il link non è più valido o è già stato usato: chiedine uno nuovo."); return; }
   await avvia();
