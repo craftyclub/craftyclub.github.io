@@ -65,6 +65,16 @@ input,select,textarea{width:100%;font:inherit;padding:11px 14px;border:2px solid
 .st .aiuto{position:relative;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;text-align:left}
 .st .fumetto{position:absolute;left:-6px;top:calc(100% + 6px);z-index:5;width:270px;max-width:calc(100vw - 60px);padding:8px 10px;border:2px solid var(--ink);border-radius:10px;background:var(--surface);color:var(--ink);font-size:12.5px;font-weight:500;line-height:1.4;box-shadow:3px 3px 0 var(--ink);visibility:hidden;pointer-events:none}
 .st .aiuto:hover .fumetto,.st .aiuto:focus .fumetto{visibility:visible}
+.st .tiles.sei{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
+@media (max-width:640px){.st .tiles.sei{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.st .finto{display:inline-block;max-width:100%;border-radius:8px;background:var(--line);vertical-align:middle}
+.st .presto2{display:inline-block;font-size:11px;font-weight:700;line-height:1.3;padding:3px 9px;border-radius:999px;background:var(--sun);color:#2A1440;white-space:nowrap}
+.st .tile.chiuso{border-style:dashed;box-shadow:none;background:var(--surface)}
+.st .tile.chiuso .presto2{margin-top:6px}
+.st .coperto{position:relative}
+.st .coperto .sotto{opacity:.55;filter:blur(2px);pointer-events:none;user-select:none}
+.st .coperto .sopra{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:92%;display:flex;align-items:center;gap:10px;padding:10px 16px;border:2px solid var(--ink);border-radius:14px;background:var(--surface);box-shadow:3px 3px 0 var(--ink);font-size:14px;font-weight:600}
+.st .thp .presto2{display:block;width:max-content;margin:2px 0 0 auto;font-size:10px;padding:1px 7px}
 .st .apri{display:flex;justify-content:flex-end;gap:8px;margin:22px 0 -10px}
 .st .apri button{font:inherit;font-size:13px;font-weight:700;padding:5px 12px;border:1.5px solid var(--ink);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
 .st .sec>summary{list-style:none;cursor:pointer;margin:30px 0 12px}
@@ -303,6 +313,17 @@ function niceStep(r){ if (r <= 1) return 1; const p = Math.pow(10, Math.floor(Ma
 function barPath(x,y,w,h){ const r = Math.min(4, w/2, h); return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`; }
 const confronto=(c,v,u)=>!c||v==null?null:[c.pos+"° su "+c.su+" profili · ",el("span",{class:v>=c.med?"up":"down"},v>=c.med?"sopra":"sotto")," l’organizzatore tipico ("+num(c.med)+u+")"];
 const carta=(t,big,...note)=>el("div",{class:"card"},el("h3",{},t),big==null?null:el("div",{class:"big"},big),note.filter(Boolean).map(n=>el("p",{class:"note"},n)));
+// «In arrivo»: solo forme finte, i numeri veri non vengono mandati alla pagina (li blocca il database)
+const finto=(w="46px",h="22px")=>el("span",{class:"finto","aria-hidden":"true",style:"width:"+w+";height:"+h});
+const presto=()=>el("span",{class:"presto2"},"In arrivo");
+const tilePresto=(l,d)=>el("div",{class:"tile chiuso"},el("div",{class:"l"},l),el("div",{class:"v"},finto()),el("div",{class:"d"},d),presto());
+const coperto=(testo,...k)=>el("div",{class:"coperto"},el("div",{class:"sotto","aria-hidden":"true"},k),el("div",{class:"sopra"},presto(),el("span",{},testo)));
+const cartaFinta=(t,w)=>el("div",{class:"card"},el("h3",{},t),el("div",{class:"big"},finto(w||"80px","26px")),el("p",{class:"note"},finto("90%","10px")));
+function graficoFinto(){
+  const d=document.createElement("div"); // disegno fisso, uguale per tutti
+  d.innerHTML='<svg viewBox="0 0 900 200" style="display:block;width:100%;height:auto"><g stroke="var(--grid)"><path d="M30 20H890M30 65H890M30 110H890M30 155H890"/></g><path d="M30 150L120 120L210 140L300 70L390 110L480 90L570 125L660 60L750 100L890 80" fill="none" stroke="var(--s1)" stroke-width="3"/><path d="M30 155L210 152L300 135L480 148L660 130L890 145" fill="none" stroke="var(--pink)" stroke-width="3"/></svg>';
+  return d;
+}
 const sezione=(t,cnt,...k)=>el("details",{class:"sec",open:true},el("summary",{},el("h2",{},t),cnt==null?null:el("span",{class:"cnt"},String(cnt))),k);
 const tabella=(testa,righe,t=0)=>el("div",{class:"tw"},el("table",{},el("thead",{},el("tr",{},testa.map((x,i)=>el("th",{scope:"col",class:i===t?"t":null},x)))),el("tbody",{},righe)));
 function instagram(ig,grafici){
@@ -335,10 +356,14 @@ async function statistiche(org,box){
     el("div",{class:"org"},o.foto?el("img",{src:"../"+o.foto,alt:""}):el("div",{class:"ini","aria-hidden":"true"},ini),el("div",{},el("h2",{},org.nome),o.luogo?el("span",{class:"luogo"},"📍 "+o.luogo):null,o.descr?el("p",{},o.descr):null,
       el("p",{},o.ig.flatMap(x=>[el("a",{href:"https://www.instagram.com/"+encodeURIComponent(x)+"/",target:"_blank",rel:"noopener"},"@"+x)," · "]),el("a",{href:"../organizzatori/"+encodeURIComponent(org.slug)+"/",target:"_blank",rel:"noopener"},"pagina su craftyclub.it")),
       el("p",{class:"note"},D.attivi.length+(D.attivi.length===1?" evento attivo":" eventi attivi")+(o.pubblicati?" · "+o.pubblicati+" pubblicati sul sito da ottobre":"")+" · aggiornato al "+gg(r[0].aggiornato)))),
-    el("div",{class:"tiles"},tile("web","Visualizzazioni eventi",num(v.tot),num(v.u30)+" negli ultimi 30 giorni · "+segno(dd)+" rispetto ai 30 prima","Quante volte qualcuno ha aperto la scheda di un tuo evento dal 1° ottobre. Vederlo nell’elenco non conta. I numeri sono anonimi e non comprendono chi blocca le statistiche."),
+    el("div",{class:"tiles sei"},tile("web","Visualizzazioni eventi",num(v.tot),num(v.u30)+" negli ultimi 30 giorni · "+segno(dd)+" rispetto ai 30 prima","Quante volte qualcuno ha aperto la scheda di un tuo evento dal 1° ottobre. Vederlo nell’elenco non conta. I numeri sono anonimi e non comprendono chi blocca le statistiche."),
+      tilePresto("Clic su «Prenota»","chi va a iscriversi dalla scheda"),tilePresto("Salvati e condivisi","cuori, condivisioni e calendario"),tilePresto("Visite alla tua pagina","la tua pagina su craftyclub.it"),tilePresto("Clic verso Instagram","dalla scheda dell’evento"),
       tile("ig","Follower Instagram",fol?num(fol[1]):"—",!fol?"profilo non ancora letto":prima?segno(fol[1]-prima[1])+" in 7 giorni":"storico da poco")),
     el("div",{class:"apri"},el("button",{type:"button",onclick:tutte(true)},"Apri tutto"),el("button",{type:"button",onclick:tutte(false)},"Chiudi tutto")),
-    sezione("Eventi attivi",D.attivi.length,el("div",{class:"card"},D.attivi.length?tabella(["Evento","Data","Visualizzazioni"],D.attivi.map(e=>el("tr",{},el("td",{class:"t"},el("a",{href:"../eventi/"+encodeURIComponent(e.id)+"/",target:"_blank",rel:"noopener"},e.titolo)),el("td",{},e.data?gg(e.data):"senza data"),el("td",{},num(e.viste))))):el("p",{class:"note",style:"margin:0"},"In questo momento non hai eventi sul sito."))),
+    sezione("Confronto con gli altri organizzatori",null,coperto("La tua posizione rispetto alla media del sito",el("div",{class:"cmp"},cartaFinta("Classifica per visualizzazioni"),cartaFinta("Visualizzazioni per evento","50px"),cartaFinta("Chi apre e poi prenota","60px"),cartaFinta("Citazioni su Instagram")))),
+    sezione("Andamento sul sito",null,coperto("Visualizzazioni e clic su «Prenota», giorno per giorno",el("div",{class:"card"},graficoFinto()))),
+    sezione("Eventi attivi",D.attivi.length,el("div",{class:"card"},D.attivi.length?tabella(["Evento","Data","Visualizzazioni",...["Prenota","Salvati","Condivisi"].map(x=>el("span",{class:"thp"},x,presto()))],D.attivi.map(e=>el("tr",{},el("td",{class:"t"},el("a",{href:"../eventi/"+encodeURIComponent(e.id)+"/",target:"_blank",rel:"noopener"},e.titolo)),el("td",{},e.data?gg(e.data):"senza data"),el("td",{},num(e.viste)),[0,1,2].map(()=>el("td",{},finto("26px","12px")))))):el("p",{class:"note",style:"margin:0"},"In questo momento non hai eventi sul sito."))),
+    sezione("Eventi passati",null,coperto("Tutti i tuoi eventi passati, per capire cosa funziona meglio",el("div",{class:"card"},[60,75,50].map(w=>el("div",{style:"display:flex;justify-content:space-between;gap:20px;padding:11px 0"},finto(w+"%","12px"),finto("60px","12px")))))),
     sezione("Citazioni su Instagram",D.citati.length,el("div",{class:"card"},D.citati.length?[tabella(["Data","Post di @crafty.club.it","Account raggiunti","Mi piace","Condivisioni","Salvati"],D.citati.map(c=>el("tr",{},el("td",{},gg(c.data)),el("td",{class:"t"},el("a",{href:sicuro(c.link),target:"_blank",rel:"noopener"},c.titolo),c.tipo?[" ",el("span",{class:"pill"},c.tipo)]:null),["raggiunti","mi_piace","condivisioni","salvati"].map(k=>el("td",{},num(c[k]))))),1),el("p",{class:"note"},"I valori sono di tutto il post, che può citare anche altri organizzatori.")]:el("p",{class:"note",style:"margin:0"},"Non ti abbiamo ancora citato in un post."))),
     sezione("Profilo Instagram",null,instagram(D.ig,grafici)));
   grafici.forEach(f=>f());
