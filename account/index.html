@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-RyA0WLkq4sYmGCjrcvORbU40BYoVdXGyxtrJLd6kbck=' 'sha256-l9iD+uRfJzaah39N2JyPFyQEKixAZleBfdn6u8Sbj10='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://tkrnrhvuuisjcxdheeyu.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-RyA0WLkq4sYmGCjrcvORbU40BYoVdXGyxtrJLd6kbck=' 'sha256-OrHYmm4wBs+v00flD6JWnk2dX6jP45jBX1OzC6tenQQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://tkrnrhvuuisjcxdheeyu.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Area organizzatori · The Crafty Club</title>
 <link rel="icon" type="image/png" sizes="64x64" href="../icons/favicon.png?v=2">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=2">
@@ -366,7 +366,7 @@ function gestione(org,evs,prop,box){
   const posto=el("div",{}), E=new Map(evs.filter(e=>e.dati).map(e=>[e.id,e]));
   const manda=async(id,tipo,dati,nota,ok,foto)=>{ await db("proposte",{method:"POST",headers:{Prefer:"return=minimal"},body:{org_slug:org.slug,evento_id:id,tipo,dati,nota,...(foto?{foto}:{})}}); await statistiche(org,box); msg(ok||"Inviata: la controlliamo e poi va sul sito. Qui vedi a che punto è."); };
   const rapido=(id,tipo,dati,domanda)=>async ev=>{ if(!confirm(domanda)) return; ev.target.disabled=true; try{ await manda(id,tipo,dati,null); }catch(e){ ev.target.disabled=false; e.status===409?msg("C’è già una modifica in attesa per questo evento."):errore(e); } };
-  const ritira=p=>async ev=>{ ev.target.disabled=true; try{ await db("proposte?id=eq."+p.id,{method:"DELETE",headers:{Prefer:"return=minimal"}}); await statistiche(org,box); msg("Ritirato."); }catch(e){ errore(e); } };
+  const ritira=p=>async ev=>{ if(!confirm(p.tipo==="nuovo"?"Vuoi cancellare «"+(p.dati.titolo||"Nuovo evento")+"»? Non verrà pubblicato e dovrai riscriverlo da capo.":p.tipo==="annulla"?"Vuoi cancellare la richiesta di annullamento? L’evento resta sul sito.":"Vuoi cancellare questa modifica? L’evento resta sul sito com’è adesso.")) return; ev.target.disabled=true; try{ await db("proposte?id=eq."+p.id,{method:"DELETE",headers:{Prefer:"return=minimal"}}); await statistiche(org,box); msg("Cancellato."); }catch(e){ errore(e); } };
   const apri=e=>()=>{ msg(""); const b=e.dati; posto.replaceChildren(el("div",{class:"card",style:"margin-bottom:14px"},modulo(b,{},(c,n,fo)=>manda(e.id,"modifica",c,n,null,fo),{invia:"Invia la modifica",annulla:()=>posto.replaceChildren()}),
     el("div",{class:"row",style:"border-top:1.5px solid var(--line);margin-top:16px;padding-top:12px"},b.posti_disponibili===0?el("button",{class:"btn alt",type:"button",onclick:rapido(e.id,"modifica",{posti_disponibili:null},"Ci sono di nuovo posti per «"+b.titolo+"»?")},"Ci sono di nuovo posti"):el("button",{class:"btn alt",type:"button",onclick:rapido(e.id,"modifica",{posti_disponibili:0},"Segniamo «"+b.titolo+"» come esaurito?")},"Segna come esaurito"),
       el("button",{class:"btn alt",type:"button",onclick:rapido(e.id,"annulla",{},"«"+b.titolo+"» è stato annullato? Dopo il nostro controllo lo togliamo dal sito.")},"Evento annullato")),
@@ -376,9 +376,9 @@ function gestione(org,evs,prop,box){
     posto.replaceChildren(el("div",{class:"card",style:"margin-bottom:14px"},modulo({},c,(d,n,fo)=>manda(null,"nuovo",d,n,"Inviato: lo controlliamo e poi va sul sito. Qui vedi a che punto è.",fo),{nuovo:true,invia:"Invia il nuovo evento",annulla:()=>posto.replaceChildren()}))); posto.scrollIntoView({block:"start"}); };
   const inArrivo=prop.filter(p=>p.tipo==="nuovo"&&(p.stato==="in_attesa"||p.stato==="approvata"));
   const testa=el("div",{style:"margin:0 0 14px"},el("button",{class:"btn",type:"button",onclick:nuovo()},"+ Aggiungi un evento"),
-    inArrivo.map(p=>el("div",{class:"row",style:"margin-top:10px;gap:4px 10px"},el("b",{},p.dati.titolo||"Nuovo evento"),el("span",{class:"pill"},p.stato==="approvata"?"approvato, online tra poco":"da controllare"),p.stato==="in_attesa"?el("button",{class:"link",type:"button",onclick:ritira(p)},"Ritira"):null)));
+    inArrivo.map(p=>el("div",{class:"row",style:"margin-top:10px;gap:4px 10px"},el("b",{},p.dati.titolo||"Nuovo evento"),el("span",{class:"pill"},p.stato==="approvata"?"approvato, online tra poco":"da controllare"),p.stato==="in_attesa"?el("button",{class:"link",type:"button",onclick:ritira(p)},"Cancella"):null)));
   const sotto=id=>{ const e=E.get(id); if(!e) return null; const p=prop.find(x=>x.evento_id===id&&(x.stato==="in_attesa"||x.stato==="approvata"));
-    return el("div",{class:"row",style:"gap:4px 10px"},p?[el("span",{class:"pill"},p.stato==="approvata"?"modifica approvata, online tra poco":p.tipo==="annulla"?"annullamento da controllare":"modifica da controllare"),p.stato==="in_attesa"?el("button",{class:"link",type:"button",onclick:ritira(p)},"Ritira"):null]:el("button",{class:"link",type:"button","aria-label":"Modifica "+e.titolo,onclick:apri(e)},"Modifica"),el("button",{class:"link",type:"button","aria-label":"Duplica "+e.titolo,onclick:nuovo(e)},"Duplica")); };
+    return el("div",{class:"row",style:"gap:4px 10px"},p?[el("span",{class:"pill"},p.stato==="approvata"?"modifica approvata, online tra poco":p.tipo==="annulla"?"annullamento da controllare":"modifica da controllare"),p.stato==="in_attesa"?el("button",{class:"link",type:"button",onclick:ritira(p)},"Cancella"):null]:el("button",{class:"link",type:"button","aria-label":"Modifica "+e.titolo,onclick:apri(e)},"Modifica"),el("button",{class:"link",type:"button","aria-label":"Duplica "+e.titolo,onclick:nuovo(e)},"Duplica")); };
   const fatte=prop.filter(p=>p.stato==="rifiutata"||p.stato==="pubblicata").slice(0,5);
   const storia=fatte.length?el("div",{class:"note"},el("b",{},"Le ultime modifiche"),fatte.map(p=>el("div",{},gg(p.creata.slice(0,10))+" · "+((E.get(p.evento_id)||{}).titolo||p.dati.titolo||p.evento_id)+": "+(p.stato==="pubblicata"?(p.tipo==="annulla"?"tolto dal sito":p.tipo==="nuovo"?"nuovo evento pubblicato":"modifica pubblicata"):"non accettata"+(p.motivo?" («"+p.motivo+"»)":""))))):null;
   return {posto,testa,sotto,storia,attivi:E.size?evs:null};
@@ -386,7 +386,7 @@ function gestione(org,evs,prop,box){
 // per chi amministra: prima e dopo, con Approva, Correggi, Rifiuta
 function modifiche(prop,orgs,vicini){
   const N=Object.fromEntries(orgs.map(o=>[o.slug,o.nome])), att=prop.filter(p=>p.stato==="in_attesa"), pronte=prop.length-att.length;
-  const decidi=async(p,body,ok)=>{ const r=await db("proposte?stato=eq.in_attesa&id=eq."+p.id,{method:"PATCH",headers:{Prefer:"return=representation"},body}); await entra(); msg(r&&r.length?ok:"Non c’era più: l’organizzatore l’ha ritirata o era già stata decisa."); };
+  const decidi=async(p,body,ok)=>{ const r=await db("proposte?stato=eq.in_attesa&id=eq."+p.id,{method:"PATCH",headers:{Prefer:"return=representation"},body}); await entra(); msg(r&&r.length?ok:"Non c’era più: l’organizzatore l’ha cancellata o era già stata decisa."); };
   const va="Approvata: va sul sito al prossimo giro, entro un’ora circa se il computer è acceso.";
   const clic=(f)=>async ev=>{ ev.target.disabled=true; try{ await f(); }catch(e){ ev.target.disabled=false; errore(e); } };
   return [el("h2",{style:"margin-top:22px"},"Modifiche agli eventi ("+att.length+")"),pronte?el("p",{class:"soft"},pronte===1?"1 approvata, aspetta di andare sul sito.":pronte+" approvate, aspettano di andare sul sito."):null,
