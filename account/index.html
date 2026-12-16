@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://tkrnrhvuuisjcxdheeyu.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Area organizzatori · The Crafty Club</title>
+<link rel="icon" type="image/png" sizes="64x64" href="../icons/favicon.png?v=2">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#F6F1FF">
+<style>
+/* stessi caratteri e colori della home. Qui niente statistiche GoatCounter: è una pagina personale */
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:400 800;font-stretch:75% 100%;font-display:swap;src:url(../fonts/bricolage-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:400 800;font-stretch:75% 100%;font-display:swap;src:url(../fonts/bricolage-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --bg:#F6F1FF; --surface:#FFFFFF; --ink:#2A1440; --ink-soft:#6B5A80; --line:#E4DAF5;
+  --pink:#FF5FA2; --sun:#FFCF3D; --cobalt:#4A5BFF;
+  --gl:max(18px,env(safe-area-inset-left,0px)); --gr:max(18px,env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1A0F27; --surface:#26173A; --ink:#F7EEFF; --ink-soft:#B8A6CF; --line:#3B2754; color-scheme:dark}
+}
+:root{--bar:#4A5BFF}
+@media (prefers-color-scheme:dark){:root{--bar:#8C97FF}}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",ui-rounded,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 var(--gr) 0 var(--gl)}
+header{padding:12px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo img{display:block;height:62px;width:auto}
+h1{font-size:clamp(32px,8vw,50px);line-height:1;margin:18px 0 14px;font-weight:800;font-stretch:80%;letter-spacing:-.03em}
+h2{font-size:20px;margin:30px 0 10px}
+p{margin:0 0 14px}
+.soft{color:var(--ink-soft);font-size:14px}
+.card{padding:18px;border:2px solid var(--ink);border-radius:20px;background:var(--surface);box-shadow:4px 4px 0 var(--ink);margin:0 0 20px}
+.card h2{margin-top:0}
+label{display:block;font-weight:700;margin:0 0 6px}
+input,select,textarea{width:100%;font:inherit;padding:11px 14px;border:2px solid var(--ink);border-radius:14px;background:var(--bg);color:var(--ink);margin:0 0 14px}
+.btn{font:inherit;display:inline-block;border:2px solid var(--ink);background:var(--sun);color:#2A1440;font-weight:700;padding:10px 18px;border-radius:14px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);text-decoration:none}
+.btn.alt{background:var(--surface);color:var(--ink)}
+.btn[disabled]{opacity:.6;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.link{font:inherit;font-size:14px;font-weight:600;background:none;border:0;padding:4px 0;color:var(--ink);text-decoration:underline;cursor:pointer}
+.msg{padding:12px 16px;border:2px solid var(--ink);border-radius:14px;background:var(--sun);color:#2A1440;font-weight:600;margin:0 0 18px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tiles.due{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles.tre{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:640px){.tiles.tre{grid-template-columns:1fr}}
+h3{font-size:16px;margin:20px 0 8px}
+.tile{padding:14px;border:2px solid var(--line);border-radius:18px;background:var(--surface)}
+.tile .l{font-size:13px;font-weight:600;color:var(--ink-soft);line-height:1.25}
+.tile .v{font-size:32px;font-weight:800;line-height:1.15}
+.tile .d{font-size:12.5px;color:var(--ink-soft);line-height:1.3}
+.chart{border:2px solid var(--line);border-radius:18px;background:var(--surface);padding:14px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:1.5px solid var(--line)}
+.bars button{flex:1 1 0;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;padding:0;border:0;background:none;cursor:pointer}
+.bars i{display:block;width:100%;max-width:18px;background:var(--bar);border-radius:4px 4px 0 0}
+.bars button:hover i,.bars button:focus-visible i{background:var(--pink)}
+.ax{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-soft);margin-top:6px}
+.read{font-size:14px;font-weight:700;min-height:21px;margin:0 0 8px}
+.tw{overflow-x:auto;border:2px solid var(--line);border-radius:18px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:right;padding:10px 12px;border-bottom:1.5px solid var(--line);font-variant-numeric:tabular-nums}
+th{font-size:12.5px;color:var(--ink-soft)}
+th:first-child,td:first-child{text-align:left;min-width:190px}
+tr:last-child td{border-bottom:0}
+td small{display:block;color:var(--ink-soft)}
+td a{color:inherit;font-weight:700}
+.req{padding:12px 0;border-top:1.5px solid var(--line)}
+footer{color:var(--ink-soft);font-size:13px;text-align:center;padding:36px 0 20px;line-height:1.8}
+footer a{color:inherit;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="../" aria-label="The Crafty Club, vai alla home"><picture><source srcset="../img/logo-dark.png?v=2" media="(prefers-color-scheme: dark)"><img src="../img/logo.png?v=2" alt="The Crafty Club" width="540" height="180"></picture></a>
+    <!--menu--><div class="hdr-r"><style>.hdr-r{display:flex;align-items:center;gap:8px}.smenu{position:relative}.smenu summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:var(--ink)}.smenu summary::-webkit-details-marker{display:none}.smenu summary svg{width:24px;height:24px}.smenu nav{position:absolute;right:0;top:calc(100% + 6px);z-index:60;width:320px;max-width:calc(100vw - 24px);max-height:calc(100vh - 90px);overflow-y:auto;background:var(--surface);border:2px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink);padding:12px;display:flex;flex-direction:column;gap:2px}.smenu .mtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px;padding:2px 4px}.smenu .mtop b{font-size:22px;font-weight:800;font-stretch:85%}.smenu .mtop .lang-switch{margin:0}.smenu .mi{display:flex;align-items:center;gap:12px;padding:10px;border:0;border-radius:14px;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:700;text-align:left;text-decoration:none;cursor:pointer;width:100%}.smenu .mi:hover,.smenu .mi:focus-visible{background:var(--bg)}.smenu .mi svg{width:22px;height:22px;flex:none}.smenu .mi .sub{display:block;font-size:12px;font-weight:500;color:var(--ink-soft);margin-top:2px}.smenu .mi .presto{margin-left:auto;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--sun);color:#2A1440}.smenu .mi[aria-current]{background:var(--bg)}.smenu .mi[hidden],.smenu .mnote[hidden]{display:none}.smenu .mnote{margin:2px 10px 6px 44px;font-size:13px;line-height:1.4;color:var(--ink-soft)}.smenu .msub{display:flex;flex-direction:column;margin:0 0 6px 44px}.smenu .msub[hidden]{display:none}.smenu .msub a{padding:8px 10px;border-radius:12px;color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}.smenu .msub a:hover,.smenu .msub a[aria-current]{background:var(--bg)}.smenu hr{border:0;border-top:1.5px solid var(--line);margin:6px 8px;width:auto}</style><details class="smenu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="Menu"><div class="mtop"><b>Menu</b></div><a class="mi" href="../"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"/></svg><span>Home</span></a><button type="button" class="mi mi-acc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.2-3.9 4.2-5.8 7.5-5.8s6.3 1.9 7.5 5.8"/></svg><span>Account<span class="sub">Cliente o organizzatore</span></span><span class="presto">Presto</span></button><p class="mnote" hidden data-t="Gli account arriveranno presto: potrai iscriverti come cliente, per salvare i workshop su tutti i dispositivi e ricevere le novità, oppure come organizzatore, per pubblicare e gestire i tuoi workshop."></p><a class="mi mi-saved" href="../#salvati"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg><span>I tuoi salvati<span class="sub">I workshop che hai salvato col cuore</span></span></a><a class="mi" href="../#calendario"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendario</span></a><a class="mi" href="../#mappa"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg><span>Mappa<span class="sub">Dove sono i workshop</span></span></a><a class="mi" href="../mercatini/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Mercatini creativi<span class="sub">Creativi, designer e illustratori</span></span></a><a class="mi" href="../idee/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M12 8.5v12"/><path d="M12 8.5S10.5 4 8 4.5 6.5 8.5 12 8.5zM12 8.5s1.5-4.5 4-4 1.5 4-4 4z"/></svg><span>Idee e occasioni<span class="sub">Regali, Natale, uncinetto, cucito</span></span></a><a class="mi" href="../organizzatori/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="3.2"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M3 19.5c.9-3.3 3.1-5 5.5-5s4.6 1.7 5.5 5"/><path d="M14.6 14.9c.6-.3 1.2-.4 1.9-.4 2 0 3.6 1.3 4.3 4"/></svg><span>Cerca per organizzatore<span class="sub">Laboratori, atelier e creativi</span></span></a><hr><a class="mi" href="../chi-siamo/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="3.2"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M3 19.5c.9-3.3 3.1-5 5.5-5s4.6 1.7 5.5 5"/><path d="M14.6 14.9c.6-.3 1.2-.4 1.9-.4 2 0 3.6 1.3 4.3 4"/></svg><span>Chi siamo</span></a><a class="mi" href="../#scrivici"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>Scrivici</span></a><a class="mi" href="../#contatti"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg><span>Contatti</span></a><a class="mi" href="../#community"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4.5L3 11.5l5.5 2 2 6 3-4 4.5 3.5z"/><path d="M8.5 13.5l12.5-9"/></svg><span>Community<span class="sub">Canale e gruppo Telegram</span></span></a><a class="mi mi-app" href="../#app" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span>App<span class="sub">Aggiungi alla schermata Home</span></span></a><hr><a class="mi" href="../#privacy"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/></svg><span>Privacy e cookie</span></a><a class="mi" href="../#note-legali"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Note legali</span></a></nav></details><script>document.addEventListener('click',function(e){document.querySelectorAll('details.smenu[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.smenu[open]').forEach(function(d){d.open=false;});});(function(){var m=/iPhone|iPod/.test(navigator.userAgent)||/Android.*Mobile|Mobile.*Android/.test(navigator.userAgent),s=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;document.querySelectorAll('.smenu .mi-app').forEach(function(a){a.hidden=!m||s;});var n=0;try{n=JSON.parse(localStorage.getItem('cc-saved')||'[]').length;}catch(e){}if(n)document.querySelectorAll('.smenu .mi-saved .sub').forEach(function(x){var en=document.documentElement.lang==='en';x.textContent=en?(n===1?'1 saved activity':n+' saved activities'):(n===1?'1 attività salvata':n+' attività salvate');});document.querySelectorAll('.smenu .mi-acc').forEach(function(b){b.addEventListener('click',function(){var t=b.nextElementSibling;if(!t.textContent&&t.dataset.t)t.textContent=t.dataset.t;t.hidden=!t.hidden;});});})();</script></div><!--/menu-->
+  </header>
+  <main>
+    <h1>Area organizzatori</h1>
+    <div id="msg" class="msg" role="status" hidden></div>
+    <div id="app"><p class="soft">Un attimo…</p></div>
+    <noscript><p>Per entrare serve JavaScript attivo nel browser.</p></noscript>
+  </main>
+  <footer>The Crafty Club · Torino<br><a href="../">Home</a> · <a href="../#privacy">Privacy e cookie</a> · <a href="../#note-legali">Note legali</a></footer>
+</div>
+<!--anteprima-->
+<script>
+"use strict";
+const URL_SB="https://tkrnrhvuuisjcxdheeyu.supabase.co", KEY="sb_publishable_yRO0Qc-N4H7LnzN-a1gwlg_Ohg_uXPM"; // chiave pubblica: i permessi li decide il database
+const QUI="https://craftyclub.it/account/", STORE="cc-account", INIZIO="2026-10-01";
+const MESI=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
+const $=id=>document.getElementById(id), app=$("app");
+// crea elementi senza innerHTML: i testi scritti dagli utenti non diventano mai codice
+function el(t,a,...k){ const e=document.createElement(t); for(const [n,v] of Object.entries(a||{})){ if(v==null||v===false) continue; if(n.startsWith("on")) e.addEventListener(n.slice(2),v); else e.setAttribute(n,v===true?"":v); } e.append(...k.flat().filter(x=>x!=null)); return e; }
+const mostra=(...k)=>app.replaceChildren(...k.flat().filter(Boolean));
+function msg(t){ $("msg").textContent=t||""; $("msg").hidden=!t; if(t) scrollTo({top:0}); }
+const gg=s=>{ const [y,m,d]=s.split("-"); return +d+" "+MESI[m-1]+(y!==String(new Date().getFullYear())?" "+y:""); };
+
+let ses=null;
+const salva=s=>{ ses=s; try{ s?localStorage.setItem(STORE,JSON.stringify(s)):localStorage.removeItem(STORE); }catch(e){} };
+async function http(path,opt={}){
+  if(window.CC_DEMO) return window.CC_DEMO(path,opt);
+  let r;
+  try{ r=await fetch(URL_SB+path,{method:opt.method||"GET",headers:{apikey:KEY,"Content-Type":"application/json",...(opt.token?{Authorization:"Bearer "+opt.token}:{}),...(opt.headers||{})},body:opt.body?JSON.stringify(opt.body):undefined}); }
+  catch(e){ throw Object.assign(new Error("rete"),{status:0}); }
+  const t=await r.text(); let j=null; try{ j=t?JSON.parse(t):null; }catch(e){}
+  if(!r.ok) throw Object.assign(new Error((j&&(j.msg||j.message||j.error_description))||"errore"),{status:r.status,code:j&&(j.error_code||j.code)});
+  return j;
+}
+let rinnovo=null;
+async function token(){
+  if(ses.exp-60>Date.now()/1000) return ses.at;
+  rinnovo=rinnovo||http("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:ses.rt}})
+    .then(j=>salva({at:j.access_token,rt:j.refresh_token,exp:Date.now()/1000+j.expires_in})).finally(()=>{ rinnovo=null; });
+  try{ await rinnovo; }catch(e){ if(e.status>=400&&e.status<500&&e.status!==429) e.fuori=true; throw e; }
+  return ses.at;
+}
+const db=async(path,opt={})=>http("/rest/v1/"+path,{...opt,token:await token()});
+function errore(e){
+  console.error(e);
+  if(e.fuori||e.status===401){ salva(null); accesso(); msg("L’accesso è scaduto: chiedi un nuovo link."); return; }
+  msg(e.status===0?"Non riesco a collegarmi: controlla la connessione e riprova.":"Qualcosa non ha funzionato. Riprova tra poco o scrivici a crafty.club.info@gmail.com.");
+}
+
+// 1. accesso: mail con il link, senza password
+function accesso(){
+  const inp=el("input",{id:"mail",type:"email",required:true,autocomplete:"email",inputmode:"email",placeholder:"nome@esempio.it",maxlength:"200"});
+  const b=el("button",{class:"btn",type:"submit"},"Mandami il link");
+  const f=el("form",{class:"card",onsubmit:async ev=>{
+    ev.preventDefault(); msg(""); b.disabled=true; const email=inp.value.trim();
+    try{
+      await http("/auth/v1/otp?redirect_to="+encodeURIComponent(QUI),{method:"POST",body:{email,create_user:true}});
+      mostra(el("div",{class:"card"},el("h2",{},"Controlla la posta"),el("p",{},"Abbiamo mandato un link a ",el("b",{},email),". Aprilo da questo dispositivo per entrare."),
+        el("p",{class:"soft"},"Non arriva? Guarda nello spam e aspetta qualche minuto prima di chiederne un altro."),el("button",{class:"link",type:"button",onclick:accesso},"Usa un’altra mail")));
+    }catch(e){ b.disabled=false;
+      if(e.status===429) msg("Troppe richieste in poco tempo: riprova più tardi.");
+      else if(e.status===400||e.status===422) msg("Non riusciamo a mandare il link a questo indirizzo: controlla che sia scritto bene."); else errore(e); }
+  }},el("h2",{},"Entra o crea il tuo account"),el("p",{},"Scrivi la tua mail: ti mandiamo un link per entrare, senza password."),el("label",{for:"mail"},"La tua mail"),inp,b,
+    el("p",{class:"soft",style:"margin:14px 0 0"},"Usiamo la mail solo per l’accesso e per scriverti del tuo account. ",el("a",{href:"../#privacy",style:"color:inherit"},"Privacy e cookie")));
+  mostra(el("p",{},"Organizzi workshop, corsi o attività che sono su The Crafty Club? Qui vedi quante persone aprono le tue schede, quando ti citiamo su Instagram e come va il tuo profilo."),f);
+}
+
+// 2. «sono io questo organizzatore»
+function richiedi(orgs,miei){
+  const presi=new Set(miei.map(r=>r.org_slug)), lista=orgs.filter(o=>!presi.has(o.slug));
+  const inp=el("input",{id:"org",list:"orgs",required:true,autocomplete:"off",placeholder:"Scrivi il nome…"});
+  const dl=el("datalist",{id:"orgs"},lista.map(o=>el("option",{value:o.nome})));
+  const txt=el("textarea",{id:"nota",rows:"3",maxlength:"500",placeholder:"Per esempio: gestisco il laboratorio"});
+  const b=el("button",{class:"btn",type:"submit"},"Invia la richiesta");
+  return el("form",{class:"card",onsubmit:async ev=>{
+    ev.preventDefault(); msg("");
+    const v=inp.value.trim().toLowerCase(), o=lista.find(x=>x.nome.toLowerCase()===v);
+    if(!o){ msg("Scegli un nome dall’elenco. Se non c’è, scrivici a crafty.club.info@gmail.com."); return; }
+    b.disabled=true;
+    try{ await db("richieste",{method:"POST",headers:{Prefer:"return=minimal"},body:{org_slug:o.slug,messaggio:txt.value.trim()||null}}); await entra(); msg("Richiesta inviata: controlliamo che sia davvero il tuo profilo e ti facciamo entrare."); }
+    catch(e){ b.disabled=false; errore(e); }
+  }},el("h2",{},miei.length?"Gestisci anche un altro profilo?":"Chi sei?"),el("p",{},"Cerca il nome con cui compari sul sito. Prima di mostrarti le statistiche controlliamo che sia davvero tuo: possiamo scriverti dal profilo Instagram."),
+    el("label",{for:"org"},"Nome dell’organizzatore"),inp,dl,el("label",{for:"nota"},"Due parole per noi (facoltativo)"),txt,b);
+}
+
+// 3. statistiche gratuite di un organizzatore (le altre non arrivano alla pagina: le blocca il database)
+const num=n=>n==null?"n.d.":String(Math.round(n*10)/10).replace(".",",").replace(/\B(?=(\d{3})+(?!\d)(?=,|$))/g,".");
+const conta=(n,uno,tanti)=>num(n)+" "+(n===1?uno:tanti);
+const tile=(l,v,...d)=>el("div",{class:"tile"},el("div",{class:"l"},l),el("div",{class:"v"},v),d.filter(Boolean).map(x=>el("div",{class:"d"},x)));
+const tabella=(testa,righe)=>el("div",{class:"tw"},el("table",{},el("thead",{},el("tr",{},testa.map(x=>el("th",{scope:"col"},x)))),el("tbody",{},righe)));
+const sicuro=u=>/^https:\/\//.test(u||"")?u:null;
+const rispetto=(c,u)=>c?c.pos+"° su "+c.su+" profili. A metà classifica: "+num(c.med)+u:null;
+function linea(st){
+  const W=600,H=120,v=st.map(x=>x[1]),mi=Math.min(...v),ma=Math.max(...v),t=st.map(x=>+new Date(x[0]+"T12:00:00")),X=i=>10+(W-20)*(t[i]-t[0])/((t[t.length-1]-t[0])||1),Y=i=>H-12-(H-24)*(v[i]-mi)/((ma-mi)||1);
+  const s=(n,a,...k)=>{ const e=document.createElementNS("http://www.w3.org/2000/svg",n); for(const q in a) e.setAttribute(q,a[q]); e.append(...k); return e; };
+  return s("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"Follower da "+num(v[0])+" a "+num(v[v.length-1]),style:"display:block;width:100%;height:auto"},
+    s("polyline",{points:st.map((_,i)=>X(i)+","+Y(i)).join(" "),fill:"none",stroke:"var(--bar)","stroke-width":"2.5","stroke-linejoin":"round"}),
+    ...st.map((x,i)=>s("circle",{cx:X(i),cy:Y(i),r:"5",fill:"var(--bar)",stroke:"var(--surface)","stroke-width":"2"},s("title",{},gg(x[0])+": "+num(x[1])+" follower"))));
+}
+function instagram(ig){
+  if(!ig||!ig.storico) return el("p",{},!ig?"Non abbiamo ancora collegato il tuo profilo Instagram: scrivici a crafty.club.info@gmail.com e lo aggiungiamo.":ig.errore?"Dati non disponibili: Instagram li fornisce solo per i profili aziendali o creator.":"Non abbiamo ancora letto il tuo profilo: i dati arrivano nei prossimi giorni.");
+  const st=ig.storico, u=st[st.length-1], d=u[1]-st[0][1], posts=[...ig.ultimi].reverse(), max=Math.max(1,...posts.map(x=>x.like||0));
+  const base="Tocca una barra per i dettagli del post", read=el("p",{class:"read","aria-live":"polite"},base);
+  return [el("div",{class:"tiles tre"},
+      tile("Follower",num(u[1]),st.length>1?"Dal "+gg(st[0][0])+": "+(d>=0?"+":"")+num(d):null,rispetto(ig.conf.fol&&{...ig.conf.fol,med:Math.round(ig.conf.fol.med)},"")),
+      tile("Mi piace medi",num(ig.like),"Sugli ultimi "+posts.length+" post, con "+num(ig.commenti)+" commenti medi",ig.like==null?"Il profilo nasconde il numero di mi piace":rispetto(ig.conf.like,"")),
+      tile("Interazione",ig.eng==null?"n.d.":num(ig.eng)+"%","Mi piace e commenti medi, divisi per i follower",rispetto(ig.conf.eng,"%"))),
+    st.length>1?[el("h3",{},"Follower nel tempo"),el("div",{class:"chart"},linea(st),el("div",{class:"ax"},el("span",{},gg(st[0][0])+": "+num(st[0][1])),el("span",{},gg(u[0])+": "+num(u[1]))))]:null,
+    ig.like!=null&&posts.length?[el("h3",{},"Mi piace degli ultimi post"),el("div",{class:"chart"},read,el("div",{class:"bars",onmouseleave:()=>{ read.textContent=base; }},posts.map(x=>{
+      const t=gg(x.data)+": "+(x.like==null?"mi piace nascosti":num(x.like)+" mi piace")+", "+conta(x.commenti||0,"commento","commenti"), su=()=>{ read.textContent=t; };
+      return el("button",{type:"button","aria-label":t,onmouseenter:su,onfocus:su,onclick:su},el("i",{style:"height:"+(x.like?Math.max(4,Math.round(100*x.like/max)):0)+"%"})); })),
+      el("div",{class:"ax"},el("span",{},gg(posts[0].data)),el("span",{},gg(posts[posts.length-1].data))))]:null].flat(2);
+}
+async function statistiche(org,box){
+  box.replaceChildren(el("p",{class:"soft"},"Carico i numeri…"));
+  const r=await db("pannelli?select=dati,aggiornato&org_slug=eq."+encodeURIComponent(org.slug));
+  if(!r.length){ box.replaceChildren(el("h2",{style:"font-size:26px"},org.nome),el("p",{},"Le statistiche non sono ancora pronte: torna domani.")); return; }
+  const D=r[0].dati, v=D.viste;
+  box.replaceChildren(...[el("h2",{style:"font-size:26px"},org.nome),
+    el("p",{class:"soft"},"Aggiornate al "+gg(r[0].aggiornato)+"."),
+    el("h2",{},"Sul sito"),
+    el("div",{class:"tiles due"},tile("Visualizzazioni delle tue schede",num(v.tot),"Dal "+gg(INIZIO),num(v.u30)+" negli ultimi 30 giorni, "+num(v.p30)+" nei 30 prima"),tile("Eventi attivi",num(D.attivi.length),"Ora su The Crafty Club")),
+    el("p",{class:"soft",style:"margin-top:10px"},"Una visualizzazione è qualcuno che apre la scheda per leggerla: vederla nell’elenco non conta. I numeri sono anonimi e non comprendono chi blocca le statistiche."),
+    el("h2",{},"Eventi attivi"),
+    D.attivi.length?tabella(["Evento","Data","Visualizzazioni"],D.attivi.map(e=>el("tr",{},el("td",{},el("a",{href:"../eventi/"+encodeURIComponent(e.id)+"/",target:"_blank",rel:"noopener"},e.titolo)),el("td",{},e.data?gg(e.data):"senza data"),el("td",{},num(e.viste))))):el("p",{},"In questo momento non hai eventi sul sito."),
+    el("h2",{},"Citazioni su Instagram"),
+    D.citati.length?[tabella(["Post di @crafty.club.it","Data","Account raggiunti","Mi piace","Condivisioni","Salvati"],D.citati.map(c=>el("tr",{},el("td",{},el("a",{href:sicuro(c.link),target:"_blank",rel:"noopener"},c.titolo)),el("td",{},gg(c.data)),["raggiunti","mi_piace","condivisioni","salvati"].map(k=>el("td",{},num(c[k])))))),el("p",{class:"soft",style:"margin-top:10px"},"I numeri sono di tutto il post, che può citare anche altri organizzatori.")]:el("p",{},"Non ti abbiamo ancora citato in un post."),
+    el("h2",{},"Il tuo profilo Instagram"),instagram(D.ig)].flat(2));
+}
+
+// 4. approvazioni (solo chi è in privato.admin: lo decide il database, non questa pagina)
+function approvazioni(attesa,orgs,box){
+  const O=Object.fromEntries(orgs.map(o=>[o.slug,o]));
+  const decidi=(r,stato)=>async ev=>{ ev.target.disabled=true; try{ await db("richieste?id=eq."+r.id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:{stato}}); await entra(); msg(stato==="approvata"?"Approvata: ora vede le sue statistiche.":"Richiesta rifiutata."); }catch(e){ errore(e); } };
+  const sel=el("select",{id:"vedi",onchange:()=>{ const o=O[sel.value]; if(o) statistiche(o,box).catch(errore); }},el("option",{value:""},"Scegli…"),orgs.map(o=>el("option",{value:o.slug},o.nome)));
+  return el("div",{class:"card"},el("h2",{},"Richieste da approvare ("+attesa.length+")"),
+    attesa.length?attesa.map(r=>{ const o=O[r.org_slug]||{nome:r.org_slug}; return el("div",{class:"req"},el("p",{},el("b",{},r.email)," dice di essere ",el("b",{},o.nome),o.instagram?" (@"+o.instagram.replace(/, /g,", @")+")":""),
+      r.messaggio?el("p",{class:"soft"},"«"+r.messaggio+"»"):null,el("div",{class:"row"},el("button",{class:"btn",type:"button",onclick:decidi(r,"approvata")},"Approva"),el("button",{class:"btn alt",type:"button",onclick:decidi(r,"rifiutata")},"Rifiuta"))); }):el("p",{class:"soft"},"Nessuna richiesta in attesa."),
+    el("h2",{style:"margin-top:22px"},"Guarda le statistiche di un organizzatore"),el("label",{for:"vedi",class:"soft"},"Organizzatore"),sel);
+}
+
+async function entra(){
+  msg("");
+  const [orgs,ric,admin]=await Promise.all([db("organizzatori?select=slug,nome,instagram&order=nome"),db("richieste?select=*&order=creata"),db("rpc/sono_admin",{method:"POST",body:{}}).catch(e=>{ if(e.status===404) return false; throw e; })]);
+  const io=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(ses.at.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));
+  const miei=ric.filter(r=>r.user_id===io.sub), O=Object.fromEntries(orgs.map(o=>[o.slug,o])), box=el("section",{"aria-live":"polite"});
+  const ok=miei.filter(r=>r.stato==="approvata"&&O[r.org_slug]).map(r=>O[r.org_slug]);
+  const stato=miei.filter(r=>r.stato!=="approvata").map(r=>el("p",{class:"card"},el("b",{},(O[r.org_slug]||{nome:r.org_slug}).nome),r.stato==="in_attesa"?": richiesta in attesa. Appena la controlliamo vedrai qui le statistiche.":": non siamo riuscite a confermare che il profilo è tuo. Scrivici a crafty.club.info@gmail.com."));
+  let scelta=null;
+  if(ok.length>1) scelta=el("select",{"aria-label":"Profilo",onchange:ev=>statistiche(O[ev.target.value],box).catch(errore)},ok.map(o=>el("option",{value:o.slug},o.nome)));
+  mostra(el("div",{class:"row",style:"justify-content:space-between;margin-bottom:14px"},el("span",{class:"soft"},"Sei dentro come "+io.email),el("button",{class:"link",type:"button",onclick:esci},"Esci")),
+    admin?approvazioni(ric.filter(r=>r.stato==="in_attesa"),orgs,box):null,stato,scelta,box,el("div",{style:"height:30px"}),richiedi(orgs,miei),
+    el("p",{class:"soft"},"Vuoi andare via? ",el("button",{class:"link",type:"button",onclick:elimina},"Elimina il mio account")));
+  if(ok.length) await statistiche(ok[0],box);
+}
+async function esci(){ try{ await http("/auth/v1/logout?scope=local",{method:"POST",token:await token()}); }catch(e){} salva(null); msg(""); accesso(); }
+async function elimina(){
+  if(!confirm("Eliminiamo subito il tuo account, la mail e le richieste. Non si può annullare. Le tue attività restano sul sito. Procediamo?")) return;
+  try{ await db("rpc/elimina_account",{method:"POST",body:{}}); salva(null); accesso(); msg("Account eliminato."); }catch(e){ errore(e); }
+}
+
+(async()=>{
+  const h=new URLSearchParams(location.hash.slice(1));
+  if(h.get("access_token")||h.get("error")) history.replaceState(null,"",location.pathname); // il link di accesso non resta nell’indirizzo
+  if(h.get("access_token")&&h.get("refresh_token")) salva({at:h.get("access_token"),rt:h.get("refresh_token"),exp:Date.now()/1000+Number(h.get("expires_in")||3600)});
+  else try{ ses=JSON.parse(localStorage.getItem(STORE)); }catch(e){}
+  if(window.CC_DEMO&&window.CC_DEMO.ses) ses=window.CC_DEMO.ses;
+  if(!ses||!ses.at){ accesso(); if(h.get("error")) msg("Il link non è più valido o è già stato usato: chiedine uno nuovo."); return; }
+  try{ await entra(); }catch(e){ mostra(el("button",{class:"btn",type:"button",onclick:()=>location.reload()},"Riprova")); errore(e); }
+})();
+</script>
+</body>
+</html>
