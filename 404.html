@@ -31,7 +31,7 @@ h2{font-size:18px;margin:34px 0 10px}
 <a class="go" id="g" href="/">Vedi tutte le attività</a>
 <h2 id="h">Per categoria</h2>
 <div class="links">
-<a href="/ceramica/">Ceramica</a><a href="/pittura/">Pittura</a><a href="/stampa/">Carta e stampa</a><a href="/esoterico/">Esoterico</a><a href="/piante/">Piante</a><a href="/gioielli/">Gioielli</a><a href="/tessile/">Tessile</a><a href="/cucina/">Cucina</a><a href="/degustazioni/">Degustazioni</a><a href="/musica-e-teatro/">Musica e teatro</a><a href="/movimento/">Movimento</a><a href="/scrittura/">Scrittura</a><a href="/fotografia/">Fotografia</a><a href="/per-famiglie/">Per famiglie</a><a href="/altro/">Altro</a><a href="/mercatini/">Mercatini creativi</a><a href="/organizzatori/">Cerca per organizzatore</a>
+<a href="/ceramica/">Ceramica</a><a href="/pittura/">Pittura</a><a href="/stampa/">Carta e stampa</a><a href="/esoterico/">Esoterico</a><a href="/piante/">Piante</a><a href="/gioielli/">Gioielli</a><a href="/tessile/">Tessile</a><a href="/cucina/">Cucina</a><a href="/degustazioni/">Degustazioni</a><a href="/musica-e-teatro/">Musica e teatro</a><a href="/movimento/">Movimento</a><a href="/scrittura/">Scrittura</a><a href="/fotografia/">Fotografia</a><a href="/per-famiglie/">Per famiglie</a><a href="/altro/">Altro</a><a href="/mercatini/">Mercatini di Natale e creativi</a><a href="/organizzatori/">Cerca per organizzatore</a>
 </div>
 </div>
 <script>
@@ -40,7 +40,7 @@ if(/^\/en\//.test(location.pathname)){document.documentElement.lang="en";documen
 document.getElementById("t").textContent="This page doesn’t exist";
 document.getElementById("p").textContent="The event may be over or the address may have changed. All the upcoming workshops, courses and activities are on the home page.";
 var g=document.getElementById("g");g.textContent="See all activities";g.href="/en/";document.getElementById("h").textContent="By category";
-var T={"Ceramica":"Ceramics","Pittura":"Painting","Carta e stampa":"Paper and printing","Esoterico":"Esoteric","Piante":"Plants","Gioielli":"Jewellery","Tessile":"Textiles","Cucina":"Cooking","Degustazioni":"Tastings","Musica e teatro":"Music and theatre","Movimento":"Dance and movement","Scrittura":"Writing","Fotografia":"Photography","Per famiglie":"For families","Altro":"Other","Mercatini creativi":"Creative markets","Cerca per organizzatore":"Browse by organizer"};
+var T={"Ceramica":"Ceramics","Pittura":"Painting","Carta e stampa":"Paper and printing","Esoterico":"Esoteric","Piante":"Plants","Gioielli":"Jewellery","Tessile":"Textiles","Cucina":"Cooking","Degustazioni":"Tastings","Musica e teatro":"Music and theatre","Movimento":"Dance and movement","Scrittura":"Writing","Fotografia":"Photography","Per famiglie":"For families","Altro":"Other","Mercatini di Natale e creativi":"Christmas and creative markets","Cerca per organizzatore":"Browse by organizer"};
 document.querySelectorAll(".links a").forEach(function(a){a.href="/en"+a.getAttribute("href");a.textContent=T[a.textContent]||a.textContent;});}
 </script>
 </body>
