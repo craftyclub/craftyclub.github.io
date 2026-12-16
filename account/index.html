@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://tkrnrhvuuisjcxdheeyu.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-RyA0WLkq4sYmGCjrcvORbU40BYoVdXGyxtrJLd6kbck=' 'sha256-8oHa43cK97ngnR5PxwP4/39mKSTTZ/6Ywfn7dngBqNY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://tkrnrhvuuisjcxdheeyu.supabase.co https://api.pwnedpasswords.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Area organizzatori · The Crafty Club</title>
 <link rel="icon" type="image/png" sizes="64x64" href="../icons/favicon.png?v=2">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=2">
@@ -73,6 +73,7 @@ input,select,textarea{width:100%;font:inherit;padding:11px 14px;border:2px solid
 .st .tile.chiuso .presto2{margin-top:6px}
 .st .coperto{position:relative}
 .st .coperto .sotto{opacity:.55;filter:blur(2px);pointer-events:none;user-select:none}
+@media (max-width:640px){.st .coperto .sopra{flex-direction:column;gap:6px!important;text-align:center}}
 .st .coperto .sopra{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:92%;display:flex;align-items:center;gap:10px;padding:10px 16px;border:2px solid var(--ink);border-radius:14px;background:var(--surface);box-shadow:3px 3px 0 var(--ink);font-size:14px;font-weight:600}
 .st .thp .presto2{display:block;width:max-content;margin:2px 0 0 auto;font-size:10px;padding:1px 7px}
 .st .apri{display:flex;justify-content:flex-end;gap:8px;margin:22px 0 -10px}
@@ -142,7 +143,10 @@ function msg(t){ $("msg").textContent=t||""; $("msg").hidden=!t; if(t) scrollTo(
 const gg=s=>{ const [y,m,d]=s.split("-"); return +d+" "+MESI[m-1]+(y!==String(new Date().getFullYear())?" "+y:""); };
 
 let ses=null;
-const salva=s=>{ ses=s; try{ s?localStorage.setItem(STORE,JSON.stringify(s)):localStorage.removeItem(STORE); }catch(e){} };
+// «Ricordami» = resta sul dispositivo (localStorage), altrimenti finisce chiudendo la scheda (sessionStorage); dopo 14 giorni senza usarlo si esce
+const FERMO=14*864e5;
+const salva=s=>{ ses=s; try{ localStorage.removeItem(STORE); sessionStorage.removeItem(STORE); if(s){ s.uso=Date.now(); (s.breve?sessionStorage:localStorage).setItem(STORE,JSON.stringify(s)); } }catch(e){} };
+const leggi=()=>{ try{ const s=JSON.parse(sessionStorage.getItem(STORE)||localStorage.getItem(STORE)); if(s&&Date.now()-(s.uso||Date.now())>FERMO){ salva(null); return null; } return s; }catch(e){ return null; } };
 async function http(path,opt={}){
   if(window.CC_DEMO) return window.CC_DEMO(path,opt);
   let r;
@@ -156,7 +160,7 @@ let rinnovo=null;
 async function token(){
   if(ses.exp-60>Date.now()/1000) return ses.at;
   rinnovo=rinnovo||http("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:ses.rt}})
-    .then(j=>salva({link:ses.link,at:j.access_token,rt:j.refresh_token,exp:Date.now()/1000+j.expires_in})).finally(()=>{ rinnovo=null; });
+    .then(j=>salva({link:ses.link,breve:ses.breve,at:j.access_token,rt:j.refresh_token,exp:Date.now()/1000+j.expires_in})).finally(()=>{ rinnovo=null; });
   try{ await rinnovo; }catch(e){ if(e.status>=400&&e.status<500&&e.status!==429) e.fuori=true; throw e; }
   return ses.at;
 }
@@ -171,6 +175,7 @@ function errore(e){
 function accesso(){
   const inp=el("input",{id:"mail",type:"email",required:true,autocomplete:"username",inputmode:"email",placeholder:"nome@esempio.it",maxlength:"200"});
   const pw=el("input",{id:"pw",type:"password",required:true,autocomplete:"current-password",maxlength:"72"});
+  const ric=el("input",{type:"checkbox",checked:true,style:"width:auto;margin:0 8px 0 0"});
   const b=el("button",{class:"btn",type:"submit"},"Entra"), b2=el("button",{class:"btn alt",type:"button",onclick:link},"Mandami il link");
   const ferma=x=>{ b.disabled=b2.disabled=x; };
   async function link(){
@@ -191,8 +196,8 @@ function accesso(){
       if(e.status===429) msg("Troppi tentativi in poco tempo: riprova più tardi.");
       else if(e.status===400) msg("Mail o password non corrette. Se è la prima volta o non la ricordi, usa «Mandami il link»."); else errore(e);
       return; }
-    salva({at:j.access_token,rt:j.refresh_token,exp:Date.now()/1000+j.expires_in}); avvia();
-  }},el("h2",{},"Entra"),el("label",{for:"mail"},"La tua mail"),inp,el("label",{for:"pw"},"Password"),pw,b,
+    salva({breve:!ric.checked,at:j.access_token,rt:j.refresh_token,exp:Date.now()/1000+j.expires_in}); avvia();
+  }},el("h2",{},"Entra"),el("label",{for:"mail"},"La tua mail"),inp,el("label",{for:"pw"},"Password"),pw,el("label",{style:"display:flex;align-items:center;font-weight:500;margin-bottom:16px"},ric,"Ricordami su questo dispositivo (non sui computer di altri)"),b,
     el("div",{style:"border-top:1.5px solid var(--line);margin:20px 0 0;padding:16px 0 0"},el("p",{},el("b",{},"È la prima volta, o non ricordi la password?")," Scrivi la mail qui sopra: ti mandiamo un link e poi scegli la password."),b2),
     el("p",{class:"soft",style:"margin:16px 0 0"},"Usiamo la mail solo per l’accesso e per scriverti del tuo account. ",el("a",{href:"../#privacy",style:"color:inherit"},"Privacy e cookie")));
   mostra(el("p",{},"Organizzi workshop, corsi o attività che sono su The Crafty Club? Qui vedi quante persone aprono le tue schede, quando ti citiamo su Instagram e come va il tuo profilo."),f);
@@ -207,12 +212,30 @@ function conferma(hash){
   }},"Entra");
   mostra(el("div",{class:"card"},el("h2",{},"Ci siamo quasi"),el("p",{},"Tocca il pulsante per entrare: poi scegli la password."),b));
 }
+// quante volte la password compare negli archivi di password rubate: si mandano solo i primi 5 caratteri della sua impronta, mai la password
+async function rubata(pw){
+  try{
+    const h=[...new Uint8Array(await crypto.subtle.digest("SHA-1",new TextEncoder().encode(pw)))].map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();
+    const r=await fetch("https://api.pwnedpasswords.com/range/"+h.slice(0,5),{headers:{"Add-Padding":"true"}}); if(!r.ok) return false;
+    return (await r.text()).split("\n").some(x=>{ const [a,n]=x.trim().split(":"); return a===h.slice(5)&&Number(n)>0; });
+  }catch(e){ return false; } // se il servizio non risponde non blocchiamo nessuno
+}
+// ricontrolla la password attuale prima delle azioni delicate (e rinnova l’accesso)
+async function ricontrolla(pw){
+  const j=await http("/auth/v1/token?grant_type=password",{method:"POST",body:{email:chiSono().email,password:pw}});
+  salva({breve:ses.breve,at:j.access_token,rt:j.refresh_token,exp:Date.now()/1000+j.expires_in});
+}
+const sbagliata=e=>{ if(e.status===400) msg("La password attuale non è corretta."); else if(e.status===429) msg("Troppi tentativi in poco tempo: riprova più tardi."); else errore(e); };
 // dopo il link la password si sceglie sempre (anche per sostituirne una dimenticata); annulla = si arriva da «Cambia password»
 function scegliPassword(annulla){
-  const io=chiSono(), pw=el("input",{id:"pw1",type:"password",required:true,minlength:"8",maxlength:"72",autocomplete:"new-password"});
+  const io=chiSono(), att=el("input",{id:"pw0",type:"password",required:true,maxlength:"72",autocomplete:"current-password"}), pw=el("input",{id:"pw1",type:"password",required:true,minlength:"12",maxlength:"72",autocomplete:"new-password"});
   const vedi=el("input",{type:"checkbox",style:"width:auto;margin:0 8px 0 0",onchange:()=>{ pw.type=vedi.checked?"text":"password"; }}), b=el("button",{class:"btn",type:"submit"},"Salva la password");
   mostra(el("form",{class:"card",onsubmit:async ev=>{
     ev.preventDefault(); msg(""); b.disabled=true;
+    const nome=io.email.split("@")[0].toLowerCase(), v=pw.value.toLowerCase();
+    if((nome.length>3&&v.includes(nome))||v.includes("craftyclub")||new Set(v).size<5){ b.disabled=false; msg("Questa password è troppo facile da indovinare: prova con tre o quattro parole a caso."); return; }
+    if(await rubata(pw.value)){ b.disabled=false; msg("Questa password compare negli elenchi di password rubate da altri siti: scegline un’altra, e cambiala anche dove la usi già."); return; }
+    if(annulla){ try{ await ricontrolla(att.value); }catch(e){ b.disabled=false; sbagliata(e); return; } }
     try{ await http("/auth/v1/user",{method:"PUT",token:await token(),body:{password:pw.value,data:{ha_password:true}}}); }
     catch(e){ b.disabled=false;
       if(e.code==="same_password") msg("È uguale a quella di prima: scegline una diversa.");
@@ -220,10 +243,10 @@ function scegliPassword(annulla){
       else if(e.code==="reauthentication_needed"){ salva(null); accesso(); msg("Per sicurezza, per cambiare la password chiedi un nuovo link."); }
       else errore(e);
       return; }
-    salva({at:ses.at,rt:ses.rt,exp:0}); // rinnova l’accesso, così sa che la password c’è
+    salva({breve:ses.breve,at:ses.at,rt:ses.rt,exp:0}); // rinnova l’accesso, così sa che la password c’è
     await avvia(); if(ses) msg("Password salvata: la prossima volta entri con mail e password.");
-  }},el("h2",{},annulla?"Cambia password":"Scegli la password"),el("p",{},"La userai per entrare con ",el("b",{},io.email),". Almeno 8 caratteri, diversa da quelle che usi altrove."),
-    el("input",{type:"email",value:io.email,autocomplete:"username",readonly:true,hidden:true}),el("label",{for:"pw1"},"Nuova password"),pw,
+  }},el("h2",{},annulla?"Cambia password":"Scegli la password"),el("p",{},"La userai per entrare con ",el("b",{},io.email),". Almeno 12 caratteri e diversa da quelle che usi altrove: vanno benissimo tre o quattro parole a caso."),
+    el("input",{type:"email",value:io.email,autocomplete:"username",readonly:true,hidden:true}),annulla?[el("label",{for:"pw0"},"Password attuale"),att]:null,el("label",{for:"pw1"},"Nuova password"),pw,
     el("label",{style:"display:flex;align-items:center;font-weight:500;margin-bottom:16px"},vedi,"Mostra la password"),
     el("div",{class:"row"},b,el("button",{class:"link",type:"button",onclick:annulla?avvia:esci},annulla?"Annulla":"Esci"))));
 }
@@ -315,7 +338,7 @@ const confronto=(c,v,u)=>!c||v==null?null:[c.pos+"° su "+c.su+" profili · ",el
 const carta=(t,big,...note)=>el("div",{class:"card"},el("h3",{},t),big==null?null:el("div",{class:"big"},big),note.filter(Boolean).map(n=>el("p",{class:"note"},n)));
 // «In arrivo»: solo forme finte, i numeri veri non vengono mandati alla pagina (li blocca il database)
 const finto=(w="46px",h="22px")=>el("span",{class:"finto","aria-hidden":"true",style:"width:"+w+";height:"+h});
-const presto=()=>el("span",{class:"presto2"},"In arrivo");
+const presto=t=>el("span",{class:"presto2"},t||"In arrivo con l’abbonamento");
 const tilePresto=(l,d)=>el("div",{class:"tile chiuso"},el("div",{class:"l"},l),el("div",{class:"v"},finto()),el("div",{class:"d"},d),presto());
 const coperto=(testo,...k)=>el("div",{class:"coperto"},el("div",{class:"sotto","aria-hidden":"true"},k),el("div",{class:"sopra"},presto(),el("span",{},testo)));
 const cartaFinta=(t,w)=>el("div",{class:"card"},el("h3",{},t),el("div",{class:"big"},finto(w||"80px","26px")),el("p",{class:"note"},finto("90%","10px")));
@@ -362,7 +385,7 @@ async function statistiche(org,box){
     el("div",{class:"apri"},el("button",{type:"button",onclick:tutte(true)},"Apri tutto"),el("button",{type:"button",onclick:tutte(false)},"Chiudi tutto")),
     sezione("Confronto con gli altri organizzatori",null,coperto("La tua posizione rispetto alla media del sito",el("div",{class:"cmp"},cartaFinta("Classifica per visualizzazioni"),cartaFinta("Visualizzazioni per evento","50px"),cartaFinta("Chi apre e poi prenota","60px"),cartaFinta("Citazioni su Instagram")))),
     sezione("Andamento sul sito",null,coperto("Visualizzazioni e clic su «Prenota», giorno per giorno",el("div",{class:"card"},graficoFinto()))),
-    sezione("Eventi attivi",D.attivi.length,el("div",{class:"card"},D.attivi.length?tabella(["Evento","Data","Visualizzazioni",...["Prenota","Salvati","Condivisi"].map(x=>el("span",{class:"thp"},x,presto()))],D.attivi.map(e=>el("tr",{},el("td",{class:"t"},el("a",{href:"../eventi/"+encodeURIComponent(e.id)+"/",target:"_blank",rel:"noopener"},e.titolo)),el("td",{},e.data?gg(e.data):"senza data"),el("td",{},num(e.viste)),[0,1,2].map(()=>el("td",{},finto("26px","12px")))))):el("p",{class:"note",style:"margin:0"},"In questo momento non hai eventi sul sito."))),
+    sezione("Eventi attivi",D.attivi.length,el("div",{class:"card"},D.attivi.length?tabella(["Evento","Data","Visualizzazioni",...["Prenota","Salvati","Condivisi"].map(x=>el("span",{class:"thp"},x,presto("Abbonamento")))],D.attivi.map(e=>el("tr",{},el("td",{class:"t"},el("a",{href:"../eventi/"+encodeURIComponent(e.id)+"/",target:"_blank",rel:"noopener"},e.titolo)),el("td",{},e.data?gg(e.data):"senza data"),el("td",{},num(e.viste)),[0,1,2].map(()=>el("td",{},finto("26px","12px")))))):el("p",{class:"note",style:"margin:0"},"In questo momento non hai eventi sul sito."))),
     sezione("Eventi passati",null,coperto("Tutti i tuoi eventi passati, per capire cosa funziona meglio",el("div",{class:"card"},[60,75,50].map(w=>el("div",{style:"display:flex;justify-content:space-between;gap:20px;padding:11px 0"},finto(w+"%","12px"),finto("60px","12px")))))),
     sezione("Citazioni su Instagram",D.citati.length,el("div",{class:"card"},D.citati.length?[tabella(["Data","Post di @crafty.club.it","Account raggiunti","Mi piace","Condivisioni","Salvati"],D.citati.map(c=>el("tr",{},el("td",{},gg(c.data)),el("td",{class:"t"},el("a",{href:sicuro(c.link),target:"_blank",rel:"noopener"},c.titolo),c.tipo?[" ",el("span",{class:"pill"},c.tipo)]:null),["raggiunti","mi_piace","condivisioni","salvati"].map(k=>el("td",{},num(c[k]))))),1),el("p",{class:"note"},"I valori sono di tutto il post, che può citare anche altri organizzatori.")]:el("p",{class:"note",style:"margin:0"},"Non ti abbiamo ancora citato in un post."))),
     sezione("Profilo Instagram",null,instagram(D.ig,grafici)));
@@ -410,21 +433,27 @@ async function entra(){
   let scelta=null;
   if(ok.length>1) scelta=el("select",{"aria-label":"Profilo",onchange:ev=>statistiche(O[ev.target.value],box).catch(errore)},ok.map(o=>el("option",{value:o.slug},o.nome)));
   mostra(el("div",{class:"row",style:"justify-content:space-between;margin-bottom:14px"},el("span",{class:"soft"},"Sei dentro come "+io.email),el("button",{class:"link",type:"button",onclick:esci},"Esci")),
-    admin?approvazioni(ric.filter(r=>r.stato==="in_attesa"),ric,utenti,orgs,box):null,stato,scelta,box,el("div",{style:"height:30px"}),richiedi(orgs,miei,admin||miei.length>0),
-    el("div",{class:"row"},el("button",{class:"link",type:"button",onclick:()=>{ msg(""); scegliPassword(true); }},"Cambia password"),el("button",{class:"link",type:"button",onclick:elimina},"Elimina il mio account")));
+    admin?approvazioni(ric.filter(r=>r.stato==="in_attesa"),ric,utenti,orgs,box):null,stato,scelta,box,el("div",{style:"height:30px"}),admin?null:richiedi(orgs,miei,miei.length>0),
+    el("div",{class:"row"},el("button",{class:"link",type:"button",onclick:()=>{ msg(""); scegliPassword(true); }},"Cambia password"),admin?null:el("button",{class:"link",type:"button",onclick:elimina},"Elimina il mio account")));
   if(ok.length) await statistiche(ok[0],box);
 }
 async function esci(){ try{ await http("/auth/v1/logout?scope=local",{method:"POST",token:await token()}); }catch(e){} salva(null); msg(""); accesso(); }
-async function elimina(){
-  if(!confirm("Eliminiamo subito il tuo account, la mail e le richieste. Non si può annullare. Le tue attività restano sul sito. Procediamo?")) return;
-  try{ await db("rpc/elimina_account",{method:"POST",body:{}}); salva(null); accesso(); msg("Account eliminato."); }catch(e){ errore(e); }
+function elimina(){
+  msg(""); const pw=el("input",{id:"pwe",type:"password",required:true,maxlength:"72",autocomplete:"current-password"}), b=el("button",{class:"btn",type:"submit"},"Elimina per sempre");
+  mostra(el("form",{class:"card",onsubmit:async ev=>{
+    ev.preventDefault(); msg(""); b.disabled=true;
+    try{ await ricontrolla(pw.value); }catch(e){ b.disabled=false; sbagliata(e); return; }
+    try{ await db("rpc/elimina_account",{method:"POST",body:{}}); salva(null); accesso(); msg("Account eliminato."); }catch(e){ b.disabled=false; errore(e); }
+  }},el("h2",{},"Elimina il mio account"),el("p",{},"Eliminiamo subito il tuo account, la mail e le richieste. Non si può annullare. Le tue attività restano sul sito."),el("label",{for:"pwe"},"Password attuale"),pw,
+    el("div",{class:"row"},b,el("button",{class:"link",type:"button",onclick:avvia},"Annulla"))));
 }
 
 (async()=>{
+  if(window.top!==window.self){ mostra(el("p",{},"Per sicurezza quest’area si apre solo su craftyclub.it.")); return; } // clickjacking
   const h=new URLSearchParams(location.hash.slice(1));
   if(h.get("access_token")||h.get("error")||h.get("token_hash")) history.replaceState(null,"",location.pathname); // il link di accesso non resta nell’indirizzo
   if(h.get("access_token")&&h.get("refresh_token")) salva({link:true,at:h.get("access_token"),rt:h.get("refresh_token"),exp:Date.now()/1000+Number(h.get("expires_in")||3600)});
-  else try{ ses=JSON.parse(localStorage.getItem(STORE)); }catch(e){}
+  else{ ses=leggi(); if(ses) salva(ses); }
   if(h.get("token_hash")){ conferma(h.get("token_hash")); return; }
   if(window.CC_DEMO&&window.CC_DEMO.ses) ses=window.CC_DEMO.ses;
   if(!ses||!ses.at){ accesso(); if(h.get("error")) msg("Il link non è più valido o è già stato usato: chiedine uno nuovo."); return; }
