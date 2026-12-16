@@ -253,13 +253,17 @@ async function statistiche(org,box){
 }
 
 // 4. approvazioni (solo chi è in privato.admin: lo decide il database, non questa pagina)
-function approvazioni(attesa,orgs,box){
+function approvazioni(attesa,collegati,orgs,box){
   const O=Object.fromEntries(orgs.map(o=>[o.slug,o]));
   const decidi=(r,stato)=>async ev=>{ ev.target.disabled=true; try{ await db("richieste?id=eq."+r.id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:{stato}}); await entra(); msg(stato==="approvata"?"Approvata: ora vede le sue statistiche.":"Richiesta rifiutata."); }catch(e){ errore(e); } };
+  const scollega=(r,nome)=>async ev=>{ if(!confirm("Scolleghiamo "+r.email+" da "+nome+"? Non vedrà più le sue statistiche. L’account resta e può mandare una nuova richiesta.")) return;
+    ev.target.disabled=true; try{ await db("richieste?id=eq."+r.id,{method:"DELETE",headers:{Prefer:"return=minimal"}}); await entra(); msg("Scollegato: "+r.email+" non vede più le statistiche di "+nome+"."); }catch(e){ errore(e); } };
   const sel=el("select",{id:"vedi",onchange:()=>{ const o=O[sel.value]; if(o) statistiche(o,box).catch(errore); }},el("option",{value:""},"Scegli…"),orgs.map(o=>el("option",{value:o.slug},o.nome)));
   return el("div",{class:"card"},el("h2",{},"Richieste da approvare ("+attesa.length+")"),
     attesa.length?attesa.map(r=>{ const o=O[r.org_slug]||{nome:r.org_slug}; return el("div",{class:"req"},el("p",{},el("b",{},r.email)," dice di essere ",el("b",{},o.nome),o.instagram?" (@"+o.instagram.replace(/, /g,", @")+")":""),
       r.messaggio?el("p",{class:"soft"},"«"+r.messaggio+"»"):null,el("div",{class:"row"},el("button",{class:"btn",type:"button",onclick:decidi(r,"approvata")},"Approva"),el("button",{class:"btn alt",type:"button",onclick:decidi(r,"rifiutata")},"Rifiuta"))); }):el("p",{class:"soft"},"Nessuna richiesta in attesa."),
+    el("h2",{style:"margin-top:22px"},"Profili collegati ("+collegati.length+")"),
+    collegati.length?collegati.map(r=>{ const nome=(O[r.org_slug]||{nome:r.org_slug}).nome; return el("div",{class:"req row",style:"justify-content:space-between"},el("span",{style:"overflow-wrap:anywhere"},el("b",{},nome)," · "+r.email),el("button",{class:"link",type:"button",onclick:scollega(r,nome)},"Scollega")); }):el("p",{class:"soft"},"Nessun profilo collegato."),
     el("h2",{style:"margin-top:22px"},"Guarda le statistiche di un organizzatore"),el("label",{for:"vedi",class:"soft"},"Organizzatore"),sel);
 }
 
@@ -279,7 +283,7 @@ async function entra(){
   let scelta=null;
   if(ok.length>1) scelta=el("select",{"aria-label":"Profilo",onchange:ev=>statistiche(O[ev.target.value],box).catch(errore)},ok.map(o=>el("option",{value:o.slug},o.nome)));
   mostra(el("div",{class:"row",style:"justify-content:space-between;margin-bottom:14px"},el("span",{class:"soft"},"Sei dentro come "+io.email),el("button",{class:"link",type:"button",onclick:esci},"Esci")),
-    admin?approvazioni(ric.filter(r=>r.stato==="in_attesa"),orgs,box):null,stato,scelta,box,el("div",{style:"height:30px"}),richiedi(orgs,miei),
+    admin?approvazioni(ric.filter(r=>r.stato==="in_attesa"),ric.filter(r=>r.stato==="approvata"),orgs,box):null,stato,scelta,box,el("div",{style:"height:30px"}),richiedi(orgs,miei),
     el("div",{class:"row"},el("button",{class:"link",type:"button",onclick:()=>{ msg(""); scegliPassword(true); }},"Cambia password"),el("button",{class:"link",type:"button",onclick:elimina},"Elimina il mio account")));
   if(ok.length) await statistiche(ok[0],box);
 }
