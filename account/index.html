@@ -70,6 +70,12 @@ th:first-child,td:first-child{text-align:left;min-width:190px}
 tr:last-child td{border-bottom:0}
 td small{display:block;color:var(--ink-soft)}
 td a{color:inherit;font-weight:700}
+.altro{border:2px solid var(--line);border-radius:14px;background:var(--surface);margin:0 0 16px}
+.altro summary{list-style:none;cursor:pointer;padding:10px 16px;font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:12px}
+.altro summary::-webkit-details-marker{display:none}
+.altro summary::after{content:"+";font-size:18px;line-height:1.1}
+.altro[open] summary::after{content:"–"}
+.altro .dentro{padding:4px 16px 18px;font-size:15px}
 .req{padding:12px 0;border-top:1.5px solid var(--line)}
 footer{color:var(--ink-soft);font-size:13px;text-align:center;padding:36px 0 20px;line-height:1.8}
 footer a{color:inherit;font-weight:600}
@@ -190,21 +196,22 @@ function scegliPassword(annulla){
 }
 
 // 2. «sono io questo organizzatore»
-function richiedi(orgs,miei){
+function richiedi(orgs,miei,chiuso){
   const presi=new Set(miei.map(r=>r.org_slug)), lista=orgs.filter(o=>!presi.has(o.slug));
   const inp=el("input",{id:"org",list:"orgs",required:true,autocomplete:"off",placeholder:"Scrivi il nome…"});
   const dl=el("datalist",{id:"orgs"},lista.map(o=>el("option",{value:o.nome})));
   const txt=el("textarea",{id:"nota",rows:"3",maxlength:"500",placeholder:"Per esempio: gestisco il laboratorio"});
   const b=el("button",{class:"btn",type:"submit"},"Invia la richiesta");
-  return el("form",{class:"card",onsubmit:async ev=>{
+  const f=el("form",{class:chiuso?"dentro":"card",onsubmit:async ev=>{
     ev.preventDefault(); msg("");
     const v=inp.value.trim().toLowerCase(), o=lista.find(x=>x.nome.toLowerCase()===v);
     if(!o){ msg("Scegli un nome dall’elenco. Se non c’è, scrivici a crafty.club.info@gmail.com."); return; }
     b.disabled=true;
     try{ await db("richieste",{method:"POST",headers:{Prefer:"return=minimal"},body:{org_slug:o.slug,messaggio:txt.value.trim()||null}}); await entra(); msg("Richiesta inviata: controlliamo che sia davvero il tuo profilo e ti facciamo entrare."); }
     catch(e){ b.disabled=false; errore(e); }
-  }},el("h2",{},miei.length?"Gestisci anche un altro profilo?":"Chi sei?"),el("p",{},"Cerca il nome con cui compari sul sito. Prima di mostrarti le statistiche controlliamo che sia davvero tuo: possiamo scriverti dal profilo Instagram."),
+  }},chiuso?null:el("h2",{},"Chi sei?"),el("p",{},"Cerca il nome con cui compari sul sito. Prima di mostrarti le statistiche controlliamo che sia davvero tuo: possiamo scriverti dal profilo Instagram."),
     el("label",{for:"org"},"Nome dell’organizzatore"),inp,dl,el("label",{for:"nota"},"Due parole per noi (facoltativo)"),txt,b);
+  return chiuso?el("details",{class:"altro"},el("summary",{},"Gestisci anche un altro profilo?"),f):f;
 }
 
 // 3. statistiche gratuite di un organizzatore (le altre non arrivano alla pagina: le blocca il database)
@@ -293,7 +300,7 @@ async function entra(){
   let scelta=null;
   if(ok.length>1) scelta=el("select",{"aria-label":"Profilo",onchange:ev=>statistiche(O[ev.target.value],box).catch(errore)},ok.map(o=>el("option",{value:o.slug},o.nome)));
   mostra(el("div",{class:"row",style:"justify-content:space-between;margin-bottom:14px"},el("span",{class:"soft"},"Sei dentro come "+io.email),el("button",{class:"link",type:"button",onclick:esci},"Esci")),
-    admin?approvazioni(ric.filter(r=>r.stato==="in_attesa"),ric,utenti,orgs,box):null,stato,scelta,box,el("div",{style:"height:30px"}),richiedi(orgs,miei),
+    admin?approvazioni(ric.filter(r=>r.stato==="in_attesa"),ric,utenti,orgs,box):null,stato,scelta,box,el("div",{style:"height:30px"}),richiedi(orgs,miei,admin||miei.length>0),
     el("div",{class:"row"},el("button",{class:"link",type:"button",onclick:()=>{ msg(""); scegliPassword(true); }},"Cambia password"),el("button",{class:"link",type:"button",onclick:elimina},"Elimina il mio account")));
   if(ok.length) await statistiche(ok[0],box);
 }
