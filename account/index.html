@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-RyA0WLkq4sYmGCjrcvORbU40BYoVdXGyxtrJLd6kbck=' 'sha256-meAQmhx29tkTnJz5LAq1wCytV/7ajGiZf4DjDonUKzo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://tkrnrhvuuisjcxdheeyu.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-RyA0WLkq4sYmGCjrcvORbU40BYoVdXGyxtrJLd6kbck=' 'sha256-l9iD+uRfJzaah39N2JyPFyQEKixAZleBfdn6u8Sbj10='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://tkrnrhvuuisjcxdheeyu.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Area organizzatori · The Crafty Club</title>
 <link rel="icon" type="image/png" sizes="64x64" href="../icons/favicon.png?v=2">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=2">
@@ -119,6 +119,8 @@ input,select,textarea{width:100%;font:inherit;padding:11px 14px;border:2px solid
 .antep h3,.modulo h3{margin:0 0 8px;font-size:18px}.antep p{margin:8px 0 0;white-space:pre-line}
 .modulo .due{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
 .modulo input,.modulo select{min-width:0}
+.fotina{display:block;max-width:180px;max-height:220px;border-radius:12px;border:2px solid var(--line);margin:0 0 12px}
+.sp{display:flex;align-items:center;font-weight:500;font-size:14px;margin:0 0 14px}.row .sp{margin:0}
 .aiu{margin:-8px 0 14px;font-size:13px}
 @media (max-width:640px){.modulo .due{grid-template-columns:minmax(0,1fr)}}
 footer{color:var(--ink-soft);font-size:13px;text-align:center;padding:36px 0 20px;line-height:1.8}
@@ -210,7 +212,7 @@ function accesso(){
   }},el("h2",{},"Entra"),el("label",{for:"mail"},"La tua mail"),inp,el("label",{for:"pw"},"Password"),pw,el("label",{style:"display:flex;align-items:center;font-weight:500;margin-bottom:16px"},ric,"Ricordami su questo dispositivo (non sui computer di altri)"),b,
     el("div",{style:"border-top:1.5px solid var(--line);margin:20px 0 0;padding:16px 0 0"},el("p",{},el("b",{},"È la prima volta, o non ricordi la password?")," Scrivi la mail qui sopra: ti mandiamo un link e poi scegli la password."),b2),
     el("p",{class:"soft",style:"margin:16px 0 0"},"Usiamo la mail solo per l’accesso e per scriverti del tuo account. ",el("a",{href:"../#privacy",style:"color:inherit"},"Privacy e cookie")));
-  mostra(el("p",{},"Organizzi workshop, corsi o attività che sono su The Crafty Club? Qui vedi quante persone aprono le tue schede, quando ti citiamo su Instagram e come va il tuo profilo, e puoi chiederci di aggiornare i tuoi eventi."),f);
+  mostra(el("p",{},"Organizzi workshop, corsi o attività che sono su The Crafty Club? Qui vedi quante persone aprono le tue schede, quando ti citiamo su Instagram e come va il tuo profilo, e puoi aggiungere o aggiornare i tuoi eventi: li controlliamo noi prima di pubblicarli."),f);
 }
 // dal link nella mail: si entra solo toccando il pulsante, così i controlli automatici della posta non consumano il link
 function conferma(hash){
@@ -275,16 +277,30 @@ function richiedi(orgs,miei,chiuso){
 // 2b. modifiche agli eventi: l’organizzatore propone, Michela approva, uno script le mette sul sito
 const CAT={ceramica:"Ceramica",pittura:"Pittura",stampa:"Carta e stampa",esoterico:"Esoterico",fiori:"Piante",gioielli:"Gioielli",tessile:"Tessile",cucina:"Cucina",degustazioni:"Degustazioni",musica:"Musica e teatro",movimento:"Movimento",scrittura:"Scrittura",fotografia:"Fotografia",famiglia:"Per famiglie",altro:"Altro"};
 const AREE=["Torino","Provincia di Torino","Cuneo","Provincia di Cuneo","Biella","Provincia di Biella","Asti","Provincia di Asti","Novara","Provincia di Novara"];
-const NOMI={titolo:"Titolo",categoria:"Categoria",data:"Data",data_fine:"Ultimo giorno",ora_inizio:"Ora di inizio",ora_fine:"Ora di fine",zona:"Zona",comune:"Comune",indirizzo:"Posto e via",prezzo:"Prezzo",posti_disponibili:"Posti",link:"Link per iscriversi",descrizione:"Descrizione"};
+const TIPO={workshop:"Workshop (un incontro)",corso:"Corso (più lezioni o giorno fisso)",attivita:"Altra attività (giochi, uscite, degustazioni…)"};
+const GIORNI=["lunedì","martedì","mercoledì","giovedì","venerdì","sabato","domenica"];
+const NOMI={titolo:"Titolo",categoria:"Categoria",tipo:"Tipo",data:"Data",data_fine:"Ultimo giorno",ricorrenza:"Giorno fisso",su_prenotazione:"Data a scelta",data_da_confermare:"Data da definire",ora_inizio:"Ora di inizio",ora_fine:"Ora di fine",zona:"Zona",comune:"Comune",indirizzo:"Posto e via",prezzo:"Prezzo",prezzo_da:"Prezzo minimo («da …»)",prezzo_per:"Il prezzo è",contatto:"Contatto",posti_disponibili:"Posti",link:"Link per iscriversi",descrizione:"Descrizione"};
 const senza=e=>{ if(e.status===400||e.status===404) return []; throw e; }; // finché il database non ha ancora le modifiche
-const valore=(k,v)=>k==="posti_disponibili"?(v===0?"esaurito":"disponibili"):v==null||v===""?"(vuoto)":k==="prezzo"?(v?num(v)+" €":"Gratis"):k==="categoria"?CAT[v]||v:k==="data"||k==="data_fine"?dlong(v):String(v);
-const differenze=(prima,cambi)=>el("div",{class:"diff"},Object.keys(NOMI).filter(k=>k in cambi).map(k=>el("div",{class:"dr"},el("b",{},NOMI[k]),el("div",{class:"pr"},el("span",{class:"soft"},"Prima: "),valore(k,prima[k])),el("div",{class:"do"},el("span",{class:"soft"},"Dopo: "),valore(k,cambi[k])))));
-function scheda(d){
-  const ore=d.ora_inizio?", "+d.ora_inizio+(d.ora_fine?"–"+d.ora_fine:""):"", riga=(a,b)=>el("div",{},el("b",{},a+": "),b);
-  return el("div",{class:"antep"},el("h3",{},d.titolo),riga("Quando",(d.data?dlong(d.data)+(d.data_fine?" – "+dlong(d.data_fine):""):d.ricorrenza||"data a scelta o da definire")+ore),
-    riga("Dove",[d.indirizzo,d.comune||d.zona].filter(Boolean).join(", ")||"non indicato"),riga("Prezzo",(d.prezzo==null?"non indicato":(d.prezzo_da?"da ":"")+valore("prezzo",d.prezzo)+(d.prezzo&&d.prezzo_per?" "+d.prezzo_per:""))+(d.posti_disponibili===0?" · esaurito":"")),el("p",{},d.descrizione||""));
+const valore=(k,v)=>k==="su_prenotazione"||k==="data_da_confermare"||k==="prezzo_da"?(v?"sì":"no"):k==="tipo"&&v?TIPO[v]||v:k==="posti_disponibili"?(v===0?"esaurito":"disponibili"):v==null||v===""?"(vuoto)":k==="prezzo"?(v?num(v)+" €":"Gratis"):k==="categoria"?CAT[v]||v:k==="data"||k==="data_fine"?dlong(v):String(v);
+const fotina=(src,alt)=>el("img",{class:"fotina",src,alt});
+const fotoDi=d=>d.foto&&/^img\/eventi\/[\w.-]+$/.test(d.foto)?"../"+d.foto.replace("img/eventi/","img/eventi/grandi/"):null;
+// nuovo = evento che non c’è ancora: niente «prima»
+const differenze=(prima,cambi,foto,nuovo)=>el("div",{class:"diff"},Object.keys(NOMI).filter(k=>k in cambi&&!(nuovo&&cambi[k]==null)&&!(k==="su_prenotazione"&&(cambi.ricorrenza||cambi.data||cambi.data_da_confermare))).map(k=>el("div",{class:"dr"},el("b",{},NOMI[k]),nuovo?null:el("div",{class:"pr"},el("span",{class:"soft"},"Prima: "),valore(k,prima[k])),el("div",{class:"do"},nuovo?null:el("span",{class:"soft"},"Dopo: "),valore(k,cambi[k])))),
+  foto?el("div",{class:"dr"},el("b",{},"Foto"),el("div",{class:"row",style:"align-items:flex-start"},!nuovo&&fotoDi(prima)?fotina(fotoDi(prima),"Foto di prima"):null,fotina(foto,"Foto nuova"))):null);
+// la foto si rimpicciolisce qui, nel browser: così si perdono anche i dati nascosti (posizione, telefono) e parte un file leggero
+async function preparaFoto(file){
+  const b=await createImageBitmap(file,{imageOrientation:"from-image"}); if(Math.max(b.width,b.height)<500) throw Object.assign(new Error("piccola"),{piccola:true});
+  for(let lato=1200;;lato*=.8){ const k=Math.min(1,lato/Math.max(b.width,b.height)), c=document.createElement("canvas"); c.width=Math.round(b.width*k); c.height=Math.round(b.height*k);
+    const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(b,0,0,c.width,c.height); const u=c.toDataURL("image/jpeg",.85); if(u.length<850000||lato<500) return u; }
 }
-// modulo usato sia dall’organizzatore sia da chi approva («Correggi»); fine(cambi,nota) riceve solo i campi cambiati
+const leggiGiorni=t=>{ const m=/^ogni (.+)$/.exec(t||""), g=m?m[1].split(/, | e /):[]; return g.length&&g.every(x=>GIORNI.includes(x))?g:null; };
+const scriviGiorni=g=>"ogni "+(g.length>1?g.slice(0,-1).join(", ")+" e ":"")+g[g.length-1];
+function scheda(d,foto){
+  const ore=d.ora_inizio?", "+d.ora_inizio+(d.ora_fine?"–"+d.ora_fine:""):"", riga=(a,b)=>el("div",{},el("b",{},a+": "),b);
+  return el("div",{class:"antep"},foto?fotina(foto,""):null,el("h3",{},d.titolo),riga("Quando",[d.data?dlong(d.data)+(d.data_fine?" – "+dlong(d.data_fine):""):null,d.ricorrenza||(d.data?null:d.data_da_confermare?"data da definire":"data a scelta")].filter(Boolean).join(", ")+ore),
+    riga("Dove",[d.indirizzo,d.comune||d.zona].filter(Boolean).join(", ")||"non indicato"),riga("Prezzo",(d.prezzo==null?"non indicato"+(d.contatto?": chiedere a "+d.contatto:""):(d.prezzo_da?"da ":"")+valore("prezzo",d.prezzo)+(d.prezzo&&d.prezzo_per?" "+d.prezzo_per:""))+(d.posti_disponibili===0?" · esaurito":"")),el("p",{},d.descrizione||""));
+}
+// modulo usato sia dall’organizzatore sia da chi approva («Correggi»); fine(cambi,nota,foto) riceve solo i campi cambiati; o.nuovo = evento da creare
 function modulo(base,cambi,fine,o){
   const d={...base,...cambi}, oggi=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10), I={};
   const campo=(k,et,a={},aiuto)=>{ const id="m-"+k; I[k]=a.righe?el("textarea",{id,rows:a.righe,maxlength:a.maxlength,required:a.required}):el("input",{id,...a}); I[k].value=d[k]??""; return el("div",{},el("label",{for:id},et),I[k],aiuto?el("p",{class:"soft aiu"},aiuto):null); };
@@ -295,28 +311,52 @@ function modulo(base,cambi,fine,o){
   const luogo=()=>{ const p=area.value.startsWith("Provincia"), t=area.value==="Torino"; qb.hidden=!p&&!t; q.required=p; ql.textContent=p?"Comune":"Quartiere (facoltativo)"; }; area.addEventListener("change",()=>{ q.value=""; luogo(); }); luogo();
   const nota=o.admin?null:el("textarea",{id:"m-nota",rows:"2",maxlength:"500"});
   const passata=base.data&&base.data<oggi;
+  // quando: un giorno, giorni fissi, a scelta, da definire
+  const tipo=scelta("m-tipo",Object.entries(TIPO),d.tipo||"workshop"), gs=leggiGiorni(d.ricorrenza), strana=d.ricorrenza&&!gs&&!["ogni 15 giorni","ogni mese"].includes(d.ricorrenza);
+  const modo=scelta("m-modo",[["data","In un giorno preciso (o dal… al…)"],["fisso","In giorni fissi, per esempio ogni martedì"],["scelta","Data a scelta: si prenota il giorno che si preferisce"],["definire","Data ancora da definire"]],d.ricorrenza?"fisso":d.data?"data":d.data_da_confermare?"definire":o.nuovo?"data":"scelta");
+  const freq=scelta("m-freq",[["sett","Ogni settimana"],["ogni 15 giorni","Ogni 15 giorni"],["ogni mese","Ogni mese"],...(strana?[[d.ricorrenza,"Com’è adesso: "+d.ricorrenza]]:[])],!d.ricorrenza||gs?"sett":d.ricorrenza);
+  const spunta=(v,et,ch)=>{ const c=el("input",{type:"checkbox",value:v,checked:!!ch,style:"width:auto;margin:0 6px 0 0"}); return [c,el("label",{class:"sp"},c,et)]; };
+  const gg7=GIORNI.map(g=>spunta(g,g,gs&&gs.includes(g))), giorni=el("div",{class:"row",style:"margin:0 0 14px",role:"group","aria-label":"Giorni"},gg7.map(x=>x[1])), fissi=el("div",{},el("label",{for:"m-freq"},"Ogni quanto"),freq,giorni);
+  const cData=campo("data","Data",{type:"date",min:passata?null:oggi}), cFine=campo("data_fine","Ultimo giorno (se dura più giorni)",{type:"date"}), date=el("div",{class:"due"},cData,cFine);
+  const quando=()=>{ const m=modo.value; date.hidden=m!=="data"&&m!=="fisso"; fissi.hidden=m!=="fisso"; giorni.hidden=freq.value!=="sett"; I.data.required=m==="data"; cData.firstChild.textContent=m==="fisso"?"Si comincia il (se lo sai)":"Data"; cFine.firstChild.textContent=m==="fisso"?"Ultima lezione (se la sai)":"Ultimo giorno (se dura più giorni)"; };
+  modo.addEventListener("change",quando); freq.addEventListener("change",quando); quando();
+  const [pda,pdaL]=spunta("1","È il prezzo minimo («da … €»)",d.prezzo_da);
+  // foto
+  let foto=o.foto||null; const attuale=fotoDi(d), img=fotina(foto||attuale||"","Foto scelta"), fil=el("input",{id:"m-foto",type:"file",accept:"image/*"}), [dir,dirL]=spunta("1","La foto è mia o ho il permesso di usarla, e chi si riconosce nella foto è d’accordo."); dirL.hidden=true; img.hidden=!foto&&!attuale;
+  fil.addEventListener("change",async()=>{ const f=fil.files[0]; if(!f) return; msg(""); try{ foto=await preparaFoto(f); img.src=foto; img.hidden=false; dirL.hidden=false; dir.required=true; }catch(e){ fil.value=""; msg(e.piccola?"Questa foto è troppo piccola: servono almeno 500 pixel sul lato lungo.":"Non riesco ad aprire questa foto: prova con un file JPG o PNG."); } });
+  const [via,viaL]=spunta("1","Non usare questa foto"); viaL.hidden=!(o.admin&&o.foto);
+  const foto1=o.admin?[viaL]:[el("label",{for:"m-foto"},o.nuovo&&!attuale?"Foto o locandina":"Cambia la foto (facoltativo)"),fil,dirL];
   const f=el("form",{class:"modulo",onsubmit:ev=>{
     ev.preventDefault(); msg("");
     const t=k=>I[k].value.trim()||null, p=area.value.startsWith("Provincia");
-    const n={titolo:t("titolo"),categoria:cat.value,data:t("data"),data_fine:t("data_fine"),ora_inizio:t("ora_inizio"),ora_fine:t("ora_fine"),zona:area.value==="Torino"?q.value.trim()||"Torino":area.value,comune:p?q.value.trim():null,indirizzo:t("indirizzo"),prezzo:t("prezzo")==null?null:Number(I.prezzo.value),link:t("link"),descrizione:t("descrizione")};
+    const n={titolo:t("titolo"),categoria:cat.value,data:t("data"),data_fine:t("data_fine"),ora_inizio:t("ora_inizio"),ora_fine:t("ora_fine"),zona:area.value==="Torino"?q.value.trim()||"Torino":area.value,comune:p?q.value.trim():null,indirizzo:t("indirizzo"),prezzo:t("prezzo")==null?null:Number(I.prezzo.value),prezzo_da:I.prezzo.value>0&&pda.checked||null,prezzo_per:I.prezzo.value>0?t("prezzo_per"):null,contatto:t("contatto"),tipo:tipo.value,link:t("link"),descrizione:t("descrizione")};
+    const m=modo.value, scelti=gg7.filter(x=>x[0].checked).map(x=>x[0].value);
+    if(m==="fisso"&&freq.value==="sett"&&!scelti.length){ msg("Scegli almeno un giorno della settimana."); return; }
+    if(m==="scelta"||m==="definire") n.data=n.data_fine=null;
+    n.ricorrenza=m!=="fisso"?null:freq.value==="sett"?(gs&&gs.length===scelti.length&&scelti.every(x=>gs.includes(x))?d.ricorrenza:scriviGiorni(scelti)):freq.value;
+    n.su_prenotazione=n.data?null:true; n.data_da_confermare=m==="definire"||(m==="fisso"&&!n.data&&base.data_da_confermare)||null;
+    if(o.nuovo&&!foto&&!d.foto_di&&!o.admin){ msg("Aggiungi una foto o la locandina."); return; }
     if(/[<>]/.test(JSON.stringify(n))){ msg("Togli i simboli < e > dai testi."); return; }
     if(n.data_fine&&(!n.data||n.data_fine<n.data)){ msg("L’ultimo giorno deve venire dopo la data di inizio."); return; }
     if(n.ora_fine&&!n.ora_inizio){ msg("Scrivi anche l’ora di inizio."); return; }
     const c="posti_disponibili" in (cambi||{})?{posti_disponibili:cambi.posti_disponibili}:{};
     for(const k in n) if((n[k]??null)!==(base[k]??null)) c[k]=n[k];
-    if(!Object.keys(c).length){ msg("Non hai cambiato niente."); return; }
-    const b=el("button",{class:"btn",type:"button",onclick:async()=>{ b.disabled=true; try{ await fine(c,nota&&nota.value.trim()||null); }catch(e){ b.disabled=false; e.status===409?msg("C’è già una modifica in attesa per questo evento."):errore(e); } }},o.invia);
-    const contr=el("div",{class:"modulo"},el("h3",{},"Controlla prima di confermare"),differenze(base,c),el("p",{class:"soft"},"Così si leggerà sul sito:"),scheda({...base,...c}),el("div",{class:"row"},b,el("button",{class:"link",type:"button",onclick:()=>contr.replaceWith(f)},"Torna a modificare")));
+    const fo=via.checked?null:foto; if(o.nuovo&&d.foto_di&&!fo) c.foto_di=d.foto_di;
+    if(!Object.keys(c).length&&!fo){ msg("Non hai cambiato niente."); return; }
+    const b=el("button",{class:"btn",type:"button",onclick:async()=>{ b.disabled=true; try{ await fine(c,nota&&nota.value.trim()||null,fo); }catch(e){ b.disabled=false; e.status===409?msg("C’è già una modifica in attesa per questo evento."):o.nuovo&&e.status===403?msg("Hai già 10 eventi in attesa: aspetta che li controlliamo."):errore(e); } }},o.invia);
+    const contr=el("div",{class:"modulo"},el("h3",{},"Controlla prima di confermare"),o.nuovo?null:differenze(base,c,fo),el("p",{class:"soft"},"Così si leggerà sul sito:"),scheda({...base,...c},fo||(o.nuovo?attuale:null)),el("div",{class:"row"},b,el("button",{class:"link",type:"button",onclick:()=>contr.replaceWith(f)},"Torna a modificare")));
     f.replaceWith(contr); contr.scrollIntoView({block:"nearest"});
-  }},el("h3",{},(o.admin?"Correggi: ":"Modifica: ")+base.titolo),
+  }},el("h3",{},o.nuovo?(o.admin?"Correggi: "+d.titolo:"Nuovo evento"):(o.admin?"Correggi: ":"Modifica: ")+base.titolo),
     campo("titolo","Titolo",{required:true,maxlength:"60"},"Formato «Nome: cosa si fa», per esempio «Workshop di ceramica: la tua tazza»."),
-    el("label",{for:"m-cat"},"Categoria"),cat,
-    el("div",{class:"due"},campo("data","Data",{type:"date",required:!!base.data,min:passata?null:oggi}),campo("data_fine","Ultimo giorno (se dura più giorni)",{type:"date"}),campo("ora_inizio","Ora di inizio",{type:"time"}),campo("ora_fine","Ora di fine",{type:"time"})),
-    base.ricorrenza?el("p",{class:"soft aiu"},"Ora risulta «"+base.ricorrenza+"»: se cambia il giorno fisso, scrivilo nella nota."):null,
+    el("div",{class:"due"},el("div",{},el("label",{for:"m-cat"},"Categoria"),cat),el("div",{},el("label",{for:"m-tipo"},"Tipo"),tipo)),
+    el("label",{for:"m-modo"},"Quando"),modo,fissi,date,
+    el("div",{class:"due"},campo("ora_inizio","Ora di inizio",{type:"time"}),campo("ora_fine","Ora di fine",{type:"time"})),
     el("div",{class:"due"},el("div",{},el("label",{for:"m-area"},"Dove"),area),qb),
     campo("indirizzo","Posto e via",{maxlength:"120",placeholder:"Nome del posto, Via …"}),
-    el("div",{class:"due"},campo("prezzo","Prezzo in euro",{type:"number",min:"0",max:"5000",step:"1",inputmode:"numeric"},"0 = gratis. Vuoto = non indicato."),campo("link","Link per iscriversi",{type:"url",required:true,maxlength:"300",pattern:base.link&&!base.link.startsWith("https://")?null:"https://.*"})),
-    campo("descrizione","Descrizione",{righe:"6",required:true,maxlength:"900"}),
+    el("div",{class:"due"},campo("prezzo","Prezzo in euro",{type:"number",min:"0",max:"5000",step:"1",inputmode:"numeric"},"0 = gratis. Vuoto = non indicato."),campo("prezzo_per","Il prezzo è… (facoltativo)",{maxlength:"30",placeholder:"a lezione, al mese, per 8 lezioni…"})),pdaL,
+    el("div",{class:"due"},campo("contatto","Contatto per informazioni (facoltativo)",{maxlength:"80",placeholder:"@profilo in DM, oppure una mail"}),campo("link","Link per iscriversi",{type:"url",required:true,maxlength:"300",pattern:base.link&&!base.link.startsWith("https://")?null:"https://.*"})),
+    campo("descrizione","Descrizione",{righe:"6",required:true,maxlength:"900"},o.nuovo?"Cosa si fa, cosa si porta a casa, cosa è incluso, per chi è. 2–4 frasi.":null),
+    img,foto1,
     nota?[el("label",{for:"m-nota"},"Una nota per noi (facoltativa)"),nota]:null,
     el("div",{class:"row"},el("button",{class:"btn",type:"submit"},"Guarda l’anteprima"),el("button",{class:"link",type:"button",onclick:o.annulla},"Annulla")));
   return f;
@@ -324,32 +364,38 @@ function modulo(base,cambi,fine,o){
 // dentro «Eventi attivi»: pulsanti sotto ogni titolo e modulo sopra la tabella
 function gestione(org,evs,prop,box){
   const posto=el("div",{}), E=new Map(evs.filter(e=>e.dati).map(e=>[e.id,e]));
-  const manda=async(id,tipo,dati,nota,ok)=>{ await db("proposte",{method:"POST",headers:{Prefer:"return=minimal"},body:{org_slug:org.slug,evento_id:id,tipo,dati,nota}}); await statistiche(org,box); msg(ok||"Inviata: la controlliamo e poi va sul sito. Qui vedi a che punto è."); };
+  const manda=async(id,tipo,dati,nota,ok,foto)=>{ await db("proposte",{method:"POST",headers:{Prefer:"return=minimal"},body:{org_slug:org.slug,evento_id:id,tipo,dati,nota,...(foto?{foto}:{})}}); await statistiche(org,box); msg(ok||"Inviata: la controlliamo e poi va sul sito. Qui vedi a che punto è."); };
   const rapido=(id,tipo,dati,domanda)=>async ev=>{ if(!confirm(domanda)) return; ev.target.disabled=true; try{ await manda(id,tipo,dati,null); }catch(e){ ev.target.disabled=false; e.status===409?msg("C’è già una modifica in attesa per questo evento."):errore(e); } };
-  const ritira=p=>async ev=>{ ev.target.disabled=true; try{ await db("proposte?id=eq."+p.id,{method:"DELETE",headers:{Prefer:"return=minimal"}}); await statistiche(org,box); msg("Modifica ritirata."); }catch(e){ errore(e); } };
-  const apri=e=>()=>{ msg(""); const b=e.dati; posto.replaceChildren(el("div",{class:"card",style:"margin-bottom:14px"},modulo(b,{},(c,n)=>manda(e.id,"modifica",c,n),{invia:"Invia la modifica",annulla:()=>posto.replaceChildren()}),
+  const ritira=p=>async ev=>{ ev.target.disabled=true; try{ await db("proposte?id=eq."+p.id,{method:"DELETE",headers:{Prefer:"return=minimal"}}); await statistiche(org,box); msg("Ritirato."); }catch(e){ errore(e); } };
+  const apri=e=>()=>{ msg(""); const b=e.dati; posto.replaceChildren(el("div",{class:"card",style:"margin-bottom:14px"},modulo(b,{},(c,n,fo)=>manda(e.id,"modifica",c,n,null,fo),{invia:"Invia la modifica",annulla:()=>posto.replaceChildren()}),
     el("div",{class:"row",style:"border-top:1.5px solid var(--line);margin-top:16px;padding-top:12px"},b.posti_disponibili===0?el("button",{class:"btn alt",type:"button",onclick:rapido(e.id,"modifica",{posti_disponibili:null},"Ci sono di nuovo posti per «"+b.titolo+"»?")},"Ci sono di nuovo posti"):el("button",{class:"btn alt",type:"button",onclick:rapido(e.id,"modifica",{posti_disponibili:0},"Segniamo «"+b.titolo+"» come esaurito?")},"Segna come esaurito"),
       el("button",{class:"btn alt",type:"button",onclick:rapido(e.id,"annulla",{},"«"+b.titolo+"» è stato annullato? Dopo il nostro controllo lo togliamo dal sito.")},"Evento annullato")),
-    el("p",{class:"note"},"Per la foto o per altri cambiamenti scrivici a crafty.club.info@gmail.com."))); posto.scrollIntoView({block:"start"}); };
+    el("p",{class:"note"},"Dopo l’invio controlliamo la modifica e poi la mettiamo sul sito."))); posto.scrollIntoView({block:"start"}); };
+  // evento nuovo, da zero o partendo da uno che c’è già (stessi dati e foto, data da scegliere)
+  const nuovo=e=>()=>{ msg(""); const c=e?{...e.dati,foto_di:e.dati.foto?e.id:undefined}:{}; if(e) for(const k of ["id","data","data_fine","posti_disponibili"]) delete c[k];
+    posto.replaceChildren(el("div",{class:"card",style:"margin-bottom:14px"},modulo({},c,(d,n,fo)=>manda(null,"nuovo",d,n,"Inviato: lo controlliamo e poi va sul sito. Qui vedi a che punto è.",fo),{nuovo:true,invia:"Invia il nuovo evento",annulla:()=>posto.replaceChildren()}))); posto.scrollIntoView({block:"start"}); };
+  const inArrivo=prop.filter(p=>p.tipo==="nuovo"&&(p.stato==="in_attesa"||p.stato==="approvata"));
+  const testa=el("div",{style:"margin:0 0 14px"},el("button",{class:"btn",type:"button",onclick:nuovo()},"+ Aggiungi un evento"),
+    inArrivo.map(p=>el("div",{class:"row",style:"margin-top:10px;gap:4px 10px"},el("b",{},p.dati.titolo||"Nuovo evento"),el("span",{class:"pill"},p.stato==="approvata"?"approvato, online tra poco":"da controllare"),p.stato==="in_attesa"?el("button",{class:"link",type:"button",onclick:ritira(p)},"Ritira"):null)));
   const sotto=id=>{ const e=E.get(id); if(!e) return null; const p=prop.find(x=>x.evento_id===id&&(x.stato==="in_attesa"||x.stato==="approvata"));
-    return el("div",{class:"row",style:"gap:4px 10px"},p?[el("span",{class:"pill"},p.stato==="approvata"?"modifica approvata, online tra poco":p.tipo==="annulla"?"annullamento da controllare":"modifica da controllare"),p.stato==="in_attesa"?el("button",{class:"link",type:"button",onclick:ritira(p)},"Ritira"):null]:el("button",{class:"link",type:"button","aria-label":"Modifica "+e.titolo,onclick:apri(e)},"Modifica")); };
+    return el("div",{class:"row",style:"gap:4px 10px"},p?[el("span",{class:"pill"},p.stato==="approvata"?"modifica approvata, online tra poco":p.tipo==="annulla"?"annullamento da controllare":"modifica da controllare"),p.stato==="in_attesa"?el("button",{class:"link",type:"button",onclick:ritira(p)},"Ritira"):null]:el("button",{class:"link",type:"button","aria-label":"Modifica "+e.titolo,onclick:apri(e)},"Modifica"),el("button",{class:"link",type:"button","aria-label":"Duplica "+e.titolo,onclick:nuovo(e)},"Duplica")); };
   const fatte=prop.filter(p=>p.stato==="rifiutata"||p.stato==="pubblicata").slice(0,5);
-  const storia=fatte.length?el("div",{class:"note"},el("b",{},"Le ultime modifiche"),fatte.map(p=>el("div",{},gg(p.creata.slice(0,10))+" · "+((E.get(p.evento_id)||{}).titolo||p.evento_id)+": "+(p.stato==="pubblicata"?(p.tipo==="annulla"?"tolto dal sito":"pubblicata"):"non accettata"+(p.motivo?" («"+p.motivo+"»)":""))))):null;
-  return {posto,sotto,storia,attivi:E.size?evs:null};
+  const storia=fatte.length?el("div",{class:"note"},el("b",{},"Le ultime modifiche"),fatte.map(p=>el("div",{},gg(p.creata.slice(0,10))+" · "+((E.get(p.evento_id)||{}).titolo||p.dati.titolo||p.evento_id)+": "+(p.stato==="pubblicata"?(p.tipo==="annulla"?"tolto dal sito":p.tipo==="nuovo"?"nuovo evento pubblicato":"modifica pubblicata"):"non accettata"+(p.motivo?" («"+p.motivo+"»)":""))))):null;
+  return {posto,testa,sotto,storia,attivi:E.size?evs:null};
 }
 // per chi amministra: prima e dopo, con Approva, Correggi, Rifiuta
-function modifiche(prop,orgs){
+function modifiche(prop,orgs,vicini){
   const N=Object.fromEntries(orgs.map(o=>[o.slug,o.nome])), att=prop.filter(p=>p.stato==="in_attesa"), pronte=prop.length-att.length;
   const decidi=async(p,body,ok)=>{ const r=await db("proposte?stato=eq.in_attesa&id=eq."+p.id,{method:"PATCH",headers:{Prefer:"return=representation"},body}); await entra(); msg(r&&r.length?ok:"Non c’era più: l’organizzatore l’ha ritirata o era già stata decisa."); };
   const va="Approvata: va sul sito al prossimo giro, entro un’ora circa se il computer è acceso.";
   const clic=(f)=>async ev=>{ ev.target.disabled=true; try{ await f(); }catch(e){ ev.target.disabled=false; errore(e); } };
   return [el("h2",{style:"margin-top:22px"},"Modifiche agli eventi ("+att.length+")"),pronte?el("p",{class:"soft"},pronte===1?"1 approvata, aspetta di andare sul sito.":pronte+" approvate, aspettano di andare sul sito."):null,
-    att.length?att.map(p=>{ const base=(p.eventi||{}).dati||{titolo:p.evento_id}, qui=el("div",{});
+    att.length?att.map(p=>{ const nv=p.tipo==="nuovo", base=nv?{}:(p.eventi||{}).dati||{titolo:p.evento_id}, stessi=nv?vicini.filter(e=>e.org_slug===p.org_slug&&e.data===(p.dati.data||null)):[], qui=el("div",{});
       const azioni=el("div",{class:"row"},el("button",{class:"btn",type:"button",onclick:clic(()=>decidi(p,{stato:"approvata"},va))},"Approva"),
-        p.tipo==="modifica"?el("button",{class:"btn alt",type:"button",onclick:()=>{ azioni.hidden=true; qui.replaceChildren(modulo(base,p.dati,c=>decidi(p,{stato:"approvata",dati:c},va),{admin:true,invia:"Approva così",annulla:()=>{ qui.replaceChildren(); azioni.hidden=false; }})); }},"Correggi"):null,
+        p.tipo!=="annulla"?el("button",{class:"btn alt",type:"button",onclick:()=>{ azioni.hidden=true; qui.replaceChildren(modulo(base,p.dati,(c,_,fo)=>decidi(p,{stato:"approvata",dati:c,foto:fo||null},va),{admin:true,nuovo:nv,foto:p.foto,invia:"Approva così",annulla:()=>{ qui.replaceChildren(); azioni.hidden=false; }})); }},"Correggi"):null,
         el("button",{class:"btn alt",type:"button",onclick:ev=>{ const m=prompt("Perché no? L’organizzatore lo legge (puoi lasciare vuoto)."); if(m!==null) clic(()=>decidi(p,{stato:"rifiutata",motivo:m.trim().slice(0,500)||null},"Modifica rifiutata."))(ev); }},"Rifiuta"));
-      return el("div",{class:"req"},el("p",{},el("b",{},N[p.org_slug]||p.org_slug)," · "+base.titolo+(base.data?" ("+gg(base.data)+")":""),el("br"),el("span",{class:"soft"},p.email+" · "+gg(p.creata.slice(0,10)))),
-        p.tipo==="annulla"?el("p",{class:"msg"},"L’evento è stato annullato: se approvi lo togliamo dal sito."):differenze(base,p.dati),p.nota?el("p",{class:"soft"},"Nota: «"+p.nota+"»"):null,azioni,qui); }):el("p",{class:"soft"},"Nessuna modifica da controllare.")];
+      return el("div",{class:"req"},el("p",{},el("b",{},N[p.org_slug]||p.org_slug)," · "+(nv?"NUOVO EVENTO: "+p.dati.titolo:base.titolo)+(base.data?" ("+gg(base.data)+")":""),el("br"),el("span",{class:"soft"},p.email+" · "+gg(p.creata.slice(0,10)))),
+        p.tipo==="annulla"?el("p",{class:"msg"},"L’evento è stato annullato: se approvi lo togliamo dal sito."):differenze(base,p.dati,p.foto,nv),nv&&!p.foto?el("p",{class:"soft"},p.dati.foto_di?"Foto: la stessa di un suo evento già sul sito.":"Senza foto."):null,stessi.length?el("p",{class:"msg"},(p.dati.data?"Lo stesso giorno ha già: ":"Senza data ha già: ")+stessi.slice(0,6).map(e=>e.titolo).join(" · ")+". Controlla che non sia un doppione."):null,p.nota?el("p",{class:"soft"},"Nota: «"+p.nota+"»"):null,azioni,qui); }):el("p",{class:"soft"},"Nessuna modifica da controllare.")];
 }
 
 // 3. statistiche gratuite di un organizzatore (le altre non arrivano alla pagina: le blocca il database)
@@ -451,7 +497,7 @@ function instagram(ig,grafici){
 async function statistiche(org,box){
   box.className="st"; box.replaceChildren(el("p",{class:"note"},"Carico i numeri…"));
   const s="&org_slug=eq."+encodeURIComponent(org.slug);
-  const [r,evs,prop]=await Promise.all([db("pannelli?select=dati,aggiornato"+s),db("eventi?select=id,titolo,data,dati&attivo=is.true"+s).catch(senza),db("proposte?select=*&order=creata.desc&limit=40"+s).catch(senza)]);
+  const [r,evs,prop]=await Promise.all([db("pannelli?select=dati,aggiornato"+s),db("eventi?select=id,titolo,data,dati&attivo=is.true"+s).catch(senza),db("proposte?select=id,evento_id,tipo,stato,motivo,creata,dati&order=creata.desc&limit=60"+s).catch(senza)]);
   if(!r.length){ box.replaceChildren(el("h2",{},org.nome),el("p",{},"Le statistiche non sono ancora pronte: torna domani.")); return; }
   const G=gestione(org,evs,prop,box);
   const D=r[0].dati, v=D.viste, o=D.org||{ig:[]}, dd=v.u30-v.p30, grafici=[];
@@ -470,7 +516,7 @@ async function statistiche(org,box){
     el("div",{class:"apri"},el("button",{type:"button",onclick:tutte(true)},"Apri tutto"),el("button",{type:"button",onclick:tutte(false)},"Chiudi tutto")),
     sezione("Confronto con gli altri organizzatori",null,coperto("La tua posizione rispetto alla media del sito",el("div",{class:"cmp"},cartaFinta("Classifica per visualizzazioni"),cartaFinta("Visualizzazioni per evento","50px"),cartaFinta("Chi apre e poi prenota","60px"),cartaFinta("Citazioni su Instagram")))),
     sezione("Andamento sul sito",null,coperto("Visualizzazioni e clic su «Prenota», giorno per giorno",el("div",{class:"card"},graficoFinto()))),
-    sezione("Eventi attivi",D.attivi.length,G.posto,el("div",{class:"card"},D.attivi.length?tabella(["Evento","Data","Visualizzazioni",...["Prenota","Salvati","Condivisi"].map(x=>el("span",{class:"thp"},x,presto("Abbonamento")))],D.attivi.map(e=>el("tr",{},el("td",{class:"t"},el("a",{href:"../eventi/"+encodeURIComponent(e.id)+"/",target:"_blank",rel:"noopener"},e.titolo),G.sotto(e.id)),el("td",{},e.data?gg(e.data):"senza data"),el("td",{},num(e.viste)),[0,1,2].map(()=>el("td",{},finto("26px","12px")))))):el("p",{class:"note",style:"margin:0"},"In questo momento non hai eventi sul sito."),G.storia)),
+    sezione("Eventi attivi",D.attivi.length,G.testa,G.posto,el("div",{class:"card"},D.attivi.length?tabella(["Evento","Data","Visualizzazioni",...["Prenota","Salvati","Condivisi"].map(x=>el("span",{class:"thp"},x,presto("Abbonamento")))],D.attivi.map(e=>el("tr",{},el("td",{class:"t"},el("a",{href:"../eventi/"+encodeURIComponent(e.id)+"/",target:"_blank",rel:"noopener"},e.titolo),G.sotto(e.id)),el("td",{},e.data?gg(e.data):"senza data"),el("td",{},num(e.viste)),[0,1,2].map(()=>el("td",{},finto("26px","12px")))))):el("p",{class:"note",style:"margin:0"},"In questo momento non hai eventi sul sito."),G.storia)),
     sezione("Eventi passati",null,coperto("Tutti i tuoi eventi passati, per capire cosa funziona meglio",el("div",{class:"card"},[60,75,50].map(w=>el("div",{style:"display:flex;justify-content:space-between;gap:20px;padding:11px 0"},finto(w+"%","12px"),finto("60px","12px")))))),
     sezione("Citazioni su Instagram",D.citati.length,el("div",{class:"card"},D.citati.length?[tabella(["Data","Post di @crafty.club.it","Account raggiunti","Mi piace","Condivisioni","Salvati"],D.citati.map(c=>el("tr",{},el("td",{},gg(c.data)),el("td",{class:"t"},el("a",{href:sicuro(c.link),target:"_blank",rel:"noopener"},c.titolo),c.tipo?[" ",el("span",{class:"pill"},c.tipo)]:null),["raggiunti","mi_piace","condivisioni","salvati"].map(k=>el("td",{},num(c[k]))))),1),el("p",{class:"note"},"I valori sono di tutto il post, che può citare anche altri organizzatori.")]:el("p",{class:"note",style:"margin:0"},"Non ti abbiamo ancora citato in un post."))),
     sezione("Profilo Instagram",null,instagram(D.ig,grafici)));
@@ -478,7 +524,7 @@ async function statistiche(org,box){
 }
 
 // 4. approvazioni (solo chi è in privato.admin: lo decide il database, non questa pagina)
-function approvazioni(attesa,ric,utenti,orgs,box,prop){
+function approvazioni(attesa,ric,utenti,orgs,box,prop,vicini){
   const O=Object.fromEntries(orgs.map(o=>[o.slug,o]));
   const decidi=(r,stato)=>async ev=>{ ev.target.disabled=true; try{ await db("richieste?id=eq."+r.id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:{stato}}); await entra(); msg(stato==="approvata"?"Approvata: ora vede le sue statistiche.":"Richiesta rifiutata."); }catch(e){ errore(e); } };
   const scollega=(r,nome)=>async ev=>{ if(!confirm("Revochiamo l’accesso di "+r.email+" a "+nome+"? Non vedrà più le statistiche da subito. L’account resta e può mandare una nuova richiesta, che dovrai approvare tu.")) return;
@@ -495,7 +541,7 @@ function approvazioni(attesa,ric,utenti,orgs,box,prop){
   return el("div",{class:"card"},el("h2",{},"Richieste da approvare ("+attesa.length+")"),
     attesa.length?attesa.map(r=>{ const o=O[r.org_slug]||{nome:r.org_slug}; return el("div",{class:"req"},el("p",{},el("b",{},r.email)," dice di essere ",el("b",{},o.nome),o.instagram?" (@"+o.instagram.replace(/, /g,", @")+")":""),
       r.messaggio?el("p",{class:"soft"},"«"+r.messaggio+"»"):null,el("div",{class:"row"},el("button",{class:"btn",type:"button",onclick:decidi(r,"approvata")},"Approva"),el("button",{class:"btn alt",type:"button",onclick:decidi(r,"rifiutata")},"Rifiuta"))); }):el("p",{class:"soft"},"Nessuna richiesta in attesa."),
-    modifiche(prop,orgs),
+    modifiche(prop,orgs,vicini),
     el("h2",{style:"margin-top:22px"},"Account e accessi ("+gente.length+")"),
     utenti?null:el("p",{class:"soft"},"Per ora vedi solo chi ha mandato una richiesta."),
     gente.length>5?cerca:null,elenco,
@@ -542,6 +588,7 @@ async function entra(){
   const [orgs,ric,admin]=await Promise.all([db("organizzatori?select=slug,nome,instagram&order=nome"),db("richieste?select=*&order=creata"),db("rpc/sono_admin",{method:"POST",body:{}}).catch(e=>{ if(e.status===404) return false; throw e; })]);
   const utenti=admin?await db("rpc/elenco_account",{method:"POST",body:{}}).catch(e=>{ if(e.status===404) return null; throw e; }):null;
   const prop=admin?await db("proposte?select=*,eventi(titolo,dati)&stato=in.(in_attesa,approvata)&order=creata").catch(senza):[];
+  const on=[...new Set(prop.filter(p=>p.tipo==="nuovo").map(p=>p.org_slug))], vicini=on.length?await db("eventi?select=titolo,org_slug,data&attivo=is.true&org_slug=in.("+on.map(encodeURIComponent).join(",")+")").catch(senza):[];
   const io=chiSono();
   const miei=ric.filter(r=>r.user_id===io.sub), O=Object.fromEntries(orgs.map(o=>[o.slug,o])), box=el("section",{"aria-live":"polite"});
   const ok=miei.filter(r=>r.stato==="approvata"&&O[r.org_slug]).map(r=>O[r.org_slug]);
@@ -549,7 +596,7 @@ async function entra(){
   let scelta=null;
   if(ok.length>1) scelta=el("select",{"aria-label":"Profilo",onchange:ev=>statistiche(O[ev.target.value],box).catch(errore)},ok.map(o=>el("option",{value:o.slug},o.nome)));
   mostra(el("div",{class:"row",style:"justify-content:space-between;margin-bottom:14px"},el("span",{class:"soft"},"Sei dentro come "+io.email),el("button",{class:"link",type:"button",onclick:esci},"Esci")),
-    admin?approvazioni(ric.filter(r=>r.stato==="in_attesa"),ric,utenti,orgs,box,prop):null,stato,scelta,box,el("div",{style:"height:30px"}),admin?null:richiedi(orgs,miei,miei.length>0),
+    admin?approvazioni(ric.filter(r=>r.stato==="in_attesa"),ric,utenti,orgs,box,prop,vicini):null,stato,scelta,box,el("div",{style:"height:30px"}),admin?null:richiedi(orgs,miei,miei.length>0),
     el("div",{class:"row"},el("button",{class:"link",type:"button",onclick:()=>{ msg(""); scegliPassword(true); }},"Cambia password"),admin?null:el("button",{class:"link",type:"button",onclick:elimina},"Elimina il mio account")));
   if(ok.length) await statistiche(ok[0],box);
 }
