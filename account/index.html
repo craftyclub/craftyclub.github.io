@@ -23,13 +23,11 @@
 @media (prefers-color-scheme:dark){
   :root{--bg:#1A0F27; --surface:#26173A; --ink:#F7EEFF; --ink-soft:#B8A6CF; --line:#3B2754; color-scheme:dark}
 }
-:root{--bar:#4A5BFF}
-@media (prefers-color-scheme:dark){:root{--bar:#8C97FF}}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",ui-rounded,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 :focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
-.wrap{max-width:820px;margin:0 auto;padding:0 var(--gr) 0 var(--gl)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 var(--gr) 0 var(--gl)}
 header{padding:12px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo img{display:block;height:62px;width:auto}
 h1{font-size:clamp(32px,8vw,50px);line-height:1;margin:18px 0 14px;font-weight:800;font-stretch:80%;letter-spacing:-.03em}
@@ -46,30 +44,52 @@ input,select,textarea{width:100%;font:inherit;padding:11px 14px;border:2px solid
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .link{font:inherit;font-size:14px;font-weight:600;background:none;border:0;padding:4px 0;color:var(--ink);text-decoration:underline;cursor:pointer}
 .msg{padding:12px 16px;border:2px solid var(--ink);border-radius:14px;background:var(--sun);color:#2A1440;font-weight:600;margin:0 0 18px}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-@media (max-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tiles.due{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles.tre{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:640px){.tiles.tre{grid-template-columns:1fr}}
-h3{font-size:16px;margin:20px 0 8px}
-.tile{padding:14px;border:2px solid var(--line);border-radius:18px;background:var(--surface)}
-.tile .l{font-size:13px;font-weight:600;color:var(--ink-soft);line-height:1.25}
-.tile .v{font-size:32px;font-weight:800;line-height:1.15}
-.tile .d{font-size:12.5px;color:var(--ink-soft);line-height:1.3}
-.chart{border:2px solid var(--line);border-radius:18px;background:var(--surface);padding:14px}
-.bars{display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:1.5px solid var(--line)}
-.bars button{flex:1 1 0;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;padding:0;border:0;background:none;cursor:pointer}
-.bars i{display:block;width:100%;max-width:18px;background:var(--bar);border-radius:4px 4px 0 0}
-.bars button:hover i,.bars button:focus-visible i{background:var(--pink)}
-.ax{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-soft);margin-top:6px}
-.read{font-size:14px;font-weight:700;min-height:21px;margin:0 0 8px}
-.tw{overflow-x:auto;border:2px solid var(--line);border-radius:18px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{text-align:right;padding:10px 12px;border-bottom:1.5px solid var(--line);font-variant-numeric:tabular-nums}
-th{font-size:12.5px;color:var(--ink-soft)}
-th:first-child,td:first-child{text-align:left;min-width:190px}
-tr:last-child td{border-bottom:0}
-td small{display:block;color:var(--ink-soft)}
-td a{color:inherit;font-weight:700}
+/* statistiche: stessa grafica della bozza «Area organizzatori» */
+:root{--grid:#EEE7FA;--muted:#75668A;--s1:#7048E8;--t3:#E39A00;--c-ig:#FFF3C9;--c-web:#F1F0F4;--good:#16865A;--bad:#D23F57}
+@media (prefers-color-scheme:dark){:root{--grid:#33224A;--muted:#A797BD;--s1:#A48BFF;--t3:#F4B526;--c-ig:#3A2F1A;--c-web:#2C2734;--good:#4FD39A;--bad:#FF7F91}}
+.st{font-size:15px}
+.st .org{display:flex;gap:16px;align-items:center;margin:8px 0 16px}
+.st .org img,.st .org .ini{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--ink);flex:none}
+.st .org .ini{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;background:var(--c-ig)}
+.st .org h2{margin:0;font-size:26px;line-height:1.15}
+.st .org p{margin:2px 0;color:var(--ink-soft)}
+.st a{color:var(--ink)}
+.st .luogo{display:inline-block;margin:4px 0 2px;padding:3px 10px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-soft);font-size:12.5px;font-weight:600}
+.st .note{color:var(--muted);font-size:13px;margin:8px 0 0}
+.st .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:600px}
+.st .tile{background:var(--c-web);border:2px solid var(--ink);border-radius:14px;padding:10px 12px;min-width:0;box-shadow:3px 3px 0 var(--ink)}
+.st .tile.ig{background:var(--c-ig)}
+.st .tile .l{color:var(--ink-soft);font-size:12.5px;font-weight:600}
+.st .tile .v{font-size:26px;font-weight:800;line-height:1.2}
+.st .tile .d{font-size:12px;color:var(--ink-soft);line-height:1.35}
+.st .apri{display:flex;justify-content:flex-end;gap:8px;margin:22px 0 -10px}
+.st .apri button{font:inherit;font-size:13px;font-weight:700;padding:5px 12px;border:1.5px solid var(--ink);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.st .sec>summary{list-style:none;cursor:pointer;margin:30px 0 12px}
+.st .sec>summary::-webkit-details-marker{display:none}
+.st .sec>summary h2{display:inline;margin:0;font-size:22px;font-weight:800}
+.st .sec>summary::before{content:"›";display:inline-block;width:22px;text-align:center;font-size:26px;line-height:1;font-weight:800;color:var(--pink);transition:transform .15s}
+.st .sec[open]>summary::before{transform:rotate(90deg)}
+.st .sec>summary .cnt{color:var(--muted);font-size:14px;margin-left:8px}
+.st .card{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:16px;min-width:0;box-shadow:none;margin:0}
+.st .card h3{font-size:15px;margin:0 0 8px}
+.st .card .big{font-size:26px;font-weight:800;line-height:1.2}
+.st .cmp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.st .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media (max-width:900px){.st .cmp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.st .cmp{gap:10px}.st .grid2{grid-template-columns:minmax(0,1fr)}.st .card{padding:12px}}
+.st .up{color:var(--good);font-weight:700}.st .down{color:var(--bad);font-weight:700}
+.st .tw{overflow-x:auto}
+.st table{border-collapse:collapse;width:100%;font-size:13.5px}
+.st th,.st td{padding:8px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.st th{color:var(--ink-soft);font-weight:700}
+.st th.t,.st td.t{text-align:left;white-space:normal;min-width:190px}
+.st .pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;border:2px solid var(--line);color:var(--ink-soft);font-weight:600}
+.st .chart{position:relative}
+.st .chart svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.st .chart text{fill:var(--muted);font-size:11px;font-family:inherit}
+.st .tip{position:absolute;pointer-events:none;background:var(--surface);border:2px solid var(--ink);border-radius:10px;padding:6px 10px;font-size:13px;box-shadow:3px 3px 0 var(--ink);width:max-content;max-width:240px;display:none;z-index:2}
+.st .legend{display:flex;gap:16px;font-size:13px;color:var(--ink-soft);margin:0 0 6px}
+.st .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
 .altro{border:2px solid var(--line);border-radius:14px;background:var(--surface);margin:0 0 16px}
 .altro summary{list-style:none;cursor:pointer;padding:10px 16px;font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:12px}
 .altro summary::-webkit-details-marker{display:none}
@@ -103,7 +123,7 @@ const QUI="https://craftyclub.it/account/", STORE="cc-account", INIZIO="2026-10-
 const MESI=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
 const $=id=>document.getElementById(id), app=$("app");
 // crea elementi senza innerHTML: i testi scritti dagli utenti non diventano mai codice
-function el(t,a,...k){ const e=document.createElement(t); for(const [n,v] of Object.entries(a||{})){ if(v==null||v===false) continue; if(n.startsWith("on")) e.addEventListener(n.slice(2),v); else e.setAttribute(n,v===true?"":v); } e.append(...k.flat().filter(x=>x!=null)); return e; }
+function el(t,a,...k){ const e=document.createElement(t); for(const [n,v] of Object.entries(a||{})){ if(v==null||v===false) continue; if(n.startsWith("on")) e.addEventListener(n.slice(2),v); else e.setAttribute(n,v===true?"":v); } e.append(...k.flat(3).filter(x=>x!=null)); return e; }
 const mostra=(...k)=>app.replaceChildren(...k.flat().filter(Boolean));
 function msg(t){ $("msg").textContent=t||""; $("msg").hidden=!t; if(t) scrollTo({top:0}); }
 const gg=s=>{ const [y,m,d]=s.split("-"); return +d+" "+MESI[m-1]+(y!==String(new Date().getFullYear())?" "+y:""); };
@@ -215,48 +235,111 @@ function richiedi(orgs,miei,chiuso){
 }
 
 // 3. statistiche gratuite di un organizzatore (le altre non arrivano alla pagina: le blocca il database)
-const num=n=>n==null?"n.d.":String(Math.round(n*10)/10).replace(".",",").replace(/\B(?=(\d{3})+(?!\d)(?=,|$))/g,".");
-const conta=(n,uno,tanti)=>num(n)+" "+(n===1?uno:tanti);
-const tile=(l,v,...d)=>el("div",{class:"tile"},el("div",{class:"l"},l),el("div",{class:"v"},v),d.filter(Boolean).map(x=>el("div",{class:"d"},x)));
-const tabella=(testa,righe)=>el("div",{class:"tw"},el("table",{},el("thead",{},el("tr",{},testa.map(x=>el("th",{scope:"col"},x)))),el("tbody",{},righe)));
-const sicuro=u=>/^https:\/\//.test(u||"")?u:null;
-const rispetto=(c,u)=>c?c.pos+"° su "+c.su+" profili. A metà classifica: "+num(c.med)+u:null;
-function linea(st){
-  const W=600,H=120,v=st.map(x=>x[1]),mi=Math.min(...v),ma=Math.max(...v),t=st.map(x=>+new Date(x[0]+"T12:00:00")),X=i=>10+(W-20)*(t[i]-t[0])/((t[t.length-1]-t[0])||1),Y=i=>H-12-(H-24)*(v[i]-mi)/((ma-mi)||1);
-  const s=(n,a,...k)=>{ const e=document.createElementNS("http://www.w3.org/2000/svg",n); for(const q in a) e.setAttribute(q,a[q]); e.append(...k); return e; };
-  return s("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"Follower da "+num(v[0])+" a "+num(v[v.length-1]),style:"display:block;width:100%;height:auto"},
-    s("polyline",{points:st.map((_,i)=>X(i)+","+Y(i)).join(" "),fill:"none",stroke:"var(--bar)","stroke-width":"2.5","stroke-linejoin":"round"}),
-    ...st.map((x,i)=>s("circle",{cx:X(i),cy:Y(i),r:"5",fill:"var(--bar)",stroke:"var(--surface)","stroke-width":"2"},s("title",{},gg(x[0])+": "+num(x[1])+" follower"))));
+const num=n=>{ if(n==null) return "n.d."; const [a,d]=String(Math.abs(Math.round(n*10)/10)).split("."); return (n<0?"-":"")+a.replace(/\B(?=(\d{3})+(?!\d))/g,".")+(d?","+d:""); };
+const fmt=num, dlab=gg, segno=n=>(n>=0?"+":"")+num(n), sicuro=u=>/^https:\/\//.test(u||"")?u:null;
+const dlong=s=>["dom","lun","mar","mer","gio","ven","sab"][new Date(s+"T12:00:00").getDay()]+" "+gg(s);
+function timeChart(el, series, opt={}){
+  const W = Math.max(300, el.clientWidth || 640), H = opt.h || 220, L = 40, R = 10, T = 10, B = 26;
+  const days = [...new Set(series.flatMap(s => s.points.map(p => p[0])))].sort();
+  if (!days.length){ el.innerHTML = '<p class="note">Ancora nessun dato.</p>'; return; }
+  const all = opt.stack ? days.map(d => series.reduce((a,s) => a + ((s.points.find(p => p[0] === d) || [0,0])[1] || 0), 0)) : series.flatMap(s => s.points.map(p => p[1]));
+  const base = new Map();
+  let lo = opt.zero===false ? Math.min(...all) : 0, hi = Math.max(...all, 1);
+  if (opt.zero===false){ const pad = Math.max(1,(hi-lo)*0.1); lo = Math.max(0, Math.floor(lo-pad)); hi = Math.ceil(hi+pad); }
+  const step = niceStep((hi-lo)/4); hi = Math.ceil(hi/step)*step; lo = Math.floor(lo/step)*step;
+  const n = days.length, bw = (W-L-R)/n;
+  const x = i => L + bw*i + bw/2, y = v => T + (H-T-B)*(1-(v-lo)/(hi-lo||1));
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  for (let v = lo; v <= hi+1e-9; v += step){
+    s += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${fmt(v)}${opt.pct?'%':''}</text>`;
+  }
+  const every = Math.max(1, Math.ceil(n/8));
+  days.forEach((d,i) => { if (i % every === 0 || i === n-1 && n < 4) s += `<text x="${x(i)}" y="${H-8}" text-anchor="middle">${dlab(d)}</text>`; });
+  series.forEach(se => {
+    const m = new Map(se.points);
+    if (opt.type === 'bar'){
+      const w = Math.max(2, bw-2);
+      days.forEach((d,i) => { if (!m.has(d)) return; const b0 = opt.stack ? (base.get(d) || 0) : 0, v = m.get(d) + b0, yy = y(Math.max(v,0)), hh = y(lo + b0)-yy; if (opt.stack) base.set(d, v);
+        s += hh>0 ? `<path d="${barPath(x(i)-w/2, yy, w, hh)}" fill="${se.color}"/>` : ''; });
+    } else {
+      const pts = days.map((d,i) => m.has(d) ? [x(i), y(m.get(d))] : null).filter(Boolean);
+      if (pts.length > 1) s += `<path d="M${pts.map(p=>p.join(',')).join('L')}" fill="none" stroke="${se.color}" stroke-width="2" stroke-linejoin="round"/>`;
+      if (pts.length <= 12) pts.forEach(p => s += `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${se.color}" stroke="var(--surface)" stroke-width="2"/>`);
+    }
+  });
+  if (opt.markers){
+    days.forEach((d,i) => {
+      const ps = opt.markers(d); if (!ps.length) return;
+      let top;
+      if (opt.type === 'bar') { const v = series[0].points.find(q => q[0] === d); top = y(Math.max(v ? v[1] : 0, 0)) - 8; }
+      else { const vs = series.map(se => (se.points.find(q => q[0] === d) || [0, null])[1]).filter(v => v != null); top = vs.length ? y(Math.max(...vs)) - (series.length > 1 ? 8 : 0) : y(lo); }
+      ps.forEach((p,k) => { s += dot(p, x(i), Math.max(T, top - k*11)); });
+    });
+  }
+  s += `<line id="cx" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="var(--muted)" stroke-dasharray="3 3" style="display:none"/>`;
+  s += `<rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/></svg><div class="tip"></div>`;
+  el.innerHTML = s;
+  const svg = el.querySelector('svg'), tip = el.querySelector('.tip'), cx = el.querySelector('#cx');
+  const maps = series.map(se => new Map(se.points));
+  svg.addEventListener('pointermove', e => {
+    const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width;
+    const i = Math.min(n-1, Math.max(0, Math.floor((px - L) / bw)));
+    const d = days[i];
+    cx.setAttribute('x1', x(i)); cx.setAttribute('x2', x(i)); cx.style.display = '';
+    let h = `<div>${dlong(d)}</div>`;
+    series.forEach((se,k) => { const v = maps[k].get(d); const vt = v==null ? '—' : (opt.tipFmt ? opt.tipFmt(k, d) : fmt(v)); h += `<div>${series.length>1?`<i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${se.color};margin-right:6px"></i>`:''}${se.name}: <b>${vt}</b></div>`; });
+    if (opt.extra) h += opt.extra(d) || '';
+    tip.innerHTML = h; tip.style.display = 'block';
+    const left = x(i) * r.width / W;
+    tip.style.left = Math.min(r.width - tip.offsetWidth, Math.max(0, left + 12)) + 'px';
+    tip.style.top = '0px';
+  });
+  svg.addEventListener('pointerleave', () => { tip.style.display = 'none'; cx.style.display = 'none'; });
 }
-function instagram(ig){
-  if(!ig||!ig.storico) return el("p",{},!ig?"Non abbiamo ancora collegato il tuo profilo Instagram: scrivici a crafty.club.info@gmail.com e lo aggiungiamo.":ig.errore?"Dati non disponibili: Instagram li fornisce solo per i profili aziendali o creator.":"Non abbiamo ancora letto il tuo profilo: i dati arrivano nei prossimi giorni.");
-  const st=ig.storico, u=st[st.length-1], d=u[1]-st[0][1], posts=[...ig.ultimi].reverse(), max=Math.max(1,...posts.map(x=>x.like||0));
-  const base="Tocca una barra per i dettagli del post", read=el("p",{class:"read","aria-live":"polite"},base);
-  return [el("div",{class:"tiles tre"},
-      tile("Follower",num(u[1]),st.length>1?"Dal "+gg(st[0][0])+": "+(d>=0?"+":"")+num(d):null,rispetto(ig.conf.fol&&{...ig.conf.fol,med:Math.round(ig.conf.fol.med)},"")),
-      tile("Mi piace medi",num(ig.like),"Sugli ultimi "+posts.length+" post, con "+num(ig.commenti)+" commenti medi",ig.like==null?"Il profilo nasconde il numero di mi piace":rispetto(ig.conf.like,"")),
-      tile("Interazione",ig.eng==null?"n.d.":num(ig.eng)+"%","Mi piace e commenti medi, divisi per i follower",rispetto(ig.conf.eng,"%"))),
-    st.length>1?[el("h3",{},"Follower nel tempo"),el("div",{class:"chart"},linea(st),el("div",{class:"ax"},el("span",{},gg(st[0][0])+": "+num(st[0][1])),el("span",{},gg(u[0])+": "+num(u[1]))))]:null,
-    ig.like!=null&&posts.length?[el("h3",{},"Mi piace degli ultimi post"),el("div",{class:"chart"},read,el("div",{class:"bars",onmouseleave:()=>{ read.textContent=base; }},posts.map(x=>{
-      const t=gg(x.data)+": "+(x.like==null?"mi piace nascosti":num(x.like)+" mi piace")+", "+conta(x.commenti||0,"commento","commenti"), su=()=>{ read.textContent=t; };
-      return el("button",{type:"button","aria-label":t,onmouseenter:su,onfocus:su,onclick:su},el("i",{style:"height:"+(x.like?Math.max(4,Math.round(100*x.like/max)):0)+"%"})); })),
-      el("div",{class:"ax"},el("span",{},gg(posts[0].data)),el("span",{},gg(posts[posts.length-1].data))))]:null].flat(2);
+function niceStep(r){ if (r <= 1) return 1; const p = Math.pow(10, Math.floor(Math.log10(r))), f = r/p; return (f<=1?1:f<=2?2:f<=5?5:10)*p; }
+function barPath(x,y,w,h){ const r = Math.min(4, w/2, h); return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`; }
+const confronto=(c,v,u)=>!c||v==null?null:[c.pos+"° su "+c.su+" profili · ",el("span",{class:v>=c.med?"up":"down"},v>=c.med?"sopra":"sotto")," l’organizzatore tipico ("+num(c.med)+u+")"];
+const carta=(t,big,...note)=>el("div",{class:"card"},el("h3",{},t),big==null?null:el("div",{class:"big"},big),note.filter(Boolean).map(n=>el("p",{class:"note"},n)));
+const sezione=(t,cnt,...k)=>el("details",{class:"sec",open:true},el("summary",{},el("h2",{},t),cnt==null?null:el("span",{class:"cnt"},String(cnt))),k);
+const tabella=(testa,righe)=>el("div",{class:"tw"},el("table",{},el("thead",{},el("tr",{},testa.map((x,i)=>el("th",{scope:"col",class:i?null:"t"},x)))),el("tbody",{},righe)));
+function instagram(ig,grafici){
+  if(!ig||!ig.storico) return el("div",{class:"card"},el("p",{class:"note",style:"margin:0"},!ig?"Account Instagram non collegato: scrivici a crafty.club.info@gmail.com e lo aggiungiamo.":ig.errore?"Dati non disponibili: Instagram li fornisce solo per i profili aziendali o creator.":"Dati in arrivo nei prossimi giorni."));
+  const st=ig.storico, fol=st[st.length-1][1], posts=[...ig.ultimi].sort((a,b)=>a.data<b.data?-1:1), nasc=posts.length>0&&ig.like==null, c=ig.conf||{};
+  const cf=c.fol&&{...c.fol,med:Math.round(c.fol.med)}, like={}, comm={};
+  posts.forEach(x=>{ if(x.like!=null) like[x.data]=(like[x.data]||0)+x.like; comm[x.data]=(comm[x.data]||0)+(x.commenti||0); });
+  const g1=el("div",{class:"chart"}), g2=el("div",{class:"chart"});
+  grafici.push(()=>timeChart(g1,[...(Object.keys(like).length?[{name:"Mi piace",color:"var(--t3)",points:Object.entries(like)}]:[]),{name:"Commenti",color:"var(--s1)",points:Object.entries(comm)}],{type:"bar",h:200,stack:true}),
+    ()=>timeChart(g2,[{name:"Follower",color:"var(--t3)",points:st}],{zero:false,h:200}));
+  return [el("div",{class:"cmp"},
+      carta("Follower",num(fol),confronto(cf,fol,""),st.length>1?"Dal "+gg(st[0][0])+": "+segno(fol-st[0][1]):"Storico da oggi."),
+      carta("Mi piace medi",nasc?"n.d.":num(ig.like),"Sugli ultimi "+posts.length+" post · "+num(ig.commenti)+" commenti medi",nasc?"Il profilo nasconde il numero di mi piace, quindi non si può calcolare l’engagement.":confronto(c.like,ig.like,"")),
+      carta("Engagement",ig.eng==null?"—":num(ig.eng)+"%","Mi piace e commenti medi per post, divisi per i follower.",confronto(c.eng,ig.eng,"%")),
+      carta("Cosa vuol dire",null,ig.eng==null?null:ig.eng>=3?"Interazione alta: un pubblico molto attento ai contenuti.":ig.eng>=1?"Interazione nella norma per Instagram.":"Interazione bassa: possono aiutare contenuti che invitano a commentare o salvare.","«Organizzatore tipico» è il valore di mezzo tra i profili che seguiamo.")),
+    el("div",{class:"grid2"},
+      el("div",{class:"card"},el("h3",{},"Mi piace e commenti degli ultimi post"),el("div",{class:"legend"},el("span",{},el("i",{style:"background:var(--t3)"}),"Mi piace"),el("span",{},el("i",{style:"background:var(--s1)"}),"Commenti")),g1,el("p",{class:"note"},"Visualizzazioni e copertura dei post le vedi solo tu, negli Insights di Instagram.")),
+      el("div",{class:"card"},el("h3",{},"Follower nel tempo"),g2))];
 }
 async function statistiche(org,box){
-  box.replaceChildren(el("p",{class:"soft"},"Carico i numeri…"));
+  box.className="st"; box.replaceChildren(el("p",{class:"note"},"Carico i numeri…"));
   const r=await db("pannelli?select=dati,aggiornato&org_slug=eq."+encodeURIComponent(org.slug));
-  if(!r.length){ box.replaceChildren(el("h2",{style:"font-size:26px"},org.nome),el("p",{},"Le statistiche non sono ancora pronte: torna domani.")); return; }
-  const D=r[0].dati, v=D.viste;
-  box.replaceChildren(...[el("h2",{style:"font-size:26px"},org.nome),
-    el("p",{class:"soft"},"Aggiornate al "+gg(r[0].aggiornato)+"."),
-    el("h2",{},"Sul sito"),
-    el("div",{class:"tiles due"},tile("Visualizzazioni delle tue schede",num(v.tot),"Dal "+gg(INIZIO),num(v.u30)+" negli ultimi 30 giorni, "+num(v.p30)+" nei 30 prima"),tile("Eventi attivi",num(D.attivi.length),"Ora su The Crafty Club")),
-    el("p",{class:"soft",style:"margin-top:10px"},"Una visualizzazione è qualcuno che apre la scheda per leggerla: vederla nell’elenco non conta. I numeri sono anonimi e non comprendono chi blocca le statistiche."),
-    el("h2",{},"Eventi attivi"),
-    D.attivi.length?tabella(["Evento","Data","Visualizzazioni"],D.attivi.map(e=>el("tr",{},el("td",{},el("a",{href:"../eventi/"+encodeURIComponent(e.id)+"/",target:"_blank",rel:"noopener"},e.titolo)),el("td",{},e.data?gg(e.data):"senza data"),el("td",{},num(e.viste))))):el("p",{},"In questo momento non hai eventi sul sito."),
-    el("h2",{},"Citazioni su Instagram"),
-    D.citati.length?[tabella(["Post di @crafty.club.it","Data","Account raggiunti","Mi piace","Condivisioni","Salvati"],D.citati.map(c=>el("tr",{},el("td",{},el("a",{href:sicuro(c.link),target:"_blank",rel:"noopener"},c.titolo)),el("td",{},gg(c.data)),["raggiunti","mi_piace","condivisioni","salvati"].map(k=>el("td",{},num(c[k])))))),el("p",{class:"soft",style:"margin-top:10px"},"I numeri sono di tutto il post, che può citare anche altri organizzatori.")]:el("p",{},"Non ti abbiamo ancora citato in un post."),
-    el("h2",{},"Il tuo profilo Instagram"),instagram(D.ig)].flat(2));
+  if(!r.length){ box.replaceChildren(el("h2",{},org.nome),el("p",{},"Le statistiche non sono ancora pronte: torna domani.")); return; }
+  const D=r[0].dati, v=D.viste, o=D.org||{ig:[]}, dd=v.u30-v.p30, grafici=[];
+  const ini=org.nome.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase(), st=D.ig&&D.ig.storico, fol=st?st[st.length-1]:null;
+  const lim=fol&&new Date(+new Date(fol[0]+"T12:00:00")-7*864e5).toISOString().slice(0,10), prima=st&&st.filter(x=>x[0]<=lim).pop();
+  const tile=(c,l,n,d)=>el("div",{class:"tile "+c},el("div",{class:"l"},l),el("div",{class:"v"},n),el("div",{class:"d"},d));
+  const tutte=x=>()=>box.querySelectorAll("details.sec").forEach(s=>{ s.open=x; });
+  box.replaceChildren(
+    el("div",{class:"org"},o.foto?el("img",{src:"../"+o.foto,alt:""}):el("div",{class:"ini","aria-hidden":"true"},ini),el("div",{},el("h2",{},org.nome),o.luogo?el("span",{class:"luogo"},"📍 "+o.luogo):null,o.descr?el("p",{},o.descr):null,
+      o.ig.length?el("p",{},o.ig.flatMap((x,i)=>[i?" · ":"",el("a",{href:"https://www.instagram.com/"+encodeURIComponent(x)+"/",target:"_blank",rel:"noopener"},"@"+x)])):null,
+      el("p",{class:"note"},D.attivi.length+(D.attivi.length===1?" evento attivo":" eventi attivi")+(o.pubblicati?" · "+o.pubblicati+" pubblicati sul sito da ottobre":"")+" · aggiornato al "+gg(r[0].aggiornato)))),
+    el("div",{class:"tiles"},tile("web","Visualizzazioni eventi",num(v.tot),num(v.u30)+" negli ultimi 30 giorni · "+segno(dd)+" rispetto ai 30 prima"),
+      tile("ig","Follower Instagram",fol?num(fol[1]):"—",!fol?"profilo non ancora letto":prima?segno(fol[1]-prima[1])+" in 7 giorni":"storico da poco")),
+    el("p",{class:"note"},el("b",{},"Visualizzazioni eventi"),": quante volte qualcuno ha aperto la scheda di un tuo evento dal 1° ottobre. Vederlo nell’elenco non conta. I numeri sono anonimi e non comprendono chi blocca le statistiche."),
+    el("div",{class:"apri"},el("button",{type:"button",onclick:tutte(true)},"Apri tutto"),el("button",{type:"button",onclick:tutte(false)},"Chiudi tutto")),
+    sezione("Eventi attivi",D.attivi.length,el("div",{class:"card"},D.attivi.length?tabella(["Evento","Data","Visualizzazioni"],D.attivi.map(e=>el("tr",{},el("td",{class:"t"},el("a",{href:"../eventi/"+encodeURIComponent(e.id)+"/",target:"_blank",rel:"noopener"},e.titolo)),el("td",{},e.data?gg(e.data):"senza data"),el("td",{},num(e.viste))))):el("p",{class:"note",style:"margin:0"},"In questo momento non hai eventi sul sito."))),
+    sezione("Citazioni su Instagram",D.citati.length,el("div",{class:"card"},D.citati.length?[tabella(["Post di @crafty.club.it","Data","Account raggiunti","Mi piace","Condivisioni","Salvati"],D.citati.map(c=>el("tr",{},el("td",{class:"t"},el("a",{href:sicuro(c.link),target:"_blank",rel:"noopener"},c.titolo),c.tipo?[" ",el("span",{class:"pill"},c.tipo)]:null),el("td",{},gg(c.data)),["raggiunti","mi_piace","condivisioni","salvati"].map(k=>el("td",{},num(c[k])))))),el("p",{class:"note"},"I valori sono di tutto il post, che può citare anche altri organizzatori.")]:el("p",{class:"note",style:"margin:0"},"Non ti abbiamo ancora citato in un post."))),
+    sezione("Profilo Instagram",null,instagram(D.ig,grafici)));
+  grafici.forEach(f=>f());
 }
 
 // 4. approvazioni (solo chi è in privato.admin: lo decide il database, non questa pagina)
@@ -269,7 +352,7 @@ function approvazioni(attesa,ric,utenti,orgs,box){
   const nomeDi=r=>(O[r.org_slug]||{nome:r.org_slug}).nome, STATI={in_attesa:"in attesa",rifiutata:"rifiutata"};
   const gente=(utenti||[...new Map(ric.map(r=>[r.user_id,{user_id:r.user_id,email:r.email}])).values()]).map(u=>({...u,ric:ric.filter(r=>r.user_id===u.user_id)}));
   const righe=gente.map(u=>({testo:(u.email+" "+u.ric.map(nomeDi).join(" ")).toLowerCase(),nodo:el("div",{class:"req"},
-    el("div",{style:"overflow-wrap:anywhere"},el("b",{},u.email),utenti?el("span",{class:"soft"}," · "+(u.ultimo_accesso?"ultimo accesso "+gg(u.ultimo_accesso.slice(0,10)):"mai entrata")):null),
+    el("div",{style:"overflow-wrap:anywhere"},el("b",{},u.email),utenti?el("span",{class:"soft"}," · "+(u.ultimo_accesso?"ultimo accesso "+gg(u.ultimo_accesso.slice(0,10)):"nessun accesso")):null),
     u.ric.length?u.ric.map(r=>el("div",{class:"row",style:"justify-content:space-between"},el("span",{},"→ "+nomeDi(r)+(STATI[r.stato]?" ("+STATI[r.stato]+")":"")),r.stato==="approvata"?el("button",{class:"link",type:"button","aria-label":"Revoca l’accesso di "+u.email+" a "+nomeDi(r),onclick:scollega(r,nomeDi(r))},"Revoca accesso"):null)):el("div",{class:"soft"},"Nessun organizzatore collegato"))}));
   const elenco=el("div",{},righe.length?righe.map(x=>x.nodo):el("p",{class:"soft"},"Nessun account."));
   const cerca=el("input",{type:"search",placeholder:"Cerca una mail o un organizzatore…","aria-label":"Cerca una mail o un organizzatore",oninput:()=>{ const q=cerca.value.trim().toLowerCase(); righe.forEach(x=>{ x.nodo.hidden=!x.testo.includes(q); }); }});
