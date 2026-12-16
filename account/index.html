@@ -117,7 +117,7 @@ let rinnovo=null;
 async function token(){
   if(ses.exp-60>Date.now()/1000) return ses.at;
   rinnovo=rinnovo||http("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:ses.rt}})
-    .then(j=>salva({at:j.access_token,rt:j.refresh_token,exp:Date.now()/1000+j.expires_in})).finally(()=>{ rinnovo=null; });
+    .then(j=>salva({link:ses.link,at:j.access_token,rt:j.refresh_token,exp:Date.now()/1000+j.expires_in})).finally(()=>{ rinnovo=null; });
   try{ await rinnovo; }catch(e){ if(e.status>=400&&e.status<500&&e.status!==429) e.fuori=true; throw e; }
   return ses.at;
 }
@@ -128,22 +128,55 @@ function errore(e){
   msg(e.status===0?"Non riesco a collegarmi: controlla la connessione e riprova.":"Qualcosa non ha funzionato. Riprova tra poco o scrivici a crafty.club.info@gmail.com.");
 }
 
-// 1. accesso: mail con il link, senza password
+// 1. accesso: mail e password; il link via mail serve la prima volta o se si dimentica la password
 function accesso(){
-  const inp=el("input",{id:"mail",type:"email",required:true,autocomplete:"email",inputmode:"email",placeholder:"nome@esempio.it",maxlength:"200"});
-  const b=el("button",{class:"btn",type:"submit"},"Mandami il link");
-  const f=el("form",{class:"card",onsubmit:async ev=>{
-    ev.preventDefault(); msg(""); b.disabled=true; const email=inp.value.trim();
+  const inp=el("input",{id:"mail",type:"email",required:true,autocomplete:"username",inputmode:"email",placeholder:"nome@esempio.it",maxlength:"200"});
+  const pw=el("input",{id:"pw",type:"password",required:true,autocomplete:"current-password",maxlength:"72"});
+  const b=el("button",{class:"btn",type:"submit"},"Entra"), b2=el("button",{class:"btn alt",type:"button",onclick:link},"Mandami il link");
+  const ferma=x=>{ b.disabled=b2.disabled=x; };
+  async function link(){
+    msg(""); if(!inp.reportValidity()) return; ferma(true); const email=inp.value.trim();
     try{
       await http("/auth/v1/otp?redirect_to="+encodeURIComponent(QUI),{method:"POST",body:{email,create_user:true}});
-      mostra(el("div",{class:"card"},el("h2",{},"Controlla la posta"),el("p",{},"Abbiamo mandato un link a ",el("b",{},email),". Aprilo da questo dispositivo per entrare."),
-        el("p",{class:"soft"},"Non arriva? Guarda nello spam e aspetta qualche minuto prima di chiederne un altro."),el("button",{class:"link",type:"button",onclick:accesso},"Usa un’altra mail")));
-    }catch(e){ b.disabled=false;
+      mostra(el("div",{class:"card"},el("h2",{},"Controlla la posta"),el("p",{},"Abbiamo mandato un link a ",el("b",{},email),". Aprilo da questo dispositivo: poi scegli la password."),
+        el("p",{class:"soft"},"Non arriva? Guarda nello spam e aspetta qualche minuto prima di chiederne un altro."),el("button",{class:"link",type:"button",onclick:accesso},"Torna indietro")));
+    }catch(e){ ferma(false);
       if(e.status===429) msg("Troppe richieste in poco tempo: riprova più tardi.");
       else if(e.status===400||e.status===422) msg("Non riusciamo a mandare il link a questo indirizzo: controlla che sia scritto bene."); else errore(e); }
-  }},el("h2",{},"Entra o crea il tuo account"),el("p",{},"Scrivi la tua mail: ti mandiamo un link per entrare, senza password."),el("label",{for:"mail"},"La tua mail"),inp,b,
-    el("p",{class:"soft",style:"margin:14px 0 0"},"Usiamo la mail solo per l’accesso e per scriverti del tuo account. ",el("a",{href:"../#privacy",style:"color:inherit"},"Privacy e cookie")));
+  }
+  const f=el("form",{class:"card",onsubmit:async ev=>{
+    ev.preventDefault(); msg(""); ferma(true);
+    let j;
+    try{ j=await http("/auth/v1/token?grant_type=password",{method:"POST",body:{email:inp.value.trim(),password:pw.value}}); }
+    catch(e){ ferma(false);
+      if(e.status===429) msg("Troppi tentativi in poco tempo: riprova più tardi.");
+      else if(e.status===400) msg("Mail o password non corrette. Se è la prima volta o non la ricordi, usa «Mandami il link»."); else errore(e);
+      return; }
+    salva({at:j.access_token,rt:j.refresh_token,exp:Date.now()/1000+j.expires_in}); avvia();
+  }},el("h2",{},"Entra"),el("label",{for:"mail"},"La tua mail"),inp,el("label",{for:"pw"},"Password"),pw,b,
+    el("div",{style:"border-top:1.5px solid var(--line);margin:20px 0 0;padding:16px 0 0"},el("p",{},el("b",{},"È la prima volta, o non ricordi la password?")," Scrivi la mail qui sopra: ti mandiamo un link e poi scegli la password."),b2),
+    el("p",{class:"soft",style:"margin:16px 0 0"},"Usiamo la mail solo per l’accesso e per scriverti del tuo account. ",el("a",{href:"../#privacy",style:"color:inherit"},"Privacy e cookie")));
   mostra(el("p",{},"Organizzi workshop, corsi o attività che sono su The Crafty Club? Qui vedi quante persone aprono le tue schede, quando ti citiamo su Instagram e come va il tuo profilo."),f);
+}
+// dopo il link la password si sceglie sempre (anche per sostituirne una dimenticata); annulla = si arriva da «Cambia password»
+function scegliPassword(annulla){
+  const io=chiSono(), pw=el("input",{id:"pw1",type:"password",required:true,minlength:"8",maxlength:"72",autocomplete:"new-password"});
+  const vedi=el("input",{type:"checkbox",style:"width:auto;margin:0 8px 0 0",onchange:()=>{ pw.type=vedi.checked?"text":"password"; }}), b=el("button",{class:"btn",type:"submit"},"Salva la password");
+  mostra(el("form",{class:"card",onsubmit:async ev=>{
+    ev.preventDefault(); msg(""); b.disabled=true;
+    try{ await http("/auth/v1/user",{method:"PUT",token:await token(),body:{password:pw.value,data:{ha_password:true}}}); }
+    catch(e){ b.disabled=false;
+      if(e.code==="same_password") msg("È uguale a quella di prima: scegline una diversa.");
+      else if(e.code==="weak_password") msg("Questa password è troppo facile: prova con una più lunga.");
+      else if(e.code==="reauthentication_needed"){ salva(null); accesso(); msg("Per sicurezza, per cambiare la password chiedi un nuovo link."); }
+      else errore(e);
+      return; }
+    salva({at:ses.at,rt:ses.rt,exp:0}); // rinnova l’accesso, così sa che la password c’è
+    await avvia(); if(ses) msg("Password salvata: la prossima volta entri con mail e password.");
+  }},el("h2",{},annulla?"Cambia password":"Scegli la password"),el("p",{},"La userai per entrare con ",el("b",{},io.email),". Almeno 8 caratteri, diversa da quelle che usi altrove."),
+    el("input",{type:"email",value:io.email,autocomplete:"username",readonly:true,hidden:true}),el("label",{for:"pw1"},"Nuova password"),pw,
+    el("label",{style:"display:flex;align-items:center;font-weight:500;margin-bottom:16px"},vedi,"Mostra la password"),
+    el("div",{class:"row"},b,el("button",{class:"link",type:"button",onclick:annulla?avvia:esci},annulla?"Annulla":"Esci"))));
 }
 
 // 2. «sono io questo organizzatore»
@@ -220,10 +253,16 @@ function approvazioni(attesa,orgs,box){
     el("h2",{style:"margin-top:22px"},"Guarda le statistiche di un organizzatore"),el("label",{for:"vedi",class:"soft"},"Organizzatore"),sel);
 }
 
+const chiSono=()=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(ses.at.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));
+async function avvia(){
+  msg("");
+  try{ await token(); if(ses.link||!(chiSono().user_metadata||{}).ha_password){ scegliPassword(false); return; } await entra(); }
+  catch(e){ mostra(el("button",{class:"btn",type:"button",onclick:()=>location.reload()},"Riprova")); errore(e); }
+}
 async function entra(){
   msg("");
   const [orgs,ric,admin]=await Promise.all([db("organizzatori?select=slug,nome,instagram&order=nome"),db("richieste?select=*&order=creata"),db("rpc/sono_admin",{method:"POST",body:{}}).catch(e=>{ if(e.status===404) return false; throw e; })]);
-  const io=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(ses.at.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));
+  const io=chiSono();
   const miei=ric.filter(r=>r.user_id===io.sub), O=Object.fromEntries(orgs.map(o=>[o.slug,o])), box=el("section",{"aria-live":"polite"});
   const ok=miei.filter(r=>r.stato==="approvata"&&O[r.org_slug]).map(r=>O[r.org_slug]);
   const stato=miei.filter(r=>r.stato!=="approvata").map(r=>el("p",{class:"card"},el("b",{},(O[r.org_slug]||{nome:r.org_slug}).nome),r.stato==="in_attesa"?": richiesta in attesa. Appena la controlliamo vedrai qui le statistiche.":": non siamo riuscite a confermare che il profilo è tuo. Scrivici a crafty.club.info@gmail.com."));
@@ -231,7 +270,7 @@ async function entra(){
   if(ok.length>1) scelta=el("select",{"aria-label":"Profilo",onchange:ev=>statistiche(O[ev.target.value],box).catch(errore)},ok.map(o=>el("option",{value:o.slug},o.nome)));
   mostra(el("div",{class:"row",style:"justify-content:space-between;margin-bottom:14px"},el("span",{class:"soft"},"Sei dentro come "+io.email),el("button",{class:"link",type:"button",onclick:esci},"Esci")),
     admin?approvazioni(ric.filter(r=>r.stato==="in_attesa"),orgs,box):null,stato,scelta,box,el("div",{style:"height:30px"}),richiedi(orgs,miei),
-    el("p",{class:"soft"},"Vuoi andare via? ",el("button",{class:"link",type:"button",onclick:elimina},"Elimina il mio account")));
+    el("div",{class:"row"},el("button",{class:"link",type:"button",onclick:()=>{ msg(""); scegliPassword(true); }},"Cambia password"),el("button",{class:"link",type:"button",onclick:elimina},"Elimina il mio account")));
   if(ok.length) await statistiche(ok[0],box);
 }
 async function esci(){ try{ await http("/auth/v1/logout?scope=local",{method:"POST",token:await token()}); }catch(e){} salva(null); msg(""); accesso(); }
@@ -243,11 +282,11 @@ async function elimina(){
 (async()=>{
   const h=new URLSearchParams(location.hash.slice(1));
   if(h.get("access_token")||h.get("error")) history.replaceState(null,"",location.pathname); // il link di accesso non resta nell’indirizzo
-  if(h.get("access_token")&&h.get("refresh_token")) salva({at:h.get("access_token"),rt:h.get("refresh_token"),exp:Date.now()/1000+Number(h.get("expires_in")||3600)});
+  if(h.get("access_token")&&h.get("refresh_token")) salva({link:true,at:h.get("access_token"),rt:h.get("refresh_token"),exp:Date.now()/1000+Number(h.get("expires_in")||3600)});
   else try{ ses=JSON.parse(localStorage.getItem(STORE)); }catch(e){}
   if(window.CC_DEMO&&window.CC_DEMO.ses) ses=window.CC_DEMO.ses;
   if(!ses||!ses.at){ accesso(); if(h.get("error")) msg("Il link non è più valido o è già stato usato: chiedine uno nuovo."); return; }
-  try{ await entra(); }catch(e){ mostra(el("button",{class:"btn",type:"button",onclick:()=>location.reload()},"Riprova")); errore(e); }
+  await avvia();
 })();
 </script>
 </body>
