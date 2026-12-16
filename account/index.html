@@ -301,7 +301,7 @@ function barPath(x,y,w,h){ const r = Math.min(4, w/2, h); return `M${x},${y+h}V$
 const confronto=(c,v,u)=>!c||v==null?null:[c.pos+"° su "+c.su+" profili · ",el("span",{class:v>=c.med?"up":"down"},v>=c.med?"sopra":"sotto")," l’organizzatore tipico ("+num(c.med)+u+")"];
 const carta=(t,big,...note)=>el("div",{class:"card"},el("h3",{},t),big==null?null:el("div",{class:"big"},big),note.filter(Boolean).map(n=>el("p",{class:"note"},n)));
 const sezione=(t,cnt,...k)=>el("details",{class:"sec",open:true},el("summary",{},el("h2",{},t),cnt==null?null:el("span",{class:"cnt"},String(cnt))),k);
-const tabella=(testa,righe)=>el("div",{class:"tw"},el("table",{},el("thead",{},el("tr",{},testa.map((x,i)=>el("th",{scope:"col",class:i?null:"t"},x)))),el("tbody",{},righe)));
+const tabella=(testa,righe,t=0)=>el("div",{class:"tw"},el("table",{},el("thead",{},el("tr",{},testa.map((x,i)=>el("th",{scope:"col",class:i===t?"t":null},x)))),el("tbody",{},righe)));
 function instagram(ig,grafici){
   if(!ig||!ig.storico) return el("div",{class:"card"},el("p",{class:"note",style:"margin:0"},!ig?"Account Instagram non collegato: scrivici a crafty.club.info@gmail.com e lo aggiungiamo.":ig.errore?"Dati non disponibili: Instagram li fornisce solo per i profili aziendali o creator.":"Dati in arrivo nei prossimi giorni."));
   const st=ig.storico, fol=st[st.length-1][1], posts=[...ig.ultimi].sort((a,b)=>a.data<b.data?-1:1), nasc=posts.length>0&&ig.like==null, c=ig.conf||{};
@@ -325,19 +325,19 @@ async function statistiche(org,box){
   if(!r.length){ box.replaceChildren(el("h2",{},org.nome),el("p",{},"Le statistiche non sono ancora pronte: torna domani.")); return; }
   const D=r[0].dati, v=D.viste, o=D.org||{ig:[]}, dd=v.u30-v.p30, grafici=[];
   const ini=org.nome.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase(), st=D.ig&&D.ig.storico, fol=st?st[st.length-1]:null;
-  const lim=fol&&new Date(+new Date(fol[0]+"T12:00:00")-7*864e5).toISOString().slice(0,10), prima=st&&st.filter(x=>x[0]<=lim).pop();
+  const lim=fol&&new Date(+new Date(r[0].aggiornato+"T12:00:00")-7*864e5).toISOString().slice(0,10), prima=st&&st.filter(x=>x[0]<=lim).pop();
   const tile=(c,l,n,d)=>el("div",{class:"tile "+c},el("div",{class:"l"},l),el("div",{class:"v"},n),el("div",{class:"d"},d));
   const tutte=x=>()=>box.querySelectorAll("details.sec").forEach(s=>{ s.open=x; });
   box.replaceChildren(
     el("div",{class:"org"},o.foto?el("img",{src:"../"+o.foto,alt:""}):el("div",{class:"ini","aria-hidden":"true"},ini),el("div",{},el("h2",{},org.nome),o.luogo?el("span",{class:"luogo"},"📍 "+o.luogo):null,o.descr?el("p",{},o.descr):null,
-      o.ig.length?el("p",{},o.ig.flatMap((x,i)=>[i?" · ":"",el("a",{href:"https://www.instagram.com/"+encodeURIComponent(x)+"/",target:"_blank",rel:"noopener"},"@"+x)])):null,
+      el("p",{},o.ig.flatMap(x=>[el("a",{href:"https://www.instagram.com/"+encodeURIComponent(x)+"/",target:"_blank",rel:"noopener"},"@"+x)," · "]),el("a",{href:"../organizzatori/"+encodeURIComponent(org.slug)+"/",target:"_blank",rel:"noopener"},"pagina su craftyclub.it")),
       el("p",{class:"note"},D.attivi.length+(D.attivi.length===1?" evento attivo":" eventi attivi")+(o.pubblicati?" · "+o.pubblicati+" pubblicati sul sito da ottobre":"")+" · aggiornato al "+gg(r[0].aggiornato)))),
     el("div",{class:"tiles"},tile("web","Visualizzazioni eventi",num(v.tot),num(v.u30)+" negli ultimi 30 giorni · "+segno(dd)+" rispetto ai 30 prima"),
       tile("ig","Follower Instagram",fol?num(fol[1]):"—",!fol?"profilo non ancora letto":prima?segno(fol[1]-prima[1])+" in 7 giorni":"storico da poco")),
     el("p",{class:"note"},el("b",{},"Visualizzazioni eventi"),": quante volte qualcuno ha aperto la scheda di un tuo evento dal 1° ottobre. Vederlo nell’elenco non conta. I numeri sono anonimi e non comprendono chi blocca le statistiche."),
     el("div",{class:"apri"},el("button",{type:"button",onclick:tutte(true)},"Apri tutto"),el("button",{type:"button",onclick:tutte(false)},"Chiudi tutto")),
     sezione("Eventi attivi",D.attivi.length,el("div",{class:"card"},D.attivi.length?tabella(["Evento","Data","Visualizzazioni"],D.attivi.map(e=>el("tr",{},el("td",{class:"t"},el("a",{href:"../eventi/"+encodeURIComponent(e.id)+"/",target:"_blank",rel:"noopener"},e.titolo)),el("td",{},e.data?gg(e.data):"senza data"),el("td",{},num(e.viste))))):el("p",{class:"note",style:"margin:0"},"In questo momento non hai eventi sul sito."))),
-    sezione("Citazioni su Instagram",D.citati.length,el("div",{class:"card"},D.citati.length?[tabella(["Post di @crafty.club.it","Data","Account raggiunti","Mi piace","Condivisioni","Salvati"],D.citati.map(c=>el("tr",{},el("td",{class:"t"},el("a",{href:sicuro(c.link),target:"_blank",rel:"noopener"},c.titolo),c.tipo?[" ",el("span",{class:"pill"},c.tipo)]:null),el("td",{},gg(c.data)),["raggiunti","mi_piace","condivisioni","salvati"].map(k=>el("td",{},num(c[k])))))),el("p",{class:"note"},"I valori sono di tutto il post, che può citare anche altri organizzatori.")]:el("p",{class:"note",style:"margin:0"},"Non ti abbiamo ancora citato in un post."))),
+    sezione("Citazioni su Instagram",D.citati.length,el("div",{class:"card"},D.citati.length?[tabella(["Data","Post di @crafty.club.it","Account raggiunti","Mi piace","Condivisioni","Salvati"],D.citati.map(c=>el("tr",{},el("td",{},gg(c.data)),el("td",{class:"t"},el("a",{href:sicuro(c.link),target:"_blank",rel:"noopener"},c.titolo),c.tipo?[" ",el("span",{class:"pill"},c.tipo)]:null),["raggiunti","mi_piace","condivisioni","salvati"].map(k=>el("td",{},num(c[k]))))),1),el("p",{class:"note"},"I valori sono di tutto il post, che può citare anche altri organizzatori.")]:el("p",{class:"note",style:"margin:0"},"Non ti abbiamo ancora citato in un post."))),
     sezione("Profilo Instagram",null,instagram(D.ig,grafici)));
   grafici.forEach(f=>f());
 }
