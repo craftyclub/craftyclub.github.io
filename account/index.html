@@ -62,6 +62,9 @@ input,select,textarea{width:100%;font:inherit;padding:11px 14px;border:2px solid
 .st .tile .l{color:var(--ink-soft);font-size:12.5px;font-weight:600}
 .st .tile .v{font-size:26px;font-weight:800;line-height:1.2}
 .st .tile .d{font-size:12px;color:var(--ink-soft);line-height:1.35}
+.st .aiuto{position:relative;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;text-align:left}
+.st .fumetto{position:absolute;left:-6px;top:calc(100% + 6px);z-index:5;width:270px;max-width:calc(100vw - 60px);padding:8px 10px;border:2px solid var(--ink);border-radius:10px;background:var(--surface);color:var(--ink);font-size:12.5px;font-weight:500;line-height:1.4;box-shadow:3px 3px 0 var(--ink);visibility:hidden;pointer-events:none}
+.st .aiuto:hover .fumetto,.st .aiuto:focus .fumetto{visibility:visible}
 .st .apri{display:flex;justify-content:flex-end;gap:8px;margin:22px 0 -10px}
 .st .apri button{font:inherit;font-size:13px;font-weight:700;padding:5px 12px;border:1.5px solid var(--ink);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
 .st .sec>summary{list-style:none;cursor:pointer;margin:30px 0 12px}
@@ -326,15 +329,14 @@ async function statistiche(org,box){
   const D=r[0].dati, v=D.viste, o=D.org||{ig:[]}, dd=v.u30-v.p30, grafici=[];
   const ini=org.nome.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase(), st=D.ig&&D.ig.storico, fol=st?st[st.length-1]:null;
   const lim=fol&&new Date(+new Date(r[0].aggiornato+"T12:00:00")-7*864e5).toISOString().slice(0,10), prima=st&&st.filter(x=>x[0]<=lim).pop();
-  const tile=(c,l,n,d)=>el("div",{class:"tile "+c},el("div",{class:"l"},l),el("div",{class:"v"},n),el("div",{class:"d"},d));
+  const tile=(c,l,n,d,spiega)=>el("div",{class:"tile "+c},el("div",{class:"l"},spiega?el("button",{class:"aiuto",type:"button","aria-describedby":"spiega",onkeydown:e=>{ if(e.key==="Escape") e.currentTarget.blur(); }},l+" ",el("span",{"aria-hidden":"true"},"ⓘ"),el("span",{class:"fumetto",role:"tooltip",id:"spiega"},spiega)):l),el("div",{class:"v"},n),el("div",{class:"d"},d));
   const tutte=x=>()=>box.querySelectorAll("details.sec").forEach(s=>{ s.open=x; });
   box.replaceChildren(
     el("div",{class:"org"},o.foto?el("img",{src:"../"+o.foto,alt:""}):el("div",{class:"ini","aria-hidden":"true"},ini),el("div",{},el("h2",{},org.nome),o.luogo?el("span",{class:"luogo"},"📍 "+o.luogo):null,o.descr?el("p",{},o.descr):null,
       el("p",{},o.ig.flatMap(x=>[el("a",{href:"https://www.instagram.com/"+encodeURIComponent(x)+"/",target:"_blank",rel:"noopener"},"@"+x)," · "]),el("a",{href:"../organizzatori/"+encodeURIComponent(org.slug)+"/",target:"_blank",rel:"noopener"},"pagina su craftyclub.it")),
       el("p",{class:"note"},D.attivi.length+(D.attivi.length===1?" evento attivo":" eventi attivi")+(o.pubblicati?" · "+o.pubblicati+" pubblicati sul sito da ottobre":"")+" · aggiornato al "+gg(r[0].aggiornato)))),
-    el("div",{class:"tiles"},tile("web","Visualizzazioni eventi",num(v.tot),num(v.u30)+" negli ultimi 30 giorni · "+segno(dd)+" rispetto ai 30 prima"),
+    el("div",{class:"tiles"},tile("web","Visualizzazioni eventi",num(v.tot),num(v.u30)+" negli ultimi 30 giorni · "+segno(dd)+" rispetto ai 30 prima","Quante volte qualcuno ha aperto la scheda di un tuo evento dal 1° ottobre. Vederlo nell’elenco non conta. I numeri sono anonimi e non comprendono chi blocca le statistiche."),
       tile("ig","Follower Instagram",fol?num(fol[1]):"—",!fol?"profilo non ancora letto":prima?segno(fol[1]-prima[1])+" in 7 giorni":"storico da poco")),
-    el("p",{class:"note"},el("b",{},"Visualizzazioni eventi"),": quante volte qualcuno ha aperto la scheda di un tuo evento dal 1° ottobre. Vederlo nell’elenco non conta. I numeri sono anonimi e non comprendono chi blocca le statistiche."),
     el("div",{class:"apri"},el("button",{type:"button",onclick:tutte(true)},"Apri tutto"),el("button",{type:"button",onclick:tutte(false)},"Chiudi tutto")),
     sezione("Eventi attivi",D.attivi.length,el("div",{class:"card"},D.attivi.length?tabella(["Evento","Data","Visualizzazioni"],D.attivi.map(e=>el("tr",{},el("td",{class:"t"},el("a",{href:"../eventi/"+encodeURIComponent(e.id)+"/",target:"_blank",rel:"noopener"},e.titolo)),el("td",{},e.data?gg(e.data):"senza data"),el("td",{},num(e.viste))))):el("p",{class:"note",style:"margin:0"},"In questo momento non hai eventi sul sito."))),
     sezione("Citazioni su Instagram",D.citati.length,el("div",{class:"card"},D.citati.length?[tabella(["Data","Post di @crafty.club.it","Account raggiunti","Mi piace","Condivisioni","Salvati"],D.citati.map(c=>el("tr",{},el("td",{},gg(c.data)),el("td",{class:"t"},el("a",{href:sicuro(c.link),target:"_blank",rel:"noopener"},c.titolo),c.tipo?[" ",el("span",{class:"pill"},c.tipo)]:null),["raggiunti","mi_piace","condivisioni","salvati"].map(k=>el("td",{},num(c[k]))))),1),el("p",{class:"note"},"I valori sono di tutto il post, che può citare anche altri organizzatori.")]:el("p",{class:"note",style:"margin:0"},"Non ti abbiamo ancora citato in un post."))),
