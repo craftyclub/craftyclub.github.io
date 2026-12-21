@@ -37,8 +37,8 @@ h1{font-size:clamp(30px,8vw,50px);line-height:1;margin:14px 0 12px;font-weight:8
 .tools a svg{width:16px;height:16px;flex:none}
 .tools button{border-color:var(--line)}.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tools button[hidden]{display:none}
-ul.ev{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-@media (min-width:900px){ul.ev{grid-template-columns:1fr 1fr}}
+ul.ev{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}ul.ev>li{min-width:0}
+@media (min-width:900px){ul.ev{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 ul.ev a{display:flex;gap:12px;min-height:112px;background:var(--surface);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none}
 .pic{position:relative;flex:none;width:92px;display:grid;place-items:center}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -57,11 +57,11 @@ nav.more a{display:inline-block;margin:0 6px 8px 0;padding:6px 12px;border:2px s
 nav.more a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 footer{color:var(--ink-soft);font-size:13px;text-align:center;padding:28px 0 20px;line-height:1.8}footer a{color:inherit;font-weight:600}
 ul.ev{gap:14px 12px}
-@media (min-width:640px){ul.ev{grid-template-columns:1fr 1fr}}
+@media (min-width:640px){ul.ev{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 ul.ev a.card{gap:0;min-height:0;border-radius:20px}
 @media (min-width:640px){ul.ev a.card{border-radius:16px}}
 .ticket{flex:none;width:116px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#2A1440;position:relative;padding:12px 0;background:var(--cc)}
-.ticket .wd{font-size:11px;font-weight:600}.ticket .d{font-size:29px;font-weight:800;line-height:1;font-stretch:80%}.ticket .m{font-size:12px;font-weight:700}
+.ticket .wd{font-size:11px;font-weight:600;text-align:center;line-height:1.15;padding:0 4px}.ticket .d{font-size:29px;font-weight:800;line-height:1;font-stretch:80%}.ticket .m{font-size:12px;font-weight:700}
 .ticket .requested{display:block;width:100%;padding:0 6px;font-size:12px;font-weight:800;line-height:1.15;text-align:center;overflow-wrap:anywhere}
 .ticket.photo{background-size:cover;background-position:center;color:#fff}
 .ticket.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(42,20,64,.28),rgba(42,20,64,.58))}
@@ -93,8 +93,8 @@ ul.ev li[hidden]{display:none}
 .pill{flex:none;font:inherit;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer}
 .pill[aria-pressed="true"],.pill.reset{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .pill[hidden]{display:none}
-.dove ul.orgs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
-@media (min-width:700px){.dove ul.orgs{grid-template-columns:1fr 1fr}}
+.dove ul.orgs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:700px){.dove ul.orgs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .dove ul.orgs a{display:flex;gap:12px;align-items:center;padding:12px;background:var(--surface);border-radius:18px;color:inherit;text-decoration:none;height:100%}
 .av{flex:none;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;overflow:hidden;border:2px solid var(--ink);background:var(--surface);color:#2A1440;font-weight:800;font-size:20px}
 .av img{width:100%;height:100%;object-fit:cover}
@@ -135,6 +135,6 @@ ul.orgs .nn{font-size:12px;font-weight:700;color:var(--ink)}
 </main>
 <footer>The Crafty Club · Turin<br><a href="../../../en/chi-siamo/">About us</a> · <a href="https://www.instagram.com/crafty.club.it/">Instagram</a> · <a href="../../../en/#privacy">Privacy and cookies</a> · <a href="../../../en/#note-legali">Legal notes</a><br>Are you an organizer and want to correct or remove your page? <a data-sheet href="../../../en/#scrivici">Write to us</a></footer>
 </div>
-<script>(function(){var t=new Date();t.setHours(0,0,0,0);var n=0;document.querySelectorAll('li[data-end]').forEach(function(li){if(new Date(li.dataset.end+'T00:00:00')<t)li.remove();});var c=document.getElementById('n');if(c)c.textContent=document.querySelectorAll('ul.ev li').length;})();</script><script>document.addEventListener('click',function(e){var a=e.target.closest('a[data-sheet]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();var u=a.dataset.h||a.getAttribute('href'),i=u.indexOf('#'),f=document.createElement('iframe');f.src=u.slice(0,i)+'?embed=1&v=202612200729'+u.slice(i);f.title='Dettaglio';f.setAttribute('allowtransparency','true');f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99;background:transparent';document.body.appendChild(f);document.documentElement.style.overflow='hidden';});function pre(e){var a=e.target.closest&&e.target.closest('a[data-sheet]');if(!a||a.dataset.pre)return;a.dataset.pre=1;var im=a.querySelector('img');if(im){var g=new Image();g.src=im.getAttribute('src').replace('img/eventi/','img/eventi/grandi/');}}document.addEventListener('pointerdown',pre);document.addEventListener('mouseover',pre);window.addEventListener('message',function(e){if(e.origin!==location.origin||e.data!=='cc-close')return;document.querySelectorAll('iframe').forEach(function(f){f.remove();});document.documentElement.style.overflow='';});</script>
+<script>(function(){var t=new Date();t.setHours(0,0,0,0);var n=0;document.querySelectorAll('li[data-end]').forEach(function(li){if(new Date(li.dataset.end+'T00:00:00')<t)li.remove();});var c=document.getElementById('n');if(c)c.textContent=document.querySelectorAll('ul.ev li').length;})();</script><script>document.addEventListener('click',function(e){var a=e.target.closest('a[data-sheet]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();var u=a.dataset.h||a.getAttribute('href'),i=u.indexOf('#'),f=document.createElement('iframe');f.src=u.slice(0,i)+'?embed=1&v=202612211133'+u.slice(i);f.title='Dettaglio';f.setAttribute('allowtransparency','true');f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99;background:transparent';document.body.appendChild(f);document.documentElement.style.overflow='hidden';});function pre(e){var a=e.target.closest&&e.target.closest('a[data-sheet]');if(!a||a.dataset.pre)return;a.dataset.pre=1;var im=a.querySelector('img');if(im){var g=new Image();g.src=im.getAttribute('src').replace('img/eventi/','img/eventi/grandi/');}}document.addEventListener('pointerdown',pre);document.addEventListener('mouseover',pre);window.addEventListener('message',function(e){if(e.origin!==location.origin||e.data!=='cc-close')return;document.querySelectorAll('iframe').forEach(function(f){f.remove();});document.documentElement.style.overflow='';});</script>
 </body>
 </html>
