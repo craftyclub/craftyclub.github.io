@@ -1189,6 +1189,8 @@ const LEGAL = {
 <p>Nomi, marchi, loghi e immagini degli eventi e degli organizzatori (comprese le foto profilo nelle pagine «Cerca per organizzatore») appartengono ai rispettivi titolari e sono mostrati solo per presentare gli eventi, con il rimando alla fonte. Se sei l’organizzatore o il titolare di un’immagine e vuoi correggere una scheda o farla togliere, scrivi a <a href="mailto:${MAIL}">${MAIL}</a>: interveniamo il prima possibile.</p>
 <h4>Mappa</h4>
 <p>I dati della mappa sono © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap e i suoi collaboratori</a>, con licenza ODbL. Le posizioni degli eventi sono calcolate dagli indirizzi e possono essere imprecise (i pallini tratteggiati sono indicativi): per il luogo esatto vale la scheda dell’evento.</p>
+<h4>Botteghe e negozi</h4>
+<p>Nella pagina «Botteghe e negozi» (<a href="botteghe/">craftyclub.it/botteghe/</a>) raccogliamo negozi indipendenti, studi e concept store dove si trovano oggetti fatti in Italia, pezzi unici e prodotti di piccoli marchi. Nomi, indirizzi, descrizioni e foto vengono dai profili e dai siti pubblici dei negozi; nessuno paga per esserci e non vendiamo nulla. Chi gestisce un negozio può chiedere di correggere o togliere la propria scheda scrivendo a crafty.club.info@gmail.com. La mappa della pagina usa le immagini di OpenStreetMap, come la mappa dei workshop.</p>
 <h4>Mercatini vintage e creativi</h4>
 <p>Nella pagina «Mercatini vintage e creativi» (<a href="mercatini/">craftyclub.it/mercatini/</a>) raccogliamo i mercatini di creativi, designer e illustratori e i mercati vintage, organizzati da altri. Date, orari e luoghi vengono dalle pagine pubbliche degli organizzatori e dei siti di eventi: prima di andare controlla sempre con loro. Ogni scheda porta alla pagina dell’organizzatore; non vendiamo nulla e non raccogliamo dati di chi visita la pagina oltre alle statistiche anonime descritte in «Privacy e cookie».</p>
 <h4>Uso del sito</h4>
@@ -1199,7 +1201,7 @@ const LEGAL = {
 <p>Il sito ha anche una versione in inglese (<a href="en/">craftyclub.it/en/</a>), con tutte le pagine e le schede tradotte da noi. In caso di dubbio vale la versione italiana.</p>
 <h4>Legge applicabile</h4>
 <p>Queste note sono regolate dalla legge italiana.</p>
-<p class="agg">Ultimo aggiornamento: 30 dicembre 2026 (la pagina dei mercatini ora si chiama «Mercatini vintage e creativi»).</p>`}
+<p class="agg">Ultimo aggiornamento: 30 dicembre 2026 (nuova pagina «Botteghe e negozi»; la pagina dei mercatini ora si chiama «Mercatini vintage e creativi»).</p>`}
 };
 // aperta dal menu: freccia «‹ Menu» in alto e, chiudendo, si torna al menu
 function openLegal(k, fromMenu){
@@ -1589,6 +1591,7 @@ const MENU_ICONS = {
   tg:'<path d="M21 4.5L3 11.5l5.5 2 2 6 3-4 4.5 3.5z"/><path d="M8.5 13.5l12.5-9"/>',
   shield:'<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/>',
   phone:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+  shop:'<path d="M5 8h14l-1 12.5H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
   gift:'<rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M12 8.5v12"/><path d="M12 8.5S10.5 4 8 4.5 6.5 8.5 12 8.5zM12 8.5s1.5-4.5 4-4 1.5 4-4 4z"/>',
   star:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M10 4.5l2 1.5 2-1.5M10 19.5l2-1.5 2 1.5"/>',
   doc:'<path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'
@@ -1610,6 +1613,7 @@ function openMenu(){
       item("cal","Calendario",()=>{ closeSheet(true); viewAll=true; openCalendar(); }),
       item("map","Mappa",()=>{ closeSheet(true); viewAll=true; openMap(); },{sub:"Dove sono i workshop"}),
       item("cal","Mercatini vintage e creativi",()=>{ track("menu/mercatini"); location.href="mercatini/"; },{sub:"Vintage, creativi e illustratori"}),
+      item("shop","Botteghe e negozi",()=>{ track("menu/botteghe"); location.href="botteghe/"; },{sub:"Ceramica, carta, piante, idee regalo"}),
       item("gift","Articoli e idee",()=>{ track("menu/idee"); location.href="idee/"; },{sub:"Articoli, regali, corsi, uncinetto"}),
       item("about","Cerca per organizzatore",()=>{ track("menu/organizzatori"); location.href="organizzatori/"; },{sub:"Laboratori, atelier e creativi"}),
       el("div",{class:"menu-sep"}),
@@ -1759,6 +1763,78 @@ const WORKSHOPS = [
   "titolo": "Scacchi in Aiuola: partite all’aperto",
   "zona": "San Salvario",
   "id": "alfierecampoverde-scacchi-aiuola"
+ },
+ {
+  "categoria": "tessile",
+  "comune": "Pettenasco",
+  "contatto": "@alicewonderland.shop in DM",
+  "data": "2027-03-21",
+  "descrizione": "Si imparano punti di ricamo contemporaneo da usare su carta e fotografie, per un progetto libero e colorato. Si lavora a casa di Alice, a Pettenasco sul Lago d’Orta (parcheggio gratuito accanto), con telai, fili, aghi e materiali compresi e una merenda dolce e salata. Non serve esperienza; si prenota in DM a @alicewonderland.shop. Gli altri Pop Broderie: 7 e 21 febbraio, 7 e 21 marzo.",
+  "fonte": "Instagram @alicewonderland.shop",
+  "foto": "img/eventi/alicewonderland-shop-2026-11-23-5.jpg",
+  "link": "https://www.instagram.com/p/DhfZAVZubZp/",
+  "nuovo": "2026-12-30",
+  "ora_fine": "18:00",
+  "ora_inizio": "15:00",
+  "organizzatore": "Alice Wonderland Shop",
+  "tipo": "workshop",
+  "titolo": "Pop Broderie: ricamo su carta e foto",
+  "zona": "Provincia di Novara",
+  "id": "alicewonderland-carta-foto-2027-03-21"
+ },
+ {
+  "categoria": "tessile",
+  "comune": "Pettenasco",
+  "contatto": "@alicewonderland.shop in DM",
+  "data": "2027-03-07",
+  "descrizione": "Si porta la propria giacca di jeans e si progetta insieme come decorarla con fili colorati e perline, provando prima tecniche e punti su un’altra stoffa. Si lavora a casa di Alice, a Pettenasco sul Lago d’Orta (parcheggio gratuito accanto), con telai, fili, aghi e materiali compresi e una merenda dolce e salata. Non serve esperienza; si prenota in DM a @alicewonderland.shop. Gli altri Pop Broderie: 7 e 21 febbraio, 7 e 21 marzo.",
+  "fonte": "Instagram @alicewonderland.shop",
+  "foto": "img/eventi/alicewonderland-shop-2026-11-19-6.jpg",
+  "link": "https://www.instagram.com/p/DhfZAVZubZp/",
+  "nuovo": "2026-12-30",
+  "ora_fine": "18:00",
+  "ora_inizio": "15:00",
+  "organizzatore": "Alice Wonderland Shop",
+  "tipo": "workshop",
+  "titolo": "Pop Broderie: ricama la tua giacca di jeans",
+  "zona": "Provincia di Novara",
+  "id": "alicewonderland-giacca-jeans-2027-03-07"
+ },
+ {
+  "categoria": "tessile",
+  "comune": "Pettenasco",
+  "contatto": "@alicewonderland.shop in DM",
+  "data": "2027-02-07",
+  "descrizione": "Con i punti del ricamo contemporaneo si ricamano su stoffa e telaio angoli di casa, piante e oggetti, e si porta a casa il proprio lavoro. Si lavora a casa di Alice, a Pettenasco sul Lago d’Orta (parcheggio gratuito accanto), con telai, fili, aghi e materiali compresi e una merenda dolce e salata. Non serve esperienza; si prenota in DM a @alicewonderland.shop. Gli altri Pop Broderie: 7 e 21 febbraio, 7 e 21 marzo.",
+  "fonte": "Instagram @alicewonderland.shop",
+  "foto": "img/eventi/alicewonderland-shop-2026-11-01-15.jpg",
+  "link": "https://www.instagram.com/p/DhfZAVZubZp/",
+  "nuovo": "2026-12-30",
+  "ora_fine": "18:00",
+  "ora_inizio": "15:00",
+  "organizzatore": "Alice Wonderland Shop",
+  "tipo": "workshop",
+  "titolo": "Pop Broderie: ricamo di mensole botaniche",
+  "zona": "Provincia di Novara",
+  "id": "alicewonderland-mensole-botaniche-2027-02-07"
+ },
+ {
+  "categoria": "tessile",
+  "comune": "Pettenasco",
+  "contatto": "@alicewonderland.shop in DM",
+  "data": "2027-02-21",
+  "descrizione": "Strumenti e tecnica del sashiko, il ricamo giapponese tradizionale, applicati direttamente su stoffa. Si lavora a casa di Alice, a Pettenasco sul Lago d’Orta (parcheggio gratuito accanto), con telai, fili, aghi e materiali compresi e una merenda dolce e salata. Non serve esperienza; si prenota in DM a @alicewonderland.shop. Gli altri Pop Broderie: 7 e 21 febbraio, 7 e 21 marzo.",
+  "fonte": "Instagram @alicewonderland.shop",
+  "foto": "img/eventi/alicewonderland-shop-2026-11-16-9.jpg",
+  "link": "https://www.instagram.com/p/DhfZAVZubZp/",
+  "nuovo": "2026-12-30",
+  "ora_fine": "18:00",
+  "ora_inizio": "15:00",
+  "organizzatore": "Alice Wonderland Shop",
+  "tipo": "workshop",
+  "titolo": "Pop Broderie: ricamo sashiko",
+  "zona": "Provincia di Novara",
+  "id": "alicewonderland-sashiko-2027-02-21"
  },
  {
   "categoria": "pittura",
@@ -4924,6 +5000,26 @@ const WORKSHOPS = [
   "titolo": "Gricel Tango Weekend: seminario con Chicho",
   "zona": "San Donato",
   "id": "gricel-tango-weekend-2027-01-22"
+ },
+ {
+  "categoria": "movimento",
+  "data": "2027-01-12",
+  "descrizione": "Lezioni settimanali di hatha yoga e gentle flow per sole donne, con Sara: una pratica dinamica ma morbida per ascoltare il corpo, respirare e fare comunità. La prima lezione, martedì 12 gennaio, è gratuita; poi 15 € a lezione o 50 € per il pacchetto da 4. Prenotazione obbligatoria dal link nella bio di @growing_cities_lab, posti limitati.",
+  "fonte": "Instagram @growing_cities_lab",
+  "foto": "img/eventi/growing-cities-lab-2026-12-29-1.jpg",
+  "indirizzo": "Polo Culturale Lombroso16, Via Lombroso 16",
+  "link": "https://www.instagram.com/p/Dhiw8H2COKg/",
+  "nuovo": "2026-12-30",
+  "ora_fine": "19:45",
+  "ora_inizio": "18:45",
+  "organizzatore": "Growing Cities Lab",
+  "prezzo": 15,
+  "prezzo_per": "a lezione",
+  "ricorrenza": "ogni martedì",
+  "tipo": "corso",
+  "titolo": "Yoga con Sara: hatha yoga per donne",
+  "zona": "San Salvario",
+  "id": "growing-cities-yoga-sara-2027-01-12"
  },
  {
   "altre_categorie": [
@@ -9421,17 +9517,18 @@ const WORKSHOPS = [
  },
  {
   "categoria": "altro",
-  "contatto": "@dottoressagiulia_pedagogista in DM",
   "data": "2027-01-16",
-  "descrizione": "Un pomeriggio per genitori con la pedagogista Giulia Guarise su come accompagnare rabbia, paura e tristezza dei bambini, tra confronto e attività pratiche davanti a tè e dolci. Si porta a casa una piccola mappa delle emozioni e alcune frasi da usare nei momenti difficili. Prenotazioni in DM a @dottoressagiulia_pedagogista.",
+  "descrizione": "Un pomeriggio per genitori con la pedagogista Giulia Guarise su come accompagnare rabbia, paura e tristezza dei bambini, tra confronto e attività pratiche davanti a tè e dolci. Si porta a casa una piccola mappa delle emozioni e alcune frasi da usare nei momenti difficili. Al massimo 15 posti; ci si iscrive con il modulo online di @dottoressagiulia_pedagogista.",
   "fonte": "Instagram @sottoboscolab",
   "foto": "img/eventi/sottoboscolab-2026-12-14-1.jpg",
   "indirizzo": "Sottobosco Lab, Via Ormea 145/C",
-  "link": "https://www.instagram.com/p/Dg7Pl2VGP39/",
+  "link": "https://docs.google.com/forms/d/e/1FAIpQLSce1WLIBrdJf-qNu931sCeCyO2ii2KIKePxIPBNi4CttxWn_w/viewform",
   "nuovo": "2026-12-17",
   "ora_fine": "18:30",
   "ora_inizio": "16:30",
   "organizzatore": "Giulia Guarise per Sottobosco Lab",
+  "post": "https://www.instagram.com/p/Dg7Pl2VGP39/",
+  "prezzo": 40,
   "tipo": "workshop",
   "titolo": "Merende Pedagogiche: capire le emozioni",
   "zona": "San Salvario",
