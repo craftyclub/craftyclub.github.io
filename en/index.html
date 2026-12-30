@@ -524,7 +524,7 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
     <h2>Do you run workshops or courses?</h2>
     <p>Want people looking for something fun to do to find your event?</p>
     <button class="btn" type="button" id="orgBtn">Write to us</button>
-    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="#FFCF3D"/><path d="M30 64c10-18 24-26 40-22s22 18 18 30" fill="none" stroke="#2A1440" stroke-width="5" stroke-linecap="round"/><circle cx="48" cy="52" r="5" fill="#2A1440"/><circle cx="74" cy="52" r="5" fill="#2A1440"/></svg>
+    
   </section>
   <footer class="site-foot" id="contatti">
     <div class="sf-top">
@@ -543,7 +543,7 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
     </div>
     <nav class="seo-links" aria-label="Workshops by area and category">
       <div><h3>By area</h3><ul><li><a href="en/torino/">Turin</a></li><li><a href="en/provincia-di-torino/">Province of Turin</a></li><li><a href="en/cuneo/">Cuneo</a></li><li><a href="en/provincia-di-cuneo/">Province of Cuneo</a></li></ul></div>
-      <div><h3>By category</h3><ul><li><a href="en/ceramica/">Ceramics</a></li><li><a href="en/pittura/">Painting</a></li><li><a href="en/stampa/">Paper and printing</a></li><li><a href="en/esoterico/">Esoteric</a></li><li><a href="en/piante/">Plants</a></li><li><a href="en/gioielli/">Jewellery</a></li><li><a href="en/tessile/">Textiles</a></li><li><a href="en/cucina/">Cooking</a></li><li><a href="en/degustazioni/">Tastings</a></li><li><a href="en/musica-e-teatro/">Music and theatre</a></li><li><a href="en/movimento/">Dance and movement</a></li><li><a href="en/scrittura/">Writing</a></li><li><a href="en/fotografia/">Photography</a></li><li><a href="en/per-famiglie/">For families</a></li><li><a href="en/altro/">Other</a></li></ul></div>
+      <div><h3>By category</h3><ul><li><a href="en/ceramica/">Ceramics</a></li><li><a href="en/pittura/">Painting</a></li><li><a href="en/stampa/">Paper and printing</a></li><li><a href="en/esoterico/">Esoteric</a></li><li><a href="en/piante/">Plants</a></li><li><a href="en/gioielli/">Jewellery</a></li><li><a href="en/tessile/">Textiles</a></li><li><a href="en/cucina/">Cooking</a></li><li><a href="en/degustazioni/">Tastings</a></li><li><a href="en/musica-e-teatro/">Music and theatre</a></li><li><a href="en/movimento/">Dance and movement</a></li><li><a href="en/scrittura/">Writing and reading</a></li><li><a href="en/fotografia/">Photography</a></li><li><a href="en/per-famiglie/">For families</a></li><li><a href="en/altro/">Other</a></li></ul></div>
       <div><h3>Ideas and techniques</h3><ul><li><a href="idee/">Articles and ideas</a></li><li><a href="regali/">Gift ideas</a></li><li><a href="natale/">Christmas</a></li><li><a href="nuovi-corsi/">Courses starting soon</a></li><li><a href="uncinetto/">Crochet</a></li><li><a href="cucito/">Sewing</a></li></ul></div>
       <div><h3>By organizer</h3><ul><li><a href="en/organizzatori/">Studios, ateliers and makers</a></li></ul></div>
     </nav>
@@ -585,7 +585,7 @@ const CATS = [
   {id:"degustazioni", label:"Tastings", em:"🍷", c:"#F6DDF0", b:"#A3134C"},
   {id:"musica", label:"Music and theatre", em:"🎵", c:"#E6E2FF", b:"#5B4BE0"},
   {id:"movimento", label:"Dance and movement", em:"💃", c:"#EAF5D3", b:"#6E9E16"},
-  {id:"scrittura", label:"Writing", em:"✒️", c:"#D9F3EA", b:"#3FB58F"},
+  {id:"scrittura", label:"Writing and reading", em:"✒️", c:"#D9F3EA", b:"#3FB58F"},
   {id:"fotografia", label:"Photography", em:"📷", c:"#E3E8EE", b:"#4F6D8A"},
   {id:"famiglia", label:"For families", em:"🧸", c:"#F4E6DA", b:"#B07445"},
   {id:"altro", label:"Other", em:"✨", c:"#ECE6FF", b:"#7B5CE0"}
@@ -1197,8 +1197,6 @@ const LEGAL = {
 <p>On the «Vintage and creative markets» page (<a href="en/mercatini/">craftyclub.it/en/mercatini/</a>) we list markets with creatives, designers and illustrators and vintage markets, organised by others. Dates, times and places come from the organisers’ public pages and event websites: always check with them before you go. Each entry links to the organiser’s page; we don’t sell anything and we don’t collect any data from visitors to the page beyond the anonymous statistics described in «Privacy and cookies».</p>
 <h4>Use of the site</h4>
 <p>The site is free. The Crafty Club’s texts, selection of events, logo and design may not be copied or reused for commercial purposes without our permission. Sharing links to the listings is welcome.</p>
-<h4>Search engines and artificial intelligence</h4>
-<p>The site’s pages are public: search engines and AI assistants (such as Google, ChatGPT, Claude or Perplexity) may read, index and quote them. The rules for their crawlers are in the <a href="robots.txt">robots.txt</a> file, and a description of the site written for them is in <a href="llms.txt">llms.txt</a>.</p>
 <h4>Applicable law</h4>
 <p>These notes are governed by Italian law.</p>
 <p class="agg">Last updated: 30 December 2026 (new «Little shops and studios» page; the markets page is now called «Vintage and creative markets»).</p>`}
@@ -1546,12 +1544,13 @@ function bindScrivici(f){
     btn.disabled=false; btn.textContent="Send";
   });
 }
-// «Contatti» (dal menu o dal link diretto #contatti): mail e profili social (il modulo «Scrivici» ha la sua voce nel menu)
+// «Contatti» (dal menu o dal link diretto #contatti): per primo il modulo «Scrivici», poi mail e profili social
 function openContatti(fromMenu){
   const row=(icon,label,sub,href)=>{ const a=el("a",{class:"menu-item",href,target:href.startsWith("http")?"_blank":null,rel:href.startsWith("http")?"noopener":null}); a.innerHTML=menuSvg(icon); a.append(el("span",{},label, el("span",{class:"sub"},sub))); return a; };
   if(fromMenu) pendingBack=openMenu;
   openSheet([fromMenu ? el("button",{class:"back",type:"button",onclick:()=>closeSheet()},"‹ Menu") : null, el("h3",{id:"sheetTitle"},"Contacts"),
     el("div",{class:"menu-list contatti"},
+      (()=>{ const a=row("write","Write to us","The form to tell us about a workshop or an idea","#scrivici"); a.addEventListener("click",e=>{ e.preventDefault(); openScrivici(fromMenu); }); return a; })(),
       row("mail","Mail",MAIL,"mailto:"+MAIL),
       row("ig","Instagram","@crafty.club.it","https://www.instagram.com/crafty.club.it/"),
       row("tiktok","TikTok","@crafty_club.it","https://www.tiktok.com/@crafty_club.it"),
@@ -1612,13 +1611,13 @@ function openMenu(){
       item("saved","Your saved events",()=>{ closeSheet(true); state.tab="saved"; render(); scrollToList(); },{sub: nSaved ? (nSaved===1?"1 saved event":nSaved+" saved events") : "Tap the heart on a workshop to save it"}),
       item("cal","Calendar",()=>{ closeSheet(true); viewAll=true; openCalendar(); }),
       item("map","Map",()=>{ closeSheet(true); viewAll=true; openMap(); },{sub:"Where the workshops are"}),
-      item("cal","Vintage and creative markets",()=>{ track("menu/mercatini"); location.href="en/mercatini/"; },{sub:"Vintage, creatives and illustrators"}),
-      item("shop","Little shops and studios",()=>{ track("menu/botteghe"); location.href="botteghe/"; },{sub:"Ceramics, paper, plants, gift ideas"}),
-      item("gift","Articles and ideas",()=>{ track("menu/idee"); location.href="idee/"; },{sub:"Articles, gifts, courses, crochet"}),
       item("about","Browse by organizer",()=>{ track("menu/organizzatori"); location.href="en/organizzatori/"; },{sub:"Studios, ateliers and makers"}),
       el("div",{class:"menu-sep"}),
+      item("cal","Markets",()=>{ track("menu/mercatini"); location.href="en/mercatini/"; },{sub:"Vintage, creatives and illustrators"}),
+      item("shop","Little shops and studios",()=>{ track("menu/botteghe"); location.href="botteghe/"; },{sub:"Ceramics, homeware, vintage, gift ideas"}),
+      item("gift","Articles and collections",()=>{ track("menu/idee"); location.href="idee/"; },{sub:"Articles, gifts, courses, crochet"}),
+      el("div",{class:"menu-sep"}),
       item("about","About us",()=>{ track("menu/chi-siamo"); openChiSiamo(true); }),
-      item("write","Write to us",()=>openScrivici(true)),
       item("mail","Contacts",()=>openContatti(true)),
       item("tg","Community",()=>openCommunity(true),{sub:"Telegram channel and group"}),
       (isStandalone() || !isMobile()) ? null : item("phone","App",()=>startInstall(true),{sub:"Add to Home screen"}),

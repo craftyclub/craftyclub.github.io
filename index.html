@@ -522,7 +522,7 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
     <h2>Organizzi workshop o corsi?</h2>
     <p>Vuoi far conoscere il tuo evento e farti trovare da chi cerca qualcosa di bello da fare?</p>
     <button class="btn" type="button" id="orgBtn">Scrivici</button>
-    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="#FFCF3D"/><path d="M30 64c10-18 24-26 40-22s22 18 18 30" fill="none" stroke="#2A1440" stroke-width="5" stroke-linecap="round"/><circle cx="48" cy="52" r="5" fill="#2A1440"/><circle cx="74" cy="52" r="5" fill="#2A1440"/></svg>
+    
   </section>
   <footer class="site-foot" id="contatti">
     <div class="sf-top">
@@ -541,7 +541,7 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
     </div>
     <nav class="seo-links" aria-label="Workshop per zona e categoria">
       <div><h3>Per zona</h3><ul><li><a href="torino/">Torino</a></li><li><a href="provincia-di-torino/">Provincia di Torino</a></li><li><a href="cuneo/">Cuneo</a></li><li><a href="provincia-di-cuneo/">Provincia di Cuneo</a></li></ul></div>
-      <div><h3>Per categoria</h3><ul><li><a href="ceramica/">Ceramica</a></li><li><a href="pittura/">Pittura</a></li><li><a href="stampa/">Carta e stampa</a></li><li><a href="esoterico/">Esoterico</a></li><li><a href="piante/">Piante</a></li><li><a href="gioielli/">Gioielli</a></li><li><a href="tessile/">Tessile</a></li><li><a href="cucina/">Cucina</a></li><li><a href="degustazioni/">Degustazioni</a></li><li><a href="musica-e-teatro/">Musica e teatro</a></li><li><a href="movimento/">Movimento</a></li><li><a href="scrittura/">Scrittura</a></li><li><a href="fotografia/">Fotografia</a></li><li><a href="per-famiglie/">Per famiglie</a></li><li><a href="altro/">Altro</a></li></ul></div>
+      <div><h3>Per categoria</h3><ul><li><a href="ceramica/">Ceramica</a></li><li><a href="pittura/">Pittura</a></li><li><a href="stampa/">Carta e stampa</a></li><li><a href="esoterico/">Esoterico</a></li><li><a href="piante/">Piante</a></li><li><a href="gioielli/">Gioielli</a></li><li><a href="tessile/">Tessile</a></li><li><a href="cucina/">Cucina</a></li><li><a href="degustazioni/">Degustazioni</a></li><li><a href="musica-e-teatro/">Musica e teatro</a></li><li><a href="movimento/">Movimento</a></li><li><a href="scrittura/">Scrittura e lettura</a></li><li><a href="fotografia/">Fotografia</a></li><li><a href="per-famiglie/">Per famiglie</a></li><li><a href="altro/">Altro</a></li></ul></div>
       <div><h3>Idee e tecniche</h3><ul><li><a href="idee/">Articoli e idee</a></li><li><a href="regali/">Workshop da regalare</a></li><li><a href="natale/">Natale</a></li><li><a href="nuovi-corsi/">Corsi in partenza</a></li><li><a href="uncinetto/">Uncinetto</a></li><li><a href="cucito/">Cucito</a></li></ul></div>
       <div><h3>Per organizzatore</h3><ul><li><a href="organizzatori/">Laboratori, atelier e creativi</a></li></ul></div>
     </nav>
@@ -583,7 +583,7 @@ const CATS = [
   {id:"degustazioni", label:"Degustazioni", em:"🍷", c:"#F6DDF0", b:"#A3134C"},
   {id:"musica", label:"Musica e teatro", em:"🎵", c:"#E6E2FF", b:"#5B4BE0"},
   {id:"movimento", label:"Movimento", em:"💃", c:"#EAF5D3", b:"#6E9E16"},
-  {id:"scrittura", label:"Scrittura", em:"✒️", c:"#D9F3EA", b:"#3FB58F"},
+  {id:"scrittura", label:"Scrittura e lettura", em:"✒️", c:"#D9F3EA", b:"#3FB58F"},
   {id:"fotografia", label:"Fotografia", em:"📷", c:"#E3E8EE", b:"#4F6D8A"},
   {id:"famiglia", label:"Per famiglie", em:"🧸", c:"#F4E6DA", b:"#B07445"},
   {id:"altro", label:"Altro", em:"✨", c:"#ECE6FF", b:"#7B5CE0"}
@@ -1195,8 +1195,6 @@ const LEGAL = {
 <p>Nella pagina «Mercatini vintage e creativi» (<a href="mercatini/">craftyclub.it/mercatini/</a>) raccogliamo i mercatini di creativi, designer e illustratori e i mercati vintage, organizzati da altri. Date, orari e luoghi vengono dalle pagine pubbliche degli organizzatori e dei siti di eventi: prima di andare controlla sempre con loro. Ogni scheda porta alla pagina dell’organizzatore; non vendiamo nulla e non raccogliamo dati di chi visita la pagina oltre alle statistiche anonime descritte in «Privacy e cookie».</p>
 <h4>Uso del sito</h4>
 <p>Il sito è gratuito. Testi, selezione degli eventi, logo e grafica di The Crafty Club non possono essere copiati o riutilizzati per scopi commerciali senza il nostro permesso. Condividere i link alle schede è benvenuto.</p>
-<h4>Motori di ricerca e intelligenza artificiale</h4>
-<p>Le pagine del sito sono pubbliche: motori di ricerca e assistenti di intelligenza artificiale (come Google, ChatGPT, Claude o Perplexity) possono leggerle, indicizzarle e citarle. Le regole per i loro programmi di lettura sono nel file <a href="robots.txt">robots.txt</a>, e una descrizione del sito pensata per loro è in <a href="llms.txt">llms.txt</a>.</p>
 <h4>Versione in inglese</h4>
 <p>Il sito ha anche una versione in inglese (<a href="en/">craftyclub.it/en/</a>), con tutte le pagine e le schede tradotte da noi. In caso di dubbio vale la versione italiana.</p>
 <h4>Legge applicabile</h4>
@@ -1546,12 +1544,13 @@ function bindScrivici(f){
     btn.disabled=false; btn.textContent="Invia";
   });
 }
-// «Contatti» (dal menu o dal link diretto #contatti): mail e profili social (il modulo «Scrivici» ha la sua voce nel menu)
+// «Contatti» (dal menu o dal link diretto #contatti): per primo il modulo «Scrivici», poi mail e profili social
 function openContatti(fromMenu){
   const row=(icon,label,sub,href)=>{ const a=el("a",{class:"menu-item",href,target:href.startsWith("http")?"_blank":null,rel:href.startsWith("http")?"noopener":null}); a.innerHTML=menuSvg(icon); a.append(el("span",{},label, el("span",{class:"sub"},sub))); return a; };
   if(fromMenu) pendingBack=openMenu;
   openSheet([fromMenu ? el("button",{class:"back",type:"button",onclick:()=>closeSheet()},"‹ Menu") : null, el("h3",{id:"sheetTitle"},"Contatti"),
     el("div",{class:"menu-list contatti"},
+      (()=>{ const a=row("write","Scrivici","Il modulo per segnalarci un workshop o un’idea","#scrivici"); a.addEventListener("click",e=>{ e.preventDefault(); openScrivici(fromMenu); }); return a; })(),
       row("mail","Mail",MAIL,"mailto:"+MAIL),
       row("ig","Instagram","@crafty.club.it","https://www.instagram.com/crafty.club.it/"),
       row("tiktok","TikTok","@crafty_club.it","https://www.tiktok.com/@crafty_club.it"),
@@ -1612,13 +1611,13 @@ function openMenu(){
       item("saved","I tuoi salvati",()=>{ closeSheet(true); state.tab="saved"; render(); scrollToList(); },{sub: nSaved ? (nSaved===1?"1 attività salvata":nSaved+" attività salvate") : "Tocca il cuore su un workshop per salvarlo"}),
       item("cal","Calendario",()=>{ closeSheet(true); viewAll=true; openCalendar(); }),
       item("map","Mappa",()=>{ closeSheet(true); viewAll=true; openMap(); },{sub:"Dove sono i workshop"}),
-      item("cal","Mercatini vintage e creativi",()=>{ track("menu/mercatini"); location.href="mercatini/"; },{sub:"Vintage, creativi e illustratori"}),
-      item("shop","Botteghe e negozi",()=>{ track("menu/botteghe"); location.href="botteghe/"; },{sub:"Ceramica, carta, piante, idee regalo"}),
-      item("gift","Articoli e idee",()=>{ track("menu/idee"); location.href="idee/"; },{sub:"Articoli, regali, corsi, uncinetto"}),
       item("about","Cerca per organizzatore",()=>{ track("menu/organizzatori"); location.href="organizzatori/"; },{sub:"Laboratori, atelier e creativi"}),
       el("div",{class:"menu-sep"}),
+      item("cal","Mercatini",()=>{ track("menu/mercatini"); location.href="mercatini/"; },{sub:"Vintage, creativi e illustratori"}),
+      item("shop","Botteghe e negozi",()=>{ track("menu/botteghe"); location.href="botteghe/"; },{sub:"Ceramica, oggetti per la casa, vintage, idee regalo"}),
+      item("gift","Articoli e raccolte",()=>{ track("menu/idee"); location.href="idee/"; },{sub:"Articoli, regali, corsi, uncinetto"}),
+      el("div",{class:"menu-sep"}),
       item("about","Chi siamo",()=>{ track("menu/chi-siamo"); openChiSiamo(true); }),
-      item("write","Scrivici",()=>openScrivici(true)),
       item("mail","Contatti",()=>openContatti(true)),
       item("tg","Community",()=>openCommunity(true),{sub:"Canale e gruppo Telegram"}),
       (isStandalone() || !isMobile()) ? null : item("phone","App",()=>startInstall(true),{sub:"Aggiungi alla schermata Home"}),
