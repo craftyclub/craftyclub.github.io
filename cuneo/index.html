@@ -544,8 +544,8 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
     </div>
     <nav class="seo-links" aria-label="Workshop per zona e categoria">
       <div><h3>Per zona</h3><ul><li><a href="torino/">Torino</a></li><li><a href="provincia-di-torino/">Provincia di Torino</a></li><li><a href="cuneo/">Cuneo</a></li><li><a href="provincia-di-cuneo/">Provincia di Cuneo</a></li></ul></div>
-      <div><h3>Per categoria</h3><ul><li><a href="ceramica/">Ceramica</a></li><li><a href="pittura/">Pittura</a></li><li><a href="stampa/">Carta e stampa</a></li><li><a href="esoterico/">Esoterico</a></li><li><a href="piante/">Piante</a></li><li><a href="gioielli/">Gioielli</a></li><li><a href="tessile/">Tessile</a></li><li><a href="cucina/">Cucina</a></li><li><a href="degustazioni/">Degustazioni</a></li><li><a href="musica-e-teatro/">Musica e teatro</a></li><li><a href="movimento/">Movimento</a></li><li><a href="scrittura/">Scrittura e lettura</a></li><li><a href="fotografia/">Fotografia</a></li><li><a href="per-famiglie/">Per famiglie</a></li><li><a href="altro/">Altro</a></li></ul></div>
-      <div><h3>Idee e tecniche</h3><ul><li><a href="idee/">Articoli e idee</a></li><li><a href="regali/">Workshop da regalare</a></li><li><a href="natale/">Natale</a></li><li><a href="nuovi-corsi/">Corsi in partenza</a></li><li><a href="uncinetto/">Uncinetto</a></li><li><a href="cucito/">Cucito</a></li></ul></div>
+      <div><h3>Per categoria</h3><ul><li><a href="ceramica/">Ceramica</a></li><li><a href="pittura/">Pittura</a></li><li><a href="stampa/">Carta e stampa</a></li><li><a href="esoterico/">Esoterico</a></li><li><a href="piante/">Piante</a></li><li><a href="gioielli/">Gioielli</a></li><li><a href="candele/">Candele e profumi</a></li><li><a href="tessile/">Tessile</a></li><li><a href="cucina/">Cucina</a></li><li><a href="degustazioni/">Degustazioni</a></li><li><a href="musica-e-teatro/">Musica e teatro</a></li><li><a href="movimento/">Movimento</a></li><li><a href="scrittura/">Scrittura e lettura</a></li><li><a href="fotografia/">Fotografia</a></li><li><a href="per-famiglie/">Per famiglie</a></li><li><a href="altro/">Altro</a></li></ul></div>
+      <div><h3>Idee e tecniche</h3><ul><li><a href="idee/">Articoli e raccolte</a></li><li><a href="regali/">Workshop da regalare</a></li><li><a href="natale/">Natale</a></li><li><a href="nuovi-corsi/">Corsi in partenza</a></li><li><a href="uncinetto/">Uncinetto</a></li><li><a href="cucito/">Cucito</a></li></ul></div>
       <div><h3>Per organizzatore</h3><ul><li><a href="organizzatori/">Laboratori, atelier e creativi</a></li></ul></div>
     </nav>
     <div class="sf-bottom">© 2026 The Crafty Club · Torino, tutti i workshop in un posto solo.</div>
@@ -581,6 +581,7 @@ const CATS = [
   {id:"esoterico", label:"Esoterico", em:"🔮", c:"#EFE2F6", b:"#7A3E9D"},
   {id:"fiori", label:"Piante", em:"🌸", c:"#E2F5D8", b:"#5DBB63"},
   {id:"gioielli", label:"Gioielli", em:"💍", c:"#E0F6F9", b:"#1FB5CC"},
+  {id:"candele", label:"Candele e profumi", em:"🕯️", c:"#FBEBD3", b:"#C47A12"},
   {id:"tessile", label:"Tessile", em:"🧶", c:"#FFEFC7", b:"#2CB07A"},
   {id:"cucina", label:"Cucina", em:"🍝", c:"#FFF0D2", b:"#F2602B"},
   {id:"degustazioni", label:"Degustazioni", em:"🍷", c:"#F6DDF0", b:"#A3134C"},
@@ -744,6 +745,14 @@ const ICONS = {
     ['<circle cx="256" cy="292" r="66" fill="%c"/>',"#2F3E4F","#243241"],
     ['<circle cx="230" cy="266" r="18" fill="%c"/>',"#FFFFFF","#E3EEFA"],
     ['<rect x="372" y="186" width="52" height="30" rx="10" fill="%c"/>',"#FFD23F","#F5BE1C"]
+  ],
+  candele:[
+    ['<rect x="150" y="196" width="212" height="250" rx="40" fill="%c"/>',"#BFE3F0","#94C7DA"],
+    ['<rect x="168" y="250" width="176" height="178" rx="28" fill="%c"/>',"#FFF4DF","#F0DDB8"],
+    ['<rect x="150" y="300" width="212" height="56" fill="%c"/>',"#F0A0B8","#D9809C"],
+    ['<rect x="250" y="196" width="12" height="58" rx="6" fill="%c"/>',"#2A2230","#17121C"],
+    ['<path d="M256 70C226 112 222 144 228 162C234 182 278 182 284 162C290 144 286 112 256 70z" fill="%c"/>',"#FFB22E","#F28A1A"],
+    ['<path d="M256 120C244 138 242 152 246 162C250 172 262 172 266 162C270 152 268 138 256 120z" fill="%c"/>',"#FFE680","#FFD23F"]
   ],
   esoterico:[
     ['<rect x="128" y="52" width="256" height="408" rx="34" transform="rotate(-8 256 256)" fill="%c"/>',"#2A2230","#17121C"],
@@ -1170,7 +1179,7 @@ const LEGAL = {
 <li><strong>Caratteri e immagini.</strong> Caratteri tipografici, immagini e lo script delle statistiche sono ospitati sul sito stesso: aprendo le pagine non ti colleghi a Google o ad altri servizi esterni (solo il conteggio anonimo viene inviato a GoatCounter, se apri la mappa le sue immagini arrivano da OpenStreetMap e, se usi il modulo «Scrivici», il tuo messaggio va a Web3Forms).</li>
 <li><strong>Mappa.</strong> La mappa dei workshop si carica solo quando la apri (pulsante accanto al calendario o voce «Mappa» del menu). Le immagini della mappa arrivano dai server di <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a> (OpenStreetMap Foundation, Regno Unito, Paese con decisione di adeguatezza UE), che come ogni server ricevono l’indirizzo IP e i dati tecnici della connessione per inviarle; non usa cookie. Il programma che disegna la mappa (Leaflet) è ospitato sul sito. Le posizioni degli eventi le calcoliamo noi a partire dagli indirizzi pubblici, con il servizio Nominatim di OpenStreetMap: il tuo browser non lo contatta. <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">Informativa di OpenStreetMap</a>.</li>
 <li><strong>Pagine degli organizzatori.</strong> Nella sezione «Cerca per organizzatore» mostriamo, per chi propone eventi sul sito, il nome, una breve descrizione scritta da noi, la foto profilo o il logo e i link pubblici (Instagram, sito). Sono informazioni già pubbliche, prese dai loro profili e siti, e le usiamo solo per presentare le loro attività (legittimo interesse a informare su eventi aperti al pubblico). Se sei un organizzatore e vuoi correggere o togliere la tua pagina, la foto o la descrizione, scrivi a <a href="mailto:${MAIL}">${MAIL}</a>: lo facciamo il prima possibile.</li>
-<li><strong>Pagine a tema.</strong> Le pagine «Workshop da regalare», «Natale», «Uncinetto» e «Cucito» raccolgono, con una scelta automatica fatta sui titoli e sulle descrizioni, le schede già presenti sul sito: non contengono informazioni diverse né dati di chi visita. L’etichetta «Idea regalo» indica solo che l’evento si può regalare o che vi si crea qualcosa da regalare, secondo quanto scritto dall’organizzatore. Gli articoli della pagina «Articoli e idee» sono scritti da noi: i dati che citano vengono dalle fonti indicate, con il link, in fondo a ogni articolo. Le foto delle raccolte e degli articoli sono foto generiche con licenza CC0 (pubblico dominio, da StockSnap e Wikimedia Commons), non foto degli eventi.</li>
+<li><strong>Pagine a tema.</strong> Le pagine «Workshop da regalare», «Natale», «Uncinetto» e «Cucito» raccolgono, con una scelta automatica fatta sui titoli e sulle descrizioni, le schede già presenti sul sito: non contengono informazioni diverse né dati di chi visita. L’etichetta «Idea regalo» indica solo che l’evento si può regalare o che vi si crea qualcosa da regalare, secondo quanto scritto dall’organizzatore. Gli articoli della pagina «Articoli e raccolte» sono scritti da noi: i dati che citano vengono dalle fonti indicate, con il link, in fondo a ogni articolo. Le foto delle raccolte e degli articoli sono foto generiche con licenza CC0 (pubblico dominio, da StockSnap e Wikimedia Commons), non foto degli eventi.</li>
 <li><strong>Pagine degli eventi.</strong> Ogni attività in programma ha anche una sua pagina (craftyclub.it/eventi/…) con le stesse informazioni della scheda: data, luogo, prezzo, organizzatore, la descrizione scritta da noi e l’immagine dell’evento. Quando l’evento è passato la pagina non viene più mostrata ai motori di ricerca e porta alla sua categoria. Chi organizza può chiederci in ogni momento di correggerla o toglierla.</li>
 <li><strong>Area organizzatori (in prova).</strong> Chi organizza attività può entrare in craftyclub.it/account/ con la propria mail e una password e vedere le visualizzazioni anonime delle sue schede, i nostri post che lo citano e i dati pubblici del suo profilo Instagram professionale (follower, mi piace e commenti), che leggiamo con gli strumenti ufficiali di Instagram. Trattiamo la mail, la password (conservata in forma cifrata: non possiamo leggerla), le date di accesso, i dati tecnici della connessione (come l’indirizzo IP), il profilo che dice di gestire, l’eventuale messaggio per noi e gli eventi nuovi o le modifiche che ci propone, con le eventuali foto (rimpicciolite e senza i dati nascosti come la posizione; dall’archivio le cancelliamo dopo la decisione). Vanno sul sito solo dopo il nostro controllo; i testi approvati li traduciamo in inglese con Claude (Anthropic), a cui non mandiamo né mail né altri dati dell’account. Li usiamo solo per far funzionare e proteggere l’account e per controllare che il profilo sia davvero suo. Base giuridica: fornire il servizio richiesto e il nostro legittimo interesse a evitare accessi abusivi. Li conserviamo finché l’account esiste: si può eliminare in ogni momento dalla pagina stessa o scrivendoci. Una copia di sicurezza di mail e collegamenti resta sul nostro computer per 14 giorni al massimo. Account e dati sono gestiti per nostro conto da <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase</a>, con il database in Irlanda; per eventuali trattamenti fuori dall’Unione Europea valgono le clausole contrattuali standard della Commissione europea. Le mail con il link di accesso partono con <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">Resend</a> (Plus Five Five, Inc., USA), che riceve l’indirizzo e il testo della mail e li conserva negli Stati Uniti, nel quadro dell’EU-US Data Privacy Framework e delle clausole contrattuali standard.</li>
 <li><strong>Se ci scrivi.</strong> Se ci contatti per mail, su Instagram, su TikTok, su Telegram o con il modulo «Scrivici» usiamo i tuoi dati (nome, mail, messaggio) solo per risponderti e li conserviamo per il tempo necessario. Il modulo è gestito da <a href="https://web3forms.com" target="_blank" rel="noopener">Web3Forms</a> (Web3Creative, India), che inoltra il messaggio alla nostra mail usando server negli USA e può conservarne una copia per un periodo limitato. Instagram e TikTok trattano i dati secondo le proprie informative.</li>
@@ -1182,7 +1191,7 @@ const LEGAL = {
 <p>Le schede rimandano ai siti degli organizzatori, a piattaforme di prenotazione e a Instagram. Quando li apri valgono le loro regole su privacy e cookie, che non dipendono da noi.</p>
 <h4>I tuoi diritti</h4>
 <p>Puoi chiedere in ogni momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne l’uso od opporti al loro trattamento, scrivendo a <a href="mailto:${MAIL}">${MAIL}</a>. Puoi anche presentare reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
-<p class="agg">Ultimo aggiornamento: 30 dicembre 2026 (aggiunti gli articoli nella pagina «Articoli e idee»).</p>`},
+<p class="agg">Ultimo aggiornamento: 30 dicembre 2026 (aggiunti gli articoli nella pagina «Articoli e raccolte»; nuova categoria «Candele e profumi»).</p>`},
   "note-legali": {titolo:"Note legali", testo:`
 <h4>Che cos’è The Crafty Club</h4>
 <p>The Crafty Club è una raccolta gratuita di workshop, corsi e laboratori organizzati da altri a Torino, Cuneo e dintorni. Non organizziamo gli eventi, non vendiamo biglietti e non raccogliamo prenotazioni o pagamenti: per iscriversi si usa il link o il contatto dell’organizzatore.</p>
@@ -2320,7 +2329,7 @@ const WORKSHOPS = [
 "id": "baonow-collana-resina-2027-01-30"
 },
 {
-"categoria": "altro",
+"categoria": "candele",
 "contatto": "BAO NOW su WhatsApp, +39 389 552 3522",
 "data": "2027-01-09",
 "descrizione": "Si scoprono le basi della profumeria annusando e riconoscendo le essenze, poi si compone il proprio profumo da portare a casa. Con la colazione inclusa; segnalate eventuali intolleranze. Si prenota sul sito di BAO NOW versando un acconto e si salda il resto il giorno dell’evento; non sono previsti rimborsi, ma se non si riesce a partecipare si può chiedere un buono.",
@@ -2441,6 +2450,9 @@ const WORKSHOPS = [
 "id": "bottegabotanica-ghirlanda-eucalipto-2027-02-25"
 },
 {
+"altre_categorie": [
+"candele"
+],
 "categoria": "fiori",
 "contatto": "Bottega Botanica, +39 328 456 7874",
 "data": "2027-03-11",
@@ -4021,7 +4033,7 @@ const WORKSHOPS = [
 "id": "creo-calzini-ricamati-2027-01-17"
 },
 {
-"categoria": "altro",
+"categoria": "candele",
 "comune": "Borgomanero",
 "contatto": "link in bio di @creoworkshop_",
 "data": "2027-01-23",
@@ -4240,6 +4252,9 @@ const WORKSHOPS = [
 "id": "dustyjazz-swing-train-festival-2027-04-16"
 },
 {
+"altre_categorie": [
+"candele"
+],
 "categoria": "degustazioni",
 "data": "2027-01-30",
 "descrizione": "Un pomeriggio a Palazzo Scaglia di Verrua con Earl J Tea: si assaggiano tè scelti in abbinamento alle fragranze di Via Stampatori Parfum, annusando e tornando alla tazza per scoprire le note in comune. Al massimo 10 persone; prenotazione e pagamento anticipato nella sezione Eventi del sito di Via Stampatori Parfum.",
@@ -6565,7 +6580,7 @@ const WORKSHOPS = [
 "id": "naifasti-laboratorio-ceramica"
 },
 {
-"categoria": "altro",
+"categoria": "candele",
 "comune": "Pinerolo",
 "data": "2027-01-10",
 "descrizione": "Una domenica mattina per personalizzare le proprie candele con pennarelli colorati, davanti a una colazione. Non serve nessuna esperienza; è per maggiorenni e i posti sono pochi. Si prenota sul sito di Nanù Lab con un acconto di 10 €.",
@@ -7079,7 +7094,7 @@ const WORKSHOPS = [
 "id": "nodoconcept-ritratto-diorama-2027-02-06"
 },
 {
-"categoria": "altro",
+"categoria": "candele",
 "comune": "Pinerolo",
 "data": "2027-03-20",
 "descrizione": "Si impara a fare il sapone naturale con il metodo della saponificazione. Iscrizioni al 392 977 6002. Fa parte del calendario 2027 dei workshop di Nodo Concept Space.",
@@ -9368,7 +9383,7 @@ const WORKSHOPS = [
 "id": "si-fiore-acrilico-2027-01-28"
 },
 {
-"categoria": "altro",
+"categoria": "candele",
 "comune": "Moncalieri",
 "contatto": "@soffionelventolab in DM",
 "data_da_confermare": true,
@@ -10578,7 +10593,7 @@ const WORKSHOPS = [
 "id": "surfintown-surfskate-parco-dora"
 },
 {
-"categoria": "altro",
+"categoria": "candele",
 "contatto": "@to_much_experience in DM",
 "data": "2027-01-03",
 "descrizione": "Si crea una candela in cera di soia scegliendo colori e fragranze, con una pausa tisana per salutare il nuovo anno e fissare le proprie intenzioni. Costi, luogo e prenotazioni in DM.",

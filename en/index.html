@@ -543,8 +543,8 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*:no
     </div>
     <nav class="seo-links" aria-label="Workshops by area and category">
       <div><h3>By area</h3><ul><li><a href="en/torino/">Turin</a></li><li><a href="en/provincia-di-torino/">Province of Turin</a></li><li><a href="en/cuneo/">Cuneo</a></li><li><a href="en/provincia-di-cuneo/">Province of Cuneo</a></li></ul></div>
-      <div><h3>By category</h3><ul><li><a href="en/ceramica/">Ceramics</a></li><li><a href="en/pittura/">Painting</a></li><li><a href="en/stampa/">Paper and printing</a></li><li><a href="en/esoterico/">Esoteric</a></li><li><a href="en/piante/">Plants</a></li><li><a href="en/gioielli/">Jewellery</a></li><li><a href="en/tessile/">Textiles</a></li><li><a href="en/cucina/">Cooking</a></li><li><a href="en/degustazioni/">Tastings</a></li><li><a href="en/musica-e-teatro/">Music and theatre</a></li><li><a href="en/movimento/">Dance and movement</a></li><li><a href="en/scrittura/">Writing and reading</a></li><li><a href="en/fotografia/">Photography</a></li><li><a href="en/per-famiglie/">For families</a></li><li><a href="en/altro/">Other</a></li></ul></div>
-      <div><h3>Ideas and techniques</h3><ul><li><a href="idee/">Articles and ideas</a></li><li><a href="regali/">Gift ideas</a></li><li><a href="natale/">Christmas</a></li><li><a href="nuovi-corsi/">Courses starting soon</a></li><li><a href="uncinetto/">Crochet</a></li><li><a href="cucito/">Sewing</a></li></ul></div>
+      <div><h3>By category</h3><ul><li><a href="en/ceramica/">Ceramics</a></li><li><a href="en/pittura/">Painting</a></li><li><a href="en/stampa/">Paper and printing</a></li><li><a href="en/esoterico/">Esoteric</a></li><li><a href="en/piante/">Plants</a></li><li><a href="en/gioielli/">Jewellery</a></li><li><a href="en/candele/">Candles and scents</a></li><li><a href="en/tessile/">Textiles</a></li><li><a href="en/cucina/">Cooking</a></li><li><a href="en/degustazioni/">Tastings</a></li><li><a href="en/musica-e-teatro/">Music and theatre</a></li><li><a href="en/movimento/">Dance and movement</a></li><li><a href="en/scrittura/">Writing and reading</a></li><li><a href="en/fotografia/">Photography</a></li><li><a href="en/per-famiglie/">For families</a></li><li><a href="en/altro/">Other</a></li></ul></div>
+      <div><h3>Ideas and techniques</h3><ul><li><a href="idee/">Articles and collections</a></li><li><a href="regali/">Gift ideas</a></li><li><a href="natale/">Christmas</a></li><li><a href="nuovi-corsi/">Courses starting soon</a></li><li><a href="uncinetto/">Crochet</a></li><li><a href="cucito/">Sewing</a></li></ul></div>
       <div><h3>By organizer</h3><ul><li><a href="en/organizzatori/">Studios, ateliers and makers</a></li></ul></div>
     </nav>
     <div class="sf-bottom">© 2026 The Crafty Club · Turin, all the workshops in one place.</div>
@@ -580,6 +580,7 @@ const CATS = [
   {id:"esoterico", label:"Esoteric", em:"🔮", c:"#EFE2F6", b:"#7A3E9D"},
   {id:"fiori", label:"Plants", em:"🌸", c:"#E2F5D8", b:"#5DBB63"},
   {id:"gioielli", label:"Jewellery", em:"💍", c:"#E0F6F9", b:"#1FB5CC"},
+  {id:"candele", label:"Candles and scents", em:"🕯️", c:"#FBEBD3", b:"#C47A12"},
   {id:"tessile", label:"Textiles", em:"🧶", c:"#FFEFC7", b:"#2CB07A"},
   {id:"cucina", label:"Cooking", em:"🍝", c:"#FFF0D2", b:"#F2602B"},
   {id:"degustazioni", label:"Tastings", em:"🍷", c:"#F6DDF0", b:"#A3134C"},
@@ -743,6 +744,14 @@ const ICONS = {
     ['<circle cx="256" cy="292" r="66" fill="%c"/>',"#2F3E4F","#243241"],
     ['<circle cx="230" cy="266" r="18" fill="%c"/>',"#FFFFFF","#E3EEFA"],
     ['<rect x="372" y="186" width="52" height="30" rx="10" fill="%c"/>',"#FFD23F","#F5BE1C"]
+  ],
+  candele:[
+    ['<rect x="150" y="196" width="212" height="250" rx="40" fill="%c"/>',"#BFE3F0","#94C7DA"],
+    ['<rect x="168" y="250" width="176" height="178" rx="28" fill="%c"/>',"#FFF4DF","#F0DDB8"],
+    ['<rect x="150" y="300" width="212" height="56" fill="%c"/>',"#F0A0B8","#D9809C"],
+    ['<rect x="250" y="196" width="12" height="58" rx="6" fill="%c"/>',"#2A2230","#17121C"],
+    ['<path d="M256 70C226 112 222 144 228 162C234 182 278 182 284 162C290 144 286 112 256 70z" fill="%c"/>',"#FFB22E","#F28A1A"],
+    ['<path d="M256 120C244 138 242 152 246 162C250 172 262 172 266 162C270 152 268 138 256 120z" fill="%c"/>',"#FFE680","#FFD23F"]
   ],
   esoterico:[
     ['<rect x="128" y="52" width="256" height="408" rx="34" transform="rotate(-8 256 256)" fill="%c"/>',"#2A2230","#17121C"],
@@ -1169,7 +1178,7 @@ const LEGAL = {
 <li><strong>Fonts and images.</strong> Fonts, images and the statistics script are hosted on the site itself: opening the pages does not connect you to Google or other external services (only the anonymous count is sent to GoatCounter, if you open the map its images come from OpenStreetMap and, if you use the «Write to us» form, your message goes to Web3Forms).</li>
 <li><strong>Map.</strong> The workshop map loads only when you open it (button next to the calendar or «Map» in the menu). The map images come from the servers of <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a> (OpenStreetMap Foundation, United Kingdom, a country with an EU adequacy decision), which, like any server, receive your IP address and technical connection data in order to send them; it uses no cookies. The program that draws the map (Leaflet) is hosted on the site. We work out the events’ positions ourselves from their public addresses, using OpenStreetMap’s Nominatim service: your browser does not contact it. <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">OpenStreetMap privacy policy</a>.</li>
 <li><strong>Organizer pages.</strong> In the «Browse by organizer» section we show, for those who offer events on the site, their name, a short description written by us, their profile picture or logo and their public links (Instagram, website). This information is already public, taken from their profiles and websites, and we use it only to present their activities (legitimate interest in informing about events open to the public). If you are an organizer and want to correct or remove your page, picture or description, write to <a href="mailto:${MAIL}">${MAIL}</a>: we will do it as soon as possible.</li>
-<li><strong>Theme pages.</strong> The «Workshops to give», «Christmas», «Crochet» and «Sewing» pages gather, through an automatic selection based on titles and descriptions, listings already on the site: they contain no different information and no visitor data. The «Gift idea» label only means the event can be given as a gift or that you make something to give, according to what the organizer wrote. The articles on the «Articles and ideas» page are written by us: the figures they quote come from the sources listed, with links, at the end of each article. The photos of the collections and articles are generic CC0 (public domain, from StockSnap and Wikimedia Commons) photos, not photos of the events.</li>
+<li><strong>Theme pages.</strong> The «Workshops to give», «Christmas», «Crochet» and «Sewing» pages gather, through an automatic selection based on titles and descriptions, listings already on the site: they contain no different information and no visitor data. The «Gift idea» label only means the event can be given as a gift or that you make something to give, according to what the organizer wrote. The articles on the «Articles and collections» page are written by us: the figures they quote come from the sources listed, with links, at the end of each article. The photos of the collections and articles are generic CC0 (public domain, from StockSnap and Wikimedia Commons) photos, not photos of the events.</li>
 <li><strong>Event pages.</strong> Every upcoming activity also has its own page (craftyclub.it/en/eventi/…) with the same information as the listing: date, place, price, organizer, the description written by us and the event image. Once the event is over the page is no longer shown to search engines and leads to its category. Organizers can ask us at any time to correct or remove it.</li>
 <li><strong>Organizers’ area (being tested).</strong> People who run activities can sign in at craftyclub.it/account/ with their email address and a password and see the anonymous views of their listings, our posts that mention them and the public data of their professional Instagram profile (followers, likes and comments), which we read with Instagram’s official tools. We process the email address, the password (stored in encrypted form: we cannot read it), sign-in dates, technical connection data (such as the IP address), the profile they say they manage, any message for us and the new events or changes they suggest, with any photos (reduced in size and without hidden data such as location; we delete them from the archive after the decision). They go on the site only after we have checked them; we translate the approved texts into English with Claude (Anthropic), to which we send neither email addresses nor other account data. We use them only to run and protect the account and to check that the profile is really theirs. Legal basis: providing the service requested and our legitimate interest in preventing unauthorised access. We keep them for as long as the account exists: it can be deleted at any time from the page itself or by writing to us. A backup copy of emails and linked profiles stays on our computer for 14 days at most. Accounts and data are managed on our behalf by <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase</a>, with the database in Ireland; any processing outside the European Union is covered by the European Commission’s standard contractual clauses. Emails with the sign-in link are sent through <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">Resend</a> (Plus Five Five, Inc., USA), which receives the address and the text of the email and stores them in the United States, under the EU-US Data Privacy Framework and the standard contractual clauses.</li>
 <li><strong>If you write to us.</strong> If you contact us by email, on Instagram, on TikTok, on Telegram or with the «Write to us» form, we use your data (name, email, message) only to reply to you and keep it for as long as necessary. The form is handled by <a href="https://web3forms.com" target="_blank" rel="noopener">Web3Forms</a> (Web3Creative, India), which forwards the message to our email using servers in the USA and may keep a copy for a limited period. Instagram and TikTok process data according to their own notices.</li>
@@ -1181,7 +1190,7 @@ const LEGAL = {
 <p>The listings link to organizers’ websites, booking platforms and Instagram. When you open them, their own privacy and cookie rules apply, which do not depend on us.</p>
 <h4>Your rights</h4>
 <p>You can ask at any time to access, correct or delete your data, restrict its use or object to its processing, by writing to <a href="mailto:${MAIL}">${MAIL}</a>. You can also lodge a complaint with the <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Italian Data Protection Authority (Garante per la protezione dei dati personali)</a>.</p>
-<p class="agg">Last updated: 30 December 2026 (articles added to the «Articles and ideas» page).</p>`},
+<p class="agg">Last updated: 30 December 2026 (articles added to the «Articles and collections» page; new «Candles and scents» category).</p>`},
   "note-legali": {titolo:"Legal notes", testo:`
 <h4>What The Crafty Club is</h4>
 <p>The Crafty Club is a free collection of workshops, courses and classes organized by others in Turin, Cuneo and around. We don’t organize the events, we don’t sell tickets and we don’t take bookings or payments: to sign up you use the organizer’s link or contact. This is a translation: in case of doubt the Italian version prevails.</p>
@@ -2317,7 +2326,7 @@ const WORKSHOPS = [
   "id": "baonow-collana-resina-2027-01-30"
  },
  {
-  "categoria": "altro",
+  "categoria": "candele",
   "contatto": "BAO NOW on WhatsApp, +39 389 552 3522",
   "data": "2027-01-09",
   "descrizione": "Learn the basics of perfumery by smelling and recognising the essences, then blend your own perfume to take home. Breakfast included; let them know about any intolerances. Book on the BAO NOW website with a deposit and pay the rest on the day; there are no refunds, but if you can’t make it you can ask for a voucher.",
@@ -2438,6 +2447,9 @@ const WORKSHOPS = [
   "id": "bottegabotanica-ghirlanda-eucalipto-2027-02-25"
  },
  {
+  "altre_categorie": [
+   "candele"
+  ],
   "categoria": "fiori",
   "contatto": "Bottega Botanica, +39 328 456 7874",
   "data": "2027-03-11",
@@ -4018,7 +4030,7 @@ const WORKSHOPS = [
   "id": "creo-calzini-ricamati-2027-01-17"
  },
  {
-  "categoria": "altro",
+  "categoria": "candele",
   "comune": "Borgomanero",
   "contatto": "bio link of @creoworkshop_",
   "data": "2027-01-23",
@@ -4237,6 +4249,9 @@ const WORKSHOPS = [
   "id": "dustyjazz-swing-train-festival-2027-04-16"
  },
  {
+  "altre_categorie": [
+   "candele"
+  ],
   "categoria": "degustazioni",
   "data": "2027-01-30",
   "descrizione": "An afternoon at Palazzo Scaglia di Verrua with Earl J Tea: you taste teas chosen to pair with Via Stampatori Parfum fragrances, smelling and returning to the cup to find the notes they share. Maximum 10 people; book and pay in advance in the Events section of the Via Stampatori Parfum website.",
@@ -6562,7 +6577,7 @@ const WORKSHOPS = [
   "id": "naifasti-laboratorio-ceramica"
  },
  {
-  "categoria": "altro",
+  "categoria": "candele",
   "comune": "Pinerolo",
   "data": "2027-01-10",
   "descrizione": "A Sunday morning decorating your own candles with coloured markers, over breakfast. No experience needed; it’s for adults and places are few. Book on the Nanù Lab website with a 10 € deposit.",
@@ -7076,7 +7091,7 @@ const WORKSHOPS = [
   "id": "nodoconcept-ritratto-diorama-2027-02-06"
  },
  {
-  "categoria": "altro",
+  "categoria": "candele",
   "comune": "Pinerolo",
   "data": "2027-03-20",
   "descrizione": "Learn to make natural soap with the saponification method. Sign up on 392 977 6002. Part of Nodo Concept Space’s 2027 workshop calendar.",
@@ -9365,7 +9380,7 @@ const WORKSHOPS = [
   "id": "si-fiore-acrilico-2027-01-28"
  },
  {
-  "categoria": "altro",
+  "categoria": "candele",
   "comune": "Moncalieri",
   "contatto": "@soffionelventolab by DM",
   "data_da_confermare": true,
@@ -10575,7 +10590,7 @@ const WORKSHOPS = [
   "id": "surfintown-surfskate-parco-dora"
  },
  {
-  "categoria": "altro",
+  "categoria": "candele",
   "contatto": "@to_much_experience by DM",
   "data": "2027-01-03",
   "descrizione": "Make a soy wax candle, choosing colours and scents, with a herbal tea break to welcome the new year and set your intentions. Prices, venue and bookings by DM.",
